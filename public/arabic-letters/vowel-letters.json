@@ -1,0 +1,2054 @@
+[
+  {
+    "index": 2,
+    "letter": "ب",
+    "name": "باء",
+    "examples": {
+      "a": [
+        {
+          "word": "بَاب",
+          "latin": "Bāb",
+          "position": "first",
+          "latinTarget": "B",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "جَبَل",
+          "latin": "Jabal",
+          "position": "middle",
+          "latinTarget": "b",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "كَتَبَ",
+          "latin": "Kataba",
+          "position": "last",
+          "latinTarget": "b",
+          "latinTargetIndex": 4
+        }
+      ],
+      "u": [
+        {
+          "word": "بُرْج",
+          "latin": "Burj",
+          "position": "first",
+          "latinTarget": "B",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "جَبُن",
+          "latin": "Jabun",
+          "position": "middle",
+          "latinTarget": "b",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "قَلْبُ",
+          "latin": "Qalbu",
+          "position": "last",
+          "latinTarget": "b",
+          "latinTargetIndex": 3
+        }
+      ],
+      "e": [
+        {
+          "word": "بِئْر",
+          "latin": "Beʾr",
+          "position": "first",
+          "latinTarget": "B",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "كَبِير",
+          "latin": "Kabīr",
+          "position": "middle",
+          "latinTarget": "b",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "ذَهَبِ",
+          "latin": "Theahabe",
+          "position": "last",
+          "latinTarget": "b",
+          "latinTargetIndex": 6
+        }
+      ]
+    }
+  },
+  {
+    "index": 3,
+    "letter": "ت",
+    "name": "تاء",
+    "examples": {
+      "a": [
+        {
+          "word": "تَمْر",
+          "latin": "Tamr",
+          "position": "first",
+          "latinTarget": "T",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "فَتَح",
+          "latin": "Fataḥ",
+          "position": "middle",
+          "latinTarget": "t",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "بِنْتَ",
+          "latin": "Benta",
+          "position": "last",
+          "latinTarget": "t",
+          "latinTargetIndex": 3
+        }
+      ],
+      "u": [
+        {
+          "word": "تُفَّاح",
+          "latin": "Tuffāḥ",
+          "position": "first",
+          "latinTarget": "T",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "مَكْتُوب",
+          "latin": "Maktūb",
+          "position": "middle",
+          "latinTarget": "t",
+          "latinTargetIndex": 3
+        },
+        {
+          "word": "صَوْتُ",
+          "latin": "Ṣawtu",
+          "position": "last",
+          "latinTarget": "t",
+          "latinTargetIndex": 3
+        }
+      ],
+      "e": [
+        {
+          "word": "تِين",
+          "latin": "Tīn",
+          "position": "first",
+          "latinTarget": "T",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "فَتِيل",
+          "latin": "Fatīl",
+          "position": "middle",
+          "latinTarget": "t",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "بِنْتِ",
+          "latin": "Bente",
+          "position": "last",
+          "latinTarget": "t",
+          "latinTargetIndex": 3
+        }
+      ]
+    }
+  },
+  {
+    "index": 4,
+    "letter": "ث",
+    "name": "ثاء",
+    "examples": {
+      "a": [
+        {
+          "word": "ثَعْلَب",
+          "latin": "Thaʿlab",
+          "position": "first",
+          "latinTarget": "Th",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "مَثَل",
+          "latin": "Mathal",
+          "position": "middle",
+          "latinTarget": "th",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "بَحْثَ",
+          "latin": "Baḥtha",
+          "position": "last",
+          "latinTarget": "th",
+          "latinTargetIndex": 3
+        }
+      ],
+      "u": [
+        {
+          "word": "ثُلْج",
+          "latin": "Thulj",
+          "position": "first",
+          "latinTarget": "Th",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "مَأْثُور",
+          "latin": "Maʾthūr",
+          "position": "middle",
+          "latinTarget": "th",
+          "latinTargetIndex": 3
+        },
+        {
+          "word": "بَحْثُ",
+          "latin": "Baḥthu",
+          "position": "last",
+          "latinTarget": "th",
+          "latinTargetIndex": 3
+        }
+      ],
+      "e": [
+        {
+          "word": "ثِمَار",
+          "latin": "Themār",
+          "position": "first",
+          "latinTarget": "Th",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "كَثِير",
+          "latin": "Kathīr",
+          "position": "middle",
+          "latinTarget": "th",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "حَدِيثِ",
+          "latin": "Ḥadīthe",
+          "position": "last",
+          "latinTarget": "th",
+          "latinTargetIndex": 4
+        }
+      ]
+    }
+  },
+  {
+    "index": 5,
+    "letter": "ج",
+    "name": "جيم",
+    "examples": {
+      "a": [
+        {
+          "word": "جَمَل",
+          "latin": "Jamal",
+          "position": "first",
+          "latinTarget": "J",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "مَجَال",
+          "latin": "Majāl",
+          "position": "middle",
+          "latinTarget": "j",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "ثَلْجَ",
+          "latin": "Thalja",
+          "position": "last",
+          "latinTarget": "j",
+          "latinTargetIndex": 4
+        }
+      ],
+      "u": [
+        {
+          "word": "جُبْن",
+          "latin": "Jubn",
+          "position": "first",
+          "latinTarget": "J",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "نَجُوم",
+          "latin": "Nujūm",
+          "position": "middle",
+          "latinTarget": "j",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "ثَلْجُ",
+          "latin": "Thalju",
+          "position": "last",
+          "latinTarget": "j",
+          "latinTargetIndex": 4
+        }
+      ],
+      "e": [
+        {
+          "word": "جِسْر",
+          "latin": "Jesr",
+          "position": "first",
+          "latinTarget": "J",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "يَجِد",
+          "latin": "Yajed",
+          "position": "middle",
+          "latinTarget": "j",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "دَرَجِ",
+          "latin": "Daraje",
+          "position": "last",
+          "latinTarget": "j",
+          "latinTargetIndex": 4
+        }
+      ]
+    }
+  },
+  {
+    "index": 6,
+    "letter": "ح",
+    "name": "حاء",
+    "examples": {
+      "a": [
+        {
+          "word": "حَمَل",
+          "latin": "Ḥamal",
+          "position": "first",
+          "latinTarget": "Ḥ",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "سَحَاب",
+          "latin": "Saḥāb",
+          "position": "middle",
+          "latinTarget": "ḥ",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "مِلْحَ",
+          "latin": "Melḥa",
+          "position": "last",
+          "latinTarget": "ḥ",
+          "latinTargetIndex": 3
+        }
+      ],
+      "u": [
+        {
+          "word": "حُوت",
+          "latin": "Ḥūt",
+          "position": "first",
+          "latinTarget": "Ḥ",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "مَحُور",
+          "latin": "Maḥūr",
+          "position": "middle",
+          "latinTarget": "ḥ",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "صُبْحُ",
+          "latin": "Ṣubḥu",
+          "position": "last",
+          "latinTarget": "ḥ",
+          "latinTargetIndex": 3
+        }
+      ],
+      "e": [
+        {
+          "word": "حِبْر",
+          "latin": "Ḥebr",
+          "position": "first",
+          "latinTarget": "Ḥ",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "بَحِيرَة",
+          "latin": "Baḥīra",
+          "position": "middle",
+          "latinTarget": "ḥ",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "رِيحِ",
+          "latin": "Rīḥe",
+          "position": "last",
+          "latinTarget": "ḥ",
+          "latinTargetIndex": 2
+        }
+      ]
+    }
+  },
+  {
+    "index": 7,
+    "letter": "خ",
+    "name": "خاء",
+    "examples": {
+      "a": [
+        {
+          "word": "خَبَز",
+          "latin": "Khabaz",
+          "position": "first",
+          "latinTarget": "Kh",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "نَخَل",
+          "latin": "Nakhal",
+          "position": "middle",
+          "latinTarget": "kh",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "مَطْبَخَ",
+          "latin": "Maṭbakha",
+          "position": "last",
+          "latinTarget": "kh",
+          "latinTargetIndex": 5
+        }
+      ],
+      "u": [
+        {
+          "word": "خُبْز",
+          "latin": "Khubz",
+          "position": "first",
+          "latinTarget": "Kh",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "أُخُوَّة",
+          "latin": "Ukhuwwa",
+          "position": "middle",
+          "latinTarget": "kh",
+          "latinTargetIndex": 1
+        },
+        {
+          "word": "مَطْبَخُ",
+          "latin": "Maṭbakhu",
+          "position": "last",
+          "latinTarget": "kh",
+          "latinTargetIndex": 5
+        }
+      ],
+      "e": [
+        {
+          "word": "خِبْرَة",
+          "latin": "Khebra",
+          "position": "first",
+          "latinTarget": "Kh",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "مَخِيط",
+          "latin": "Makhīṭ",
+          "position": "middle",
+          "latinTarget": "kh",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "تَارِيخِ",
+          "latin": "Tārīkhe",
+          "position": "last",
+          "latinTarget": "kh",
+          "latinTargetIndex": 4
+        }
+      ]
+    }
+  },
+  {
+    "index": 8,
+    "letter": "د",
+    "name": "دال",
+    "examples": {
+      "a": [
+        {
+          "word": "دَرْس",
+          "latin": "Dars",
+          "position": "first",
+          "latinTarget": "D",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "هَدَف",
+          "latin": "Hadaf",
+          "position": "middle",
+          "latinTarget": "d",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "بَلَدَ",
+          "latin": "Balada",
+          "position": "last",
+          "latinTarget": "d",
+          "latinTargetIndex": 4
+        }
+      ],
+      "u": [
+        {
+          "word": "دُخَان",
+          "latin": "Dukhān",
+          "position": "first",
+          "latinTarget": "D",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "يَدُور",
+          "latin": "Yadūr",
+          "position": "middle",
+          "latinTarget": "d",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "مَسْجِدُ",
+          "latin": "Masjedu",
+          "position": "last",
+          "latinTarget": "d",
+          "latinTargetIndex": 5
+        }
+      ],
+      "e": [
+        {
+          "word": "دِيك",
+          "latin": "Dīk",
+          "position": "first",
+          "latinTarget": "D",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "مَدِينَة",
+          "latin": "Madīna",
+          "position": "middle",
+          "latinTarget": "d",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "بَرْدِ",
+          "latin": "Barde",
+          "position": "last",
+          "latinTarget": "d",
+          "latinTargetIndex": 3
+        }
+      ]
+    }
+  },
+  {
+    "index": 9,
+    "letter": "ذ",
+    "name": "ذال",
+    "examples": {
+      "a": [
+        {
+          "word": "ذَهَب",
+          "latin": "Theahab",
+          "position": "first",
+          "latinTarget": "The",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "مَذَاق",
+          "latin": "Matheāq",
+          "position": "middle",
+          "latinTarget": "the",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "أَخَذَ",
+          "latin": "ʾakhathea",
+          "position": "last",
+          "latinTarget": "the",
+          "latinTargetIndex": 5
+        }
+      ],
+      "u": [
+        {
+          "word": "ذُبَاب",
+          "latin": "Theubāb",
+          "position": "first",
+          "latinTarget": "The",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "مَذُوق",
+          "latin": "Matheūq",
+          "position": "middle",
+          "latinTarget": "the",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "يَأْخُذُ",
+          "latin": "Yaʾkhutheu",
+          "position": "last",
+          "latinTarget": "the",
+          "latinTargetIndex": 6
+        }
+      ],
+      "e": [
+        {
+          "word": "ذِئْب",
+          "latin": "Theeʾb",
+          "position": "first",
+          "latinTarget": "The",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "كَذِب",
+          "latin": "Katheeb",
+          "position": "middle",
+          "latinTarget": "the",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "لَذِيذِ",
+          "latin": "Latheīthee",
+          "position": "last",
+          "latinTarget": "the",
+          "latinTargetIndex": 6
+        }
+      ]
+    }
+  },
+  {
+    "index": 10,
+    "letter": "ر",
+    "name": "راء",
+    "examples": {
+      "a": [
+        {
+          "word": "رَأْس",
+          "latin": "Raʾs",
+          "position": "first",
+          "latinTarget": "R",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "مَرَض",
+          "latin": "Maraḍ",
+          "position": "middle",
+          "latinTarget": "r",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "قَمَرَ",
+          "latin": "Qamara",
+          "position": "last",
+          "latinTarget": "r",
+          "latinTargetIndex": 4
+        }
+      ],
+      "u": [
+        {
+          "word": "رُز",
+          "latin": "Ruzz",
+          "position": "first",
+          "latinTarget": "R",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "بَرُود",
+          "latin": "Barūd",
+          "position": "middle",
+          "latinTarget": "r",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "بَحْرُ",
+          "latin": "Baḥru",
+          "position": "last",
+          "latinTarget": "r",
+          "latinTargetIndex": 3
+        }
+      ],
+      "e": [
+        {
+          "word": "رِيشَة",
+          "latin": "Rīsha",
+          "position": "first",
+          "latinTarget": "R",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "مَرِض",
+          "latin": "Mareḍ",
+          "position": "middle",
+          "latinTarget": "r",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "فِكْرِ",
+          "latin": "Fekre",
+          "position": "last",
+          "latinTarget": "r",
+          "latinTargetIndex": 3
+        }
+      ]
+    }
+  },
+  {
+    "index": 11,
+    "letter": "ز",
+    "name": "زاي",
+    "examples": {
+      "a": [
+        {
+          "word": "زَرَافَة",
+          "latin": "Zarāfa",
+          "position": "first",
+          "latinTarget": "Z",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "مَزَج",
+          "latin": "Mazaj",
+          "position": "middle",
+          "latinTarget": "z",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "كَنْزَ",
+          "latin": "Kanza",
+          "position": "last",
+          "latinTarget": "z",
+          "latinTargetIndex": 3
+        }
+      ],
+      "u": [
+        {
+          "word": "زُهْرَة",
+          "latin": "Zuhra",
+          "position": "first",
+          "latinTarget": "Z",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "يَزُور",
+          "latin": "Yazūr",
+          "position": "middle",
+          "latinTarget": "z",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "مَوْزُ",
+          "latin": "Mawzu",
+          "position": "last",
+          "latinTarget": "z",
+          "latinTargetIndex": 3
+        }
+      ],
+      "e": [
+        {
+          "word": "زِرَاعَة",
+          "latin": "Zerāʿa",
+          "position": "first",
+          "latinTarget": "Z",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "مَزِيد",
+          "latin": "Mazīd",
+          "position": "middle",
+          "latinTarget": "z",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "كَنْزِ",
+          "latin": "Kanze",
+          "position": "last",
+          "latinTarget": "z",
+          "latinTargetIndex": 3
+        }
+      ]
+    }
+  },
+  {
+    "index": 12,
+    "letter": "س",
+    "name": "سين",
+    "examples": {
+      "a": [
+        {
+          "word": "سَمَك",
+          "latin": "Samak",
+          "position": "first",
+          "latinTarget": "S",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "مَسَاء",
+          "latin": "Masāʾ",
+          "position": "middle",
+          "latinTarget": "s",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "جَرَسَ",
+          "latin": "Jarasa",
+          "position": "last",
+          "latinTarget": "s",
+          "latinTargetIndex": 4
+        }
+      ],
+      "u": [
+        {
+          "word": "سُكَّر",
+          "latin": "Sukkar",
+          "position": "first",
+          "latinTarget": "S",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "يَسُوق",
+          "latin": "Yasūq",
+          "position": "middle",
+          "latinTarget": "s",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "دَرْسُ",
+          "latin": "Darsu",
+          "position": "last",
+          "latinTarget": "s",
+          "latinTargetIndex": 3
+        }
+      ],
+      "e": [
+        {
+          "word": "سِكِّين",
+          "latin": "Sekkīn",
+          "position": "first",
+          "latinTarget": "S",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "مَسِير",
+          "latin": "Masīr",
+          "position": "middle",
+          "latinTarget": "s",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "شَمْسِ",
+          "latin": "Shamse",
+          "position": "last",
+          "latinTarget": "s",
+          "latinTargetIndex": 4
+        }
+      ]
+    }
+  },
+  {
+    "index": 13,
+    "letter": "ش",
+    "name": "شين",
+    "examples": {
+      "a": [
+        {
+          "word": "شَمْس",
+          "latin": "Shams",
+          "position": "first",
+          "latinTarget": "Sh",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "مَشَى",
+          "latin": "Mashā",
+          "position": "middle",
+          "latinTarget": "sh",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "عَرْشَ",
+          "latin": "ʿarsha",
+          "position": "last",
+          "latinTarget": "sh",
+          "latinTargetIndex": 3
+        }
+      ],
+      "u": [
+        {
+          "word": "شُرْطِي",
+          "latin": "Shurṭī",
+          "position": "first",
+          "latinTarget": "Sh",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "مَشُوب",
+          "latin": "Mashūb",
+          "position": "middle",
+          "latinTarget": "sh",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "جَيْشُ",
+          "latin": "Jayshu",
+          "position": "last",
+          "latinTarget": "sh",
+          "latinTargetIndex": 3
+        }
+      ],
+      "e": [
+        {
+          "word": "شِعْر",
+          "latin": "Sheʿr",
+          "position": "first",
+          "latinTarget": "Sh",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "مَشِيمَة",
+          "latin": "Mashīma",
+          "position": "middle",
+          "latinTarget": "sh",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "عَيْشِ",
+          "latin": "ʿayshe",
+          "position": "last",
+          "latinTarget": "sh",
+          "latinTargetIndex": 3
+        }
+      ]
+    }
+  },
+  {
+    "index": 14,
+    "letter": "ص",
+    "name": "صاد",
+    "examples": {
+      "a": [
+        {
+          "word": "صَقْر",
+          "latin": "Ṣaqr",
+          "position": "first",
+          "latinTarget": "Ṣ",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "مَصَار",
+          "latin": "Maṣār",
+          "position": "middle",
+          "latinTarget": "ṣ",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "قِرْصَ",
+          "latin": "Qerṣa",
+          "position": "last",
+          "latinTarget": "ṣ",
+          "latinTargetIndex": 3
+        }
+      ],
+      "u": [
+        {
+          "word": "صُورَة",
+          "latin": "Ṣūra",
+          "position": "first",
+          "latinTarget": "Ṣ",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "قَصُر",
+          "latin": "Qaṣura",
+          "position": "middle",
+          "latinTarget": "ṣ",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "قُرْصُ",
+          "latin": "Qurṣu",
+          "position": "last",
+          "latinTarget": "ṣ",
+          "latinTargetIndex": 3
+        }
+      ],
+      "e": [
+        {
+          "word": "صِفْر",
+          "latin": "Ṣefr",
+          "position": "first",
+          "latinTarget": "Ṣ",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "يَصِف",
+          "latin": "Yaṣef",
+          "position": "middle",
+          "latinTarget": "ṣ",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "قِرْصِ",
+          "latin": "Qerṣe",
+          "position": "last",
+          "latinTarget": "ṣ",
+          "latinTargetIndex": 3
+        }
+      ]
+    }
+  },
+  {
+    "index": 15,
+    "letter": "ض",
+    "name": "ضاد",
+    "examples": {
+      "a": [
+        {
+          "word": "ضَحِك",
+          "latin": "Ḍaḥek",
+          "position": "first",
+          "latinTarget": "Ḍ",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "مَضَغ",
+          "latin": "Maḍagh",
+          "position": "middle",
+          "latinTarget": "ḍ",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "أَرْضَ",
+          "latin": "ʾarḍa",
+          "position": "last",
+          "latinTarget": "ḍ",
+          "latinTargetIndex": 3
+        }
+      ],
+      "u": [
+        {
+          "word": "ضُحَى",
+          "latin": "Ḍuḥā",
+          "position": "first",
+          "latinTarget": "Ḍ",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "عَضُد",
+          "latin": "ʿaḍud",
+          "position": "middle",
+          "latinTarget": "ḍ",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "بَعْضُ",
+          "latin": "Baʿḍu",
+          "position": "last",
+          "latinTarget": "ḍ",
+          "latinTargetIndex": 3
+        }
+      ],
+      "e": [
+        {
+          "word": "ضِرْس",
+          "latin": "Ḍers",
+          "position": "first",
+          "latinTarget": "Ḍ",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "مَضِيق",
+          "latin": "Maḍīq",
+          "position": "middle",
+          "latinTarget": "ḍ",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "حَيْضِ",
+          "latin": "Ḥayḍe",
+          "position": "last",
+          "latinTarget": "ḍ",
+          "latinTargetIndex": 3
+        }
+      ]
+    }
+  },
+  {
+    "index": 16,
+    "letter": "ط",
+    "name": "طاء",
+    "examples": {
+      "a": [
+        {
+          "word": "طَبَق",
+          "latin": "Ṭabaq",
+          "position": "first",
+          "latinTarget": "Ṭ",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "مَطَر",
+          "latin": "Maṭar",
+          "position": "middle",
+          "latinTarget": "ṭ",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "خَيْطَ",
+          "latin": "Khayṭa",
+          "position": "last",
+          "latinTarget": "ṭ",
+          "latinTargetIndex": 4
+        }
+      ],
+      "u": [
+        {
+          "word": "طُنْبُور",
+          "latin": "Ṭunbūr",
+          "position": "first",
+          "latinTarget": "Ṭ",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "يَطُول",
+          "latin": "Yaṭūl",
+          "position": "middle",
+          "latinTarget": "ṭ",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "خُطُّ",
+          "latin": "Khuṭṭu",
+          "position": "last",
+          "latinTarget": "ṭ",
+          "latinTargetIndex": 4
+        }
+      ],
+      "e": [
+        {
+          "word": "طِفْل",
+          "latin": "Ṭefl",
+          "position": "first",
+          "latinTarget": "Ṭ",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "مَطِيع",
+          "latin": "Maṭīʿ",
+          "position": "middle",
+          "latinTarget": "ṭ",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "قِطِّ",
+          "latin": "Qeṭṭe",
+          "position": "last",
+          "latinTarget": "ṭ",
+          "latinTargetIndex": 3
+        }
+      ]
+    }
+  },
+  {
+    "index": 17,
+    "letter": "ظ",
+    "name": "ظاء",
+    "examples": {
+      "a": [
+        {
+          "word": "ظَرْف",
+          "latin": "Ẓarf",
+          "position": "first",
+          "latinTarget": "Ẓ",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "مَظَلَّة",
+          "latin": "Maẓalla",
+          "position": "middle",
+          "latinTarget": "ẓ",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "حَظَّ",
+          "latin": "Ḥaẓẓa",
+          "position": "last",
+          "latinTarget": "ẓ",
+          "latinTargetIndex": 3
+        }
+      ],
+      "u": [
+        {
+          "word": "ظُلْم",
+          "latin": "Ẓulm",
+          "position": "first",
+          "latinTarget": "Ẓ",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "عَظُم",
+          "latin": "ʿaẓum",
+          "position": "middle",
+          "latinTarget": "ẓ",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "حَظُّ",
+          "latin": "Ḥaẓẓu",
+          "position": "last",
+          "latinTarget": "ẓ",
+          "latinTargetIndex": 3
+        }
+      ],
+      "e": [
+        {
+          "word": "ظِل",
+          "latin": "Ẓell",
+          "position": "first",
+          "latinTarget": "Ẓ",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "نَظِيف",
+          "latin": "Naẓīf",
+          "position": "middle",
+          "latinTarget": "ẓ",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "حَظِّ",
+          "latin": "Ḥaẓẓe",
+          "position": "last",
+          "latinTarget": "ẓ",
+          "latinTargetIndex": 3
+        }
+      ]
+    }
+  },
+  {
+    "index": 18,
+    "letter": "ع",
+    "name": "عين",
+    "examples": {
+      "a": [
+        {
+          "word": "عَسَل",
+          "latin": "ʿasal",
+          "position": "first",
+          "latinTarget": "ʿ",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "نَعَم",
+          "latin": "Naʿam",
+          "position": "middle",
+          "latinTarget": "ʿ",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "مَسْمُوعَ",
+          "latin": "Masmūʿa",
+          "position": "last",
+          "latinTarget": "ʿ",
+          "latinTargetIndex": 5
+        }
+      ],
+      "u": [
+        {
+          "word": "عُصْفُور",
+          "latin": "ʿuṣfūr",
+          "position": "first",
+          "latinTarget": "ʿ",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "مَعُونَة",
+          "latin": "Maʿūna",
+          "position": "middle",
+          "latinTarget": "ʿ",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "مُجْتَمَعُ",
+          "latin": "Mujtamaʿu",
+          "position": "last",
+          "latinTarget": "ʿ",
+          "latinTargetIndex": 7
+        }
+      ],
+      "e": [
+        {
+          "word": "عِنَب",
+          "latin": "ʿenab",
+          "position": "first",
+          "latinTarget": "ʿ",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "مَعِيب",
+          "latin": "Maʿīb",
+          "position": "middle",
+          "latinTarget": "ʿ",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "مَسْمُوعِ",
+          "latin": "Masmūʿe",
+          "position": "last",
+          "latinTarget": "ʿ",
+          "latinTargetIndex": 5
+        }
+      ]
+    }
+  },
+  {
+    "index": 19,
+    "letter": "غ",
+    "name": "غين",
+    "examples": {
+      "a": [
+        {
+          "word": "غَزَال",
+          "latin": "Ghazāl",
+          "position": "first",
+          "latinTarget": "Gh",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "مَغَارَة",
+          "latin": "Maghāra",
+          "position": "middle",
+          "latinTarget": "gh",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "فَرَاغَ",
+          "latin": "Farāgha",
+          "position": "last",
+          "latinTarget": "gh",
+          "latinTargetIndex": 4
+        }
+      ],
+      "u": [
+        {
+          "word": "غُرَاب",
+          "latin": "Ghurāb",
+          "position": "first",
+          "latinTarget": "Gh",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "يَغُوص",
+          "latin": "Yaghūṣ",
+          "position": "middle",
+          "latinTarget": "gh",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "بَلَاغُ",
+          "latin": "Balāghu",
+          "position": "last",
+          "latinTarget": "gh",
+          "latinTargetIndex": 4
+        }
+      ],
+      "e": [
+        {
+          "word": "غِذَاء",
+          "latin": "Ghetheāʾ",
+          "position": "first",
+          "latinTarget": "Gh",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "مَغِيب",
+          "latin": "Maghīb",
+          "position": "middle",
+          "latinTarget": "gh",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "فَرَاغِ",
+          "latin": "Farāghe",
+          "position": "last",
+          "latinTarget": "gh",
+          "latinTargetIndex": 4
+        }
+      ]
+    }
+  },
+  {
+    "index": 20,
+    "letter": "ف",
+    "name": "فاء",
+    "examples": {
+      "a": [
+        {
+          "word": "فَرَس",
+          "latin": "Faras",
+          "position": "first",
+          "latinTarget": "F",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "نَفَع",
+          "latin": "Nafaʿ",
+          "position": "middle",
+          "latinTarget": "f",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "هَاتِفَ",
+          "latin": "Hātefa",
+          "position": "last",
+          "latinTarget": "f",
+          "latinTargetIndex": 4
+        }
+      ],
+      "u": [
+        {
+          "word": "فُسْتَان",
+          "latin": "Fustān",
+          "position": "first",
+          "latinTarget": "F",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "يَفُوز",
+          "latin": "Yafūz",
+          "position": "middle",
+          "latinTarget": "f",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "أَنْفُ",
+          "latin": "ʾanfu",
+          "position": "last",
+          "latinTarget": "f",
+          "latinTargetIndex": 3
+        }
+      ],
+      "e": [
+        {
+          "word": "فِيل",
+          "latin": "Fīl",
+          "position": "first",
+          "latinTarget": "F",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "مَفِيد",
+          "latin": "Mafīd",
+          "position": "middle",
+          "latinTarget": "f",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "كَتِفِ",
+          "latin": "Katefe",
+          "position": "last",
+          "latinTarget": "f",
+          "latinTargetIndex": 4
+        }
+      ]
+    }
+  },
+  {
+    "index": 21,
+    "letter": "ق",
+    "name": "قاف",
+    "examples": {
+      "a": [
+        {
+          "word": "قَلَم",
+          "latin": "Qalam",
+          "position": "first",
+          "latinTarget": "Q",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "بَقَرَة",
+          "latin": "Baqara",
+          "position": "middle",
+          "latinTarget": "q",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "صَدِيقَ",
+          "latin": "Ṣadīqa",
+          "position": "last",
+          "latinTarget": "q",
+          "latinTargetIndex": 4
+        }
+      ],
+      "u": [
+        {
+          "word": "قُفْل",
+          "latin": "Qufl",
+          "position": "first",
+          "latinTarget": "Q",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "مَقُول",
+          "latin": "Maqūl",
+          "position": "middle",
+          "latinTarget": "q",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "عُنُقُ",
+          "latin": "ʿunuqu",
+          "position": "last",
+          "latinTarget": "q",
+          "latinTargetIndex": 4
+        }
+      ],
+      "e": [
+        {
+          "word": "قِشْر",
+          "latin": "Qeshr",
+          "position": "first",
+          "latinTarget": "Q",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "مَقِيس",
+          "latin": "Maqīs",
+          "position": "middle",
+          "latinTarget": "q",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "صَدِيقِ",
+          "latin": "Ṣadīqe",
+          "position": "last",
+          "latinTarget": "q",
+          "latinTargetIndex": 4
+        }
+      ]
+    }
+  },
+  {
+    "index": 22,
+    "letter": "ك",
+    "name": "كاف",
+    "examples": {
+      "a": [
+        {
+          "word": "كَتَب",
+          "latin": "Katab",
+          "position": "first",
+          "latinTarget": "K",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "مَكَان",
+          "latin": "Makān",
+          "position": "middle",
+          "latinTarget": "k",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "سَمَكَ",
+          "latin": "Samaka",
+          "position": "last",
+          "latinTarget": "k",
+          "latinTargetIndex": 4
+        }
+      ],
+      "u": [
+        {
+          "word": "كُتُب",
+          "latin": "Kutub",
+          "position": "first",
+          "latinTarget": "K",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "رَكُوب",
+          "latin": "Rakūb",
+          "position": "middle",
+          "latinTarget": "k",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "مُلْكُ",
+          "latin": "Mulku",
+          "position": "last",
+          "latinTarget": "k",
+          "latinTargetIndex": 3
+        }
+      ],
+      "e": [
+        {
+          "word": "كِبْر",
+          "latin": "Kebr",
+          "position": "first",
+          "latinTarget": "K",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "مَكِيد",
+          "latin": "Makīd",
+          "position": "middle",
+          "latinTarget": "k",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "سَمَكِ",
+          "latin": "Samake",
+          "position": "last",
+          "latinTarget": "k",
+          "latinTargetIndex": 4
+        }
+      ]
+    }
+  },
+  {
+    "index": 23,
+    "letter": "ل",
+    "name": "لام",
+    "examples": {
+      "a": [
+        {
+          "word": "لَبَن",
+          "latin": "Laban",
+          "position": "first",
+          "latinTarget": "L",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "قَلَم",
+          "latin": "Qalam",
+          "position": "middle",
+          "latinTarget": "l",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "جَمَلَ",
+          "latin": "Jamala",
+          "position": "last",
+          "latinTarget": "l",
+          "latinTargetIndex": 4
+        }
+      ],
+      "u": [
+        {
+          "word": "لُعْبَة",
+          "latin": "Luʿba",
+          "position": "first",
+          "latinTarget": "L",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "يَلُوم",
+          "latin": "Yalūm",
+          "position": "middle",
+          "latinTarget": "l",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "جَبَلُ",
+          "latin": "Jabalu",
+          "position": "last",
+          "latinTarget": "l",
+          "latinTargetIndex": 4
+        }
+      ],
+      "e": [
+        {
+          "word": "لِسَان",
+          "latin": "Lesān",
+          "position": "first",
+          "latinTarget": "L",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "مَلِك",
+          "latin": "Malek",
+          "position": "middle",
+          "latinTarget": "l",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "عَمَلِ",
+          "latin": "ʿamale",
+          "position": "last",
+          "latinTarget": "l",
+          "latinTargetIndex": 4
+        }
+      ]
+    }
+  },
+  {
+    "index": 24,
+    "letter": "م",
+    "name": "ميم",
+    "examples": {
+      "a": [
+        {
+          "word": "مَاء",
+          "latin": "Māʾ",
+          "position": "first",
+          "latinTarget": "M",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "جَمَل",
+          "latin": "Jamal",
+          "position": "middle",
+          "latinTarget": "m",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "عَلَمَ",
+          "latin": "ʿalama",
+          "position": "last",
+          "latinTarget": "m",
+          "latinTargetIndex": 4
+        }
+      ],
+      "u": [
+        {
+          "word": "مُدُن",
+          "latin": "Mudun",
+          "position": "first",
+          "latinTarget": "M",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "عَمُود",
+          "latin": "ʿamūd",
+          "position": "middle",
+          "latinTarget": "m",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "قَلَمُ",
+          "latin": "Qalamu",
+          "position": "last",
+          "latinTarget": "m",
+          "latinTargetIndex": 4
+        }
+      ],
+      "e": [
+        {
+          "word": "مِفْتَاح",
+          "latin": "Meftāḥ",
+          "position": "first",
+          "latinTarget": "M",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "سَمِع",
+          "latin": "Sameʿ",
+          "position": "middle",
+          "latinTarget": "m",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "عَلَمِ",
+          "latin": "ʿalame",
+          "position": "last",
+          "latinTarget": "m",
+          "latinTargetIndex": 4
+        }
+      ]
+    }
+  },
+  {
+    "index": 25,
+    "letter": "ن",
+    "name": "نون",
+    "examples": {
+      "a": [
+        {
+          "word": "نَجْم",
+          "latin": "Najm",
+          "position": "first",
+          "latinTarget": "N",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "مَنَع",
+          "latin": "Manaʿ",
+          "position": "middle",
+          "latinTarget": "n",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "لَبَنَ",
+          "latin": "Labana",
+          "position": "last",
+          "latinTarget": "n",
+          "latinTargetIndex": 4
+        }
+      ],
+      "u": [
+        {
+          "word": "نُور",
+          "latin": "Nūr",
+          "position": "first",
+          "latinTarget": "N",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "عَنُود",
+          "latin": "ʿanūd",
+          "position": "middle",
+          "latinTarget": "n",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "سَكَنُ",
+          "latin": "Sakanu",
+          "position": "last",
+          "latinTarget": "n",
+          "latinTargetIndex": 4
+        }
+      ],
+      "e": [
+        {
+          "word": "نِعْمَة",
+          "latin": "Neʿma",
+          "position": "first",
+          "latinTarget": "N",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "مَنِيع",
+          "latin": "Manīʿ",
+          "position": "middle",
+          "latinTarget": "n",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "مُدُنِ",
+          "latin": "Mudune",
+          "position": "last",
+          "latinTarget": "n",
+          "latinTargetIndex": 4
+        }
+      ]
+    }
+  },
+  {
+    "index": 26,
+    "letter": "ه",
+    "name": "هاء",
+    "examples": {
+      "a": [
+        {
+          "word": "هَرَم",
+          "latin": "Haram",
+          "position": "first",
+          "latinTarget": "H",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "مَهَر",
+          "latin": "Mahar",
+          "position": "middle",
+          "latinTarget": "h",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "وَجْهَ",
+          "latin": "Wajha",
+          "position": "last",
+          "latinTarget": "h",
+          "latinTargetIndex": 3
+        }
+      ],
+      "u": [
+        {
+          "word": "هُدْهُد",
+          "latin": "Hudhud",
+          "position": "first",
+          "latinTarget": "H",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "يَهُون",
+          "latin": "Yahūn",
+          "position": "middle",
+          "latinTarget": "h",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "وَجْهُ",
+          "latin": "Wajhu",
+          "position": "last",
+          "latinTarget": "h",
+          "latinTargetIndex": 3
+        }
+      ],
+      "e": [
+        {
+          "word": "هِلال",
+          "latin": "Helāl",
+          "position": "first",
+          "latinTarget": "H",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "مَهِيب",
+          "latin": "Mahīb",
+          "position": "middle",
+          "latinTarget": "h",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "فَقِيهِ",
+          "latin": "Faqīhe",
+          "position": "last",
+          "latinTarget": "h",
+          "latinTargetIndex": 4
+        }
+      ]
+    }
+  },
+  {
+    "index": 27,
+    "letter": "و",
+    "name": "واو",
+    "examples": {
+      "a": [
+        {
+          "word": "وَرْد",
+          "latin": "Ward",
+          "position": "first",
+          "latinTarget": "W",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "مَوَاعِيد",
+          "latin": "Mawāʿīd",
+          "position": "middle",
+          "latinTarget": "w",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "دَلْوَ",
+          "latin": "Dalwa",
+          "position": "last",
+          "latinTarget": "w",
+          "latinTargetIndex": 3
+        }
+      ],
+      "u": [
+        {
+          "word": "وُجُوه",
+          "latin": "Wujūh",
+          "position": "first",
+          "latinTarget": "W",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "قَوُول",
+          "latin": "Qawūl",
+          "position": "middle",
+          "latinTarget": "w",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "عَفْوُ",
+          "latin": "ʿafwu",
+          "position": "last",
+          "latinTarget": "w",
+          "latinTargetIndex": 3
+        }
+      ],
+      "e": [
+        {
+          "word": "وِرْد",
+          "latin": "Werd",
+          "position": "first",
+          "latinTarget": "W",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "سَوِيق",
+          "latin": "Sawīq",
+          "position": "middle",
+          "latinTarget": "w",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "عَفْوِ",
+          "latin": "ʿafwe",
+          "position": "last",
+          "latinTarget": "w",
+          "latinTargetIndex": 3
+        }
+      ]
+    }
+  },
+  {
+    "index": 28,
+    "letter": "ي",
+    "name": "ياء",
+    "examples": {
+      "a": [
+        {
+          "word": "يَد",
+          "latin": "Yad",
+          "position": "first",
+          "latinTarget": "Y",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "بَيَاض",
+          "latin": "Bayāḍ",
+          "position": "middle",
+          "latinTarget": "y",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "وَعْيَ",
+          "latin": "Waʿya",
+          "position": "last",
+          "latinTarget": "y",
+          "latinTargetIndex": 3
+        }
+      ],
+      "u": [
+        {
+          "word": "يُسْر",
+          "latin": "Yusr",
+          "position": "first",
+          "latinTarget": "Y",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "غَيُور",
+          "latin": "Ghayūr",
+          "position": "middle",
+          "latinTarget": "y",
+          "latinTargetIndex": 3
+        },
+        {
+          "word": "الْقَوِيُّ",
+          "latin": "Al-qawyyu",
+          "position": "last",
+          "latinTarget": "y",
+          "latinTargetIndex": 6
+        }
+      ],
+      "e": [
+        {
+          "word": "يَد",
+          "latin": "Yad",
+          "position": "first",
+          "latinTarget": "Y",
+          "latinTargetIndex": 0
+        },
+        {
+          "word": "طَيِّب",
+          "latin": "Ṭayyeb",
+          "position": "middle",
+          "latinTarget": "y",
+          "latinTargetIndex": 2
+        },
+        {
+          "word": "كُرْسِيِ",
+          "latin": "Kursye",
+          "position": "last",
+          "latinTarget": "y",
+          "latinTargetIndex": 4
+        }
+      ]
+    }
+  }
+]
