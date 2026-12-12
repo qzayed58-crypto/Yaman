@@ -8,7 +8,7 @@
   var current = { version: 1, ar: 'default', en: 'default', arSize: 100, enSize: 100, arWeight: 'default', enWeight: 'default', alignment: 'default' };
   var TEXT_ROOT = '#text', SHEET_ROOT = '#sheet';
   var TEXT_TARGETS = '.en, .tr';
-  var SHEET_TARGETS = '.sh-word, .sh-en, .sh-ar, .sh-exar';
+  var SHEET_TARGETS = '.sh-word, .sh-en, .sh-ar, .sh-exar, .cue-story-context-en, .cue-story-context-ar';
 
   function normalize(input) {
     input = input && typeof input === 'object' ? input : {};
@@ -333,11 +333,11 @@
   style.textContent = [
     '.cue-sheet-label{margin:12px 0 4px;color:var(--muted);font-size:.78rem;font-weight:700;letter-spacing:.02em}',
     '.cue-sheet-meaning{margin:0 0 8px;font-family:"Noto Naskh Arabic","Amiri",Georgia,serif;font-size:1.22rem;line-height:1.8}',
-    '.sh-ar{font-family:"Noto Naskh Arabic","Amiri",Georgia,serif!important;font-size:1.35rem!important;line-height:1.9!important}',
+    '.sh-ar{font-family:"Noto Naskh Arabic","Amiri",Georgia,serif;font-size:1.35rem;line-height:1.9}',
     '.cue-story-context-card{margin-top:14px;padding:14px;border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));border-radius:16px;background:color-mix(in srgb,var(--accent) 7%,var(--surface))}',
     '.cue-story-context-en{margin:0;color:var(--ink);font-family:"Literata",Georgia,"Times New Roman",serif;font-size:1.15rem;line-height:1.8;text-align:left;direction:ltr}',
     '.cue-story-context-ar{margin:6px 0 0;color:var(--ink);font-family:"Noto Naskh Arabic","Amiri",Georgia,serif;font-size:1.25rem;line-height:2;text-align:right;direction:rtl}',
-    '.sh-exar{font-family:"Noto Naskh Arabic","Amiri",Georgia,serif!important}'
+    '.sh-exar{font-family:"Noto Naskh Arabic","Amiri",Georgia,serif}'
   ].join('\n');
   document.head.appendChild(style);
 })();
