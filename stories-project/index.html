@@ -27,7 +27,7 @@ footer{text-align:center;color:#64748b;font-size:13px;padding:22px}
 @media(max-width:680px){.wrap{padding:12px}.story-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.story-btn{font-size:13px;padding:10px 8px}.english{font-size:17px}}
 
 .word-token{display:inline; padding:0 1px; border:0; border-radius:4px; background:transparent; color:inherit; font:inherit; line-height:inherit; cursor:pointer}
-.word-token:focus,.word-token:hover{background:#e4efff;outline:1px solid #9bbcf0}
+.word-token{color:#c62828}.word-token:focus,.word-token:hover{background:#ffe8e8;outline:1px solid #e6a0a0}\n.sheet-word,.sheet-meaning{color:#c62828}\n.word-highlight{color:#c62828;font-weight:800}
 .sheet-backdrop{position:fixed;inset:0;background:#0b183366;z-index:20;display:flex;align-items:flex-end;justify-content:center}
 .sheet-backdrop[hidden]{display:none}
 .bottom-sheet{width:min(100%,760px);max-height:78vh;overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding:12px 20px 28px;box-shadow:0 -8px 35px #0b183322;animation:rise .18s ease-out}
@@ -104,9 +104,15 @@ teaches:"يدرّس",dishes:"أطباق",grandparents:"الجدان",love:"يح�
 });
 
 Object.assign(meaningMap,{anyone:"أيّ شخص",dream:"حُلْم / أمنية",your:"ـكَ / ـكِ (ضمير ملكية للمخاطَب)"});
-function getContextualWordInfo(word,sentence,wordIndex){
+function getContextualWordInfo(word,sentence,wordIndex,translatedSentence){
  const w=normalizeWord(word), ws=(sentence.match(/[A-Za-z]+(?:'[A-Za-z]+)?/g)||[]).map(x=>x.toLowerCase()), p=Number.isInteger(wordIndex)?wordIndex:ws.indexOf(w), next=ws[p+1]||"";
- const info={meaning:getWordMeaning(word),note:""};
+ const info={meaning:getWordMeaning(word),note:""};\n const properNames={adam:"اسم ولد",sam:"اسم ولد",sara:"اسم بنت",yusuf:"اسم ولد",omar:"اسم ولد",nadia:"اسم بنت",sami:"اسم ولد",lina:"اسم بنت",huda:"اسم بنت",nabil:"اسم ولد",mona:"اسم بنت",rami:"اسم ولد",laila:"اسم بنت",nora:"اسم بنت",maya:"اسم بنت",hassan:"اسم ولد",mariam:"اسم بنت",ali:"اسم ولد",khalid:"اسم ولد",rana:"اسم بنت",maha:"اسم بنت"};
+ if(properNames[w]){
+  info.meaning=({adam:"آدم",sam:"سام",sara:"سارة",yusuf:"يوسف",omar:"عمر",nadia:"نادية",sami:"سامي",lina:"لينا",huda:"هدى",nabil:"نبيل",mona:"منى",rami:"رامي",laila:"ليلى",nora:"نورا",maya:"مايا",hassan:"حسن",mariam:"مريم",ali:"علي",khalid:"خالد",rana:"رنا",maha:"مها"})[w];
+  info.note=properNames[w]+". يُكتب الاسم بالعربية ولا يُترجم ترجمة معجمية.";
+  return info;
+ }
+
  if(w==="a"||w==="an"){info.meaning="أداة تنكير";info.note="تسبق اسماً مفرداً غير محدد. لا تُترجم غالباً بكلمة مستقلة في العربية، لكنها تدل على أن المقصود واحد غير معيّن.";}
  else if(w==="the"){info.meaning="أداة تعريف (الـ)";info.note="تحدد الاسم الذي بعدها، وتقابل غالباً (الـ) في العربية؛ لذلك لا تحتاج إلى ترجمة مستقلة.";}
  else if(w==="to"){
@@ -441,7 +447,7 @@ function makeClickableText(text){
    if(!/[A-Za-z]/.test(token))return token;
    const norm=normalizeWord(token);
    const wordPosition=tokens.slice(0,tokenIndex).filter(t=>/[A-Za-z]/.test(t)).length;
-   const info=getContextualWordInfo(token,chunk,wordPosition);
+   const info=getContextualWordInfo(token,chunk,wordPosition,ar);
    const meaning=info.meaning;
    return '<button type="button" class="word-token" data-word="'+token.replace(/"/g,"&quot;")+'" data-meaning="'+meaning.replace(/"/g,"&quot;")+'" data-note="'+info.note.replace(/"/g,"&quot;")+'" data-en="'+chunk.trim().replace(/"/g,"&quot;")+'" data-ar="'+ar.replace(/"/g,"&quot;")+'">'+token+'</button>';
   }).join("");
@@ -454,8 +460,17 @@ document.getElementById("storyText").addEventListener("click",e=>{
  document.getElementById("sheetWord").textContent=b.dataset.word;
  document.getElementById("sheetMeaning").textContent=b.dataset.meaning;
  document.getElementById("sheetNote").textContent=b.dataset.note||"المعنى المقصود للكلمة في هذه الجملة.";
- document.getElementById("sheetEnglish").textContent=b.dataset.en;
- document.getElementById("sheetArabic").textContent=b.dataset.ar;
+ const paintMatch=(node,text,needle)=>{
+  node.replaceChildren();
+  if(!needle){node.textContent=text;return;}
+  const at=text.indexOf(needle);
+  if(at<0){node.textContent=text;return;}
+  node.append(document.createTextNode(text.slice(0,at)));
+  const mark=document.createElement("span");mark.className="word-highlight";mark.textContent=text.slice(at,at+needle.length);node.append(mark);
+  node.append(document.createTextNode(text.slice(at+needle.length)));
+ };
+ paintMatch(document.getElementById("sheetEnglish"),b.dataset.en,b.dataset.word);
+ paintMatch(document.getElementById("sheetArabic"),b.dataset.ar,b.dataset.meaning);
  sheet.hidden=false;document.body.style.overflow="hidden";
 });
 function closeWordSheet(){sheet.hidden=true;document.body.style.overflow=""}
