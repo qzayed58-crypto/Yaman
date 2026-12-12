@@ -1,14 +1,14 @@
 # Yaman Stories — English for Beginners
 
-A standalone, mobile-friendly English reading practice experience for Arabic-speaking beginner learners.
+A standalone, mobile-friendly English reading practice project for beginner learners.
 
-## Features
-- 100 independently titled A1 stories in a numbered story list.
+## Current experience
+- 100 individually named A1 story entries in the story list.
 - Arabic translation for every story.
-- Tap any English word to open a bottom sheet with its Arabic meaning and the English sentence with its contextual Arabic translation.
-- Useful vocabulary cards for each story.
-- Story navigation, next-story control, and show/hide full translation.
-- Responsive layout designed for phone screens first.
+- Vocabulary cards for each story.
+- Tap an English word to open a bottom sheet with its Arabic meaning and sentence context.
+- Show or hide the full Arabic story translation.
+- Responsive layout for phones and desktop browsers.
 - No external libraries, APIs, accounts, or build step required.
 
 ## Run locally
