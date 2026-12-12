@@ -362,12 +362,14 @@ function getContextualWordInfo(word,sentence,wordIndex){
  };
  // Resolve words with multiple meanings from this sentence only.
  // No translation chosen in another story is reused as a contextual decision here.
+ let littleIsQuantity=false;
  const quantityNouns=new Set(["water","milk","tea","juice","money","time","food","rice","sugar","salt","bread","fruit","space","energy","information","help","work","sleep","rain","snow","air"]);
  const pluralQuantityNouns=new Set(["books","apples","oranges","eggs","tomatoes","chairs","people","students","friends","minutes","days","questions","ideas","things","vegetables","flowers"]);
  if(w==="little"){
   const followingNoun=ws.slice(p+1,p+4).find(x=>nounGender[x]||quantityNouns.has(x)||pluralQuantityNouns.has(x));
   if(followingNoun){
    if(quantityNouns.has(followingNoun)||pluralQuantityNouns.has(followingNoun)){
+    littleIsQuantity=true;
     info.meaning="قليل";
     info.note="تعني هنا كمية قليلة؛ لأن الكلمة تصف مقداراً أو عدداً، لا الحجم.";
    }else{
@@ -376,6 +378,7 @@ function getContextualWordInfo(word,sentence,wordIndex){
     info.note="تعني هنا صغير/صغيرة؛ لأنها تصف حجم الاسم الذي يليها في هذه الجملة.";
    }
   }else if(ws[p+1]==="bit"||ws[p+1]==="while"||ws[p+1]==="time"){
+   littleIsQuantity=true;
    info.meaning="قليل";
    info.note="تدل هنا على مقدار قليل، لا على صغر الحجم.";
   }
@@ -389,7 +392,7 @@ function getContextualWordInfo(word,sentence,wordIndex){
   if(["answer","choice","way","side"].includes(ws[p+1])){info.meaning="صحيح";info.note="تعني هنا صحيح، لا الاتجاه الأيمن.";}
   else if(["hand","side","turn"].includes(ws[p+1])){info.meaning="يمين / أيمن";info.note="تدل هنا على جهة اليمين.";}
  }
- if(adjectiveForms[w]&&!verbBase){
+ if(adjectiveForms[w]&&!verbBase&&!(w==="little"&&littleIsQuantity)){
   const before=ws.slice(0,p).reverse();
   const after=ws.slice(p+1);
   let gender=null, describedNoun=null;
