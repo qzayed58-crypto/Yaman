@@ -125,6 +125,53 @@ function getContextualWordInfo(word,sentence){
  else if(w==="because"){info.meaning="لأنّ";info.note="أداة ربط تقدّم سبب ما قبلها.";}
  else if(w==="every"){info.meaning="كلّ";info.note="تدل على الشمول والتكرار؛ ومع day تعني every day: كل يوم.";}
  else if(w==="there"){info.meaning="هناك";info.note="تُستخدم لتقديم وجود شيء، مثل there is/there are = يوجد.";}
+ // Match adjective gender to the noun it describes, rather than returning
+ // the masculine dictionary form in every sentence.
+ const adjectiveForms={
+  bright:["مضيء","مضيئة"],quiet:["هادئ","هادئة"],small:["صغير","صغيرة"],
+  clean:["نظيف","نظيفة"],new:["جديد","جديدة"],old:["قديم","قديمة"],
+  warm:["دافئ","دافئة"],cold:["بارد","باردة"],hot:["حار","حارة"],
+  empty:["فارغ","فارغة"],open:["مفتوح","مفتوحة"],closed:["مغلق","مغلقة"],
+  blue:["أزرق","زرقاء"],green:["أخضر","خضراء"],red:["أحمر","حمراء"],
+  black:["أسود","سوداء"],long:["طويل","طويلة"],short:["قصير","قصيرة"],
+  big:["كبير","كبيرة"],large:["كبير","كبيرة"],little:["صغير","صغيرة"],
+  simple:["بسيط","بسيطة"],comfortable:["مريح","مريحة"],beautiful:["جميل","جميلة"],
+  happy:["سعيد","سعيدة"],sad:["حزين","حزينة"],busy:["مشغول","مشغولة"],
+  strong:["قوي","قوية"],fresh:["طازج","طازجة"],wet:["مبلل","مبللة"],
+  dry:["جاف","جافة"],dirty:["متسخ","متسخة"],heavy:["ثقيل","ثقيلة"],
+  light:["خفيف","خفيفة"],early:["مبكر","مبكرة"],late:["متأخر","متأخرة"],
+  healthy:["صحي","صحية"],safe:["آمن","آمنة"],clear:["صافٍ","صافية"],
+  cool:["بارد","باردة"],kind:["لطيف","لطيفة"],friendly:["ودود","ودودة"],
+  proud:["فخور","فخورة"],ready:["مستعد","مستعدة"],correct:["صحيح","صحيحة"],
+  important:["مهم","مهمة"],special:["خاص","خاصة"],favorite:["مفضل","مفضلة"],
+  noisy:["مزعج","مزعجة"],quietly:["بهدوء","بهدوء"]
+ };
+ const nounGender={
+  room:"f",house:"f",home:"m",garden:"f",library:"f",window:"f",street:"f",school:"f",
+  classroom:"f",kitchen:"f",bedroom:"f",door:"f",bag:"f",book:"m",desk:"m",chair:"m",
+  table:"f",car:"f",bus:"f",bicycle:"f",bike:"f",ball:"f",shop:"m",store:"m",
+  city:"f",town:"f",road:"f",path:"m",park:"m",beach:"f",sea:"m",water:"m",
+  sun:"m",sky:"m",weather:"m",morning:"m",afternoon:"m",evening:"m",day:"m",
+  night:"f",meal:"f",food:"m",soup:"f",tea:"m",glass:"m",shirt:"m",shoe:"f",
+  shoes:"f",coat:"m",scarf:"m",tree:"f",flower:"f",plant:"f",leaf:"f",leaves:"f",
+  clock:"f",watch:"f",phone:"m",picture:"f",photo:"f",map:"f",ticket:"f",
+  bridge:"m",boat:"f",farm:"f",field:"m",animal:"m",dog:"m",cat:"f",
+  teacher:"m",student:"m",friend:"m",boy:"m",girl:"f",man:"m",woman:"f",
+  mother:"f",father:"m",sister:"f",brother:"m",carpet:"m",floor:"m",wall:"m",
+  road:"f",seat:"m",box:"m",pencil:"m",pen:"m",letter:"f",message:"f"
+ };
+ if(adjectiveForms[w]){
+  const before=ws.slice(0,p).reverse();
+  const after=ws.slice(p+1);
+  let gender=null;
+  // English adjectives normally precede their noun: "a quiet room".
+  for(const n of after.slice(0,3)){if(nounGender[n]){gender=nounGender[n];break;}}
+  // Also handle predicate adjectives: "the room is bright".
+  if(!gender){
+   for(const n of before.slice(0,6)){if(nounGender[n]){gender=nounGender[n];break;}}
+  }
+  if(gender==="f")info.meaning=adjectiveForms[w][1];
+ }
  return info;
 }
 
