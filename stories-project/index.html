@@ -259,14 +259,15 @@ function getContextualWordInfo(word,sentence,wordIndex){
  for(const base of Object.keys(presentVerbBases)){
   presentFormToBase[base]=base;
   if(base==="be")continue;
-  if(base.endsWith("y"))presentFormToBase[base.slice(0,-1)+"ies"]=base;
+  if(/[^aeiou]y$/.test(base))presentFormToBase[base.slice(0,-1)+"ies"]=base;
+  else if(base.endsWith("y"))presentFormToBase[base+"s"]=base;
   else if(/(ch|sh|s|x|z|o)$/.test(base))presentFormToBase[base+"es"]=base;
   else presentFormToBase[base+"s"]=base;
  }
  Object.assign(presentFormToBase,{has:"have",goes:"go"});
  const pluralSubjects=new Set(["students","parents","sisters","brothers","friends","people","children","visitors","neighbors","adults","players","customers","workers","owners","birds","cars","books","plants","leaves","shops","students","cousins","classmates","animals","teachers","they","we"]);
- const feminineSubjects=new Set(["sara","nadia","lina","huda","mona","laila","nora","mother","sister","grandmother","aunt","woman","girl","nurse","waitress","librarian"]);
- const singularSubjects=new Set(["adam","sam","sara","yusuf","omar","nadia","sami","lina","huda","nabil","mona","rami","laila","nora","sara","mother","father","sister","brother","teacher","student","boy","girl","man","woman","doctor","nurse","baker","waiter","worker","guide","owner","shopkeeper","librarian","grandmother","grandfather","uncle","aunt","coach","captain","hairdresser","seller","neighbor","cat","dog","bird","bus","train","clock","bell","weather","sun","sky","family","school","class","team","shop","store","room","garden","house","book","it","he","she"]);
+ const feminineSubjects=new Set(["sara","nadia","lina","huda","mona","laila","nora","mother","sister","grandmother","aunt","woman","girl","nurse","waitress","librarian","family","school","room","garden","library","window","bus","sky","clock","city","village","street","sun","table","car","bag","door","beach","farm","kitchen","bedroom","letter","message","picture","photo","map","ticket","flower","plant","leaf","river","stream","umbrella"]);
+ const singularSubjects=new Set(["adam","sam","sara","yusuf","omar","nadia","sami","lina","huda","nabil","mona","rami","laila","nora","sara","mother","father","sister","brother","teacher","student","boy","girl","man","woman","doctor","nurse","baker","waiter","worker","guide","owner","shopkeeper","librarian","grandmother","grandfather","uncle","aunt","coach","captain","hairdresser","seller","neighbor","cat","dog","bird","bus","train","clock","bell","weather","sun","sky","family","school","class","team","shop","store","room","garden","house","book","city","library","window","street","bus","clock","beach","farm","kitchen","bedroom","door","table","car","bag","flower","plant","leaf","river","stream","umbrella","it","he","she"]);
  const subjectKind=()=>{
   const before=ws.slice(0,p);
   for(let k=before.length-1;k>=Math.max(0,before.length-7);k--){
