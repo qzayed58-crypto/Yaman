@@ -324,6 +324,11 @@
     if (event.key === 'Escape') lastWord = null;
   });
 
+  var arabicSerif = document.createElement('link');
+  arabicSerif.rel = 'stylesheet';
+  arabicSerif.href = 'https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap';
+  document.head.appendChild(arabicSerif);
+
   var style = document.createElement('style');
   style.textContent = [
     '.cue-sheet-label{margin:12px 0 4px;color:var(--muted);font-size:.78rem;font-weight:700;letter-spacing:.02em}',
