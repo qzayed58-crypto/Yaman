@@ -74,7 +74,9 @@ function makeClickableText(text){
  const chunks=text.match(/[^.!?]+[.!?]?/g)||[text];
  return chunks.map(chunk=>{
   const key=chunk.trim().toLowerCase().replace(/[“”"]/g,"").replace(/[.!?]+$/,"");
-  const pair=sentencePairs.find(p=>p[0].toLowerCase().replace(/[“”"]/g,"").replace(/[.!?]+$/,"")===key);
+  const sentenceIndex=chunks.indexOf(chunk);
+  const arabicChunks=(stories[current]?.ar||"").match(/[^.!؟?]+[.!؟?]?/g)||[];
+  const pair=sentencePairs.find(p=>p[0].toLowerCase().replace(/[“”"]/g,"").replace(/[.!?]+$/,"")===key)||[null,(arabicChunks[sentenceIndex]||stories[current]?.ar||"").trim()];
   const ar=pair?pair[1]:(stories[current]?.ar||"");
   const tokens=chunk.match(/[A-Za-z]+(?:'[A-Za-z]+)?|[^A-Za-z]+/g)||[chunk];
   const html=tokens.map(token=>{
