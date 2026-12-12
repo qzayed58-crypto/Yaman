@@ -211,14 +211,15 @@
     remembering:'التذكّر؛ أو يتذكّر', repairing:'إصلاح؛ أو يصلح', rested:'استراح',
     reviewed:'راجع؛ أو استعرض', risks:'مخاطر؛ أو يخاطر', sheets:'أوراق؛ أو ملاءات',
     workers:'عمّال'
+  };
 
   function normalizeText(value) {
-    return String(value || '').replace(/\\s+/g, ' ').trim();
+    return String(value || '').replace(/\s+/g, ' ').trim();
   }
   function currentStoryIndex() {
     var english = Array.prototype.map.call(root.querySelectorAll('.en'), function (el) {
       return el.textContent || '';
-    }).join('\\n\\n');
+    }).join('\n\n');
     var normalized = normalizeText(english);
     return window.DATA.stories.findIndex(function (story) {
       return normalizeText(story.text) === normalized;
@@ -229,12 +230,12 @@
     for (var i = 0; i < text.length; i++) {
       var ch = text.charAt(i);
       if (ch !== '.' && ch !== '?' && ch !== '!') continue;
-      if (ch === '.' && /\\b(?:Mr|Mrs)$/.test(text.slice(Math.max(start, i - 4), i))) continue;
+      if (ch === '.' && /\b(?:Mr|Mrs)$/.test(text.slice(Math.max(start, i - 4), i))) continue;
       var end = i + 1;
       while (end < text.length && /["'”’)]/.test(text.charAt(end))) end++;
-      if (end === text.length || /\\s/.test(text.charAt(end))) {
+      if (end === text.length || /\s/.test(text.charAt(end))) {
         parts.push({ start: start, end: end, text: text.slice(start, end).trim() });
-        while (end < text.length && /\\s/.test(text.charAt(end))) end++;
+        while (end < text.length && /\s/.test(text.charAt(end))) end++;
         start = end;
         i = end - 1;
       }
@@ -332,6 +333,6 @@
     '.cue-story-context-en{margin:0;color:var(--ink);font-family:"Literata",Georgia,"Times New Roman",serif;font-size:1.15rem;line-height:1.8;text-align:left;direction:ltr}',
     '.cue-story-context-ar{margin:6px 0 0;color:var(--ink);font-family:"Noto Naskh Arabic","Amiri",Georgia,serif;font-size:1.25rem;line-height:2;text-align:right;direction:rtl}',
     '.sh-exar{font-family:"Noto Naskh Arabic","Amiri",Georgia,serif!important}'
-  ].join('\\n');
+  ].join('\n');
   document.head.appendChild(style);
 })();
