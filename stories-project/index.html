@@ -25,11 +25,25 @@ button.action{border:0;background:#174b91;color:white;border-radius:10px;padding
 button.secondary{background:#e8eef7;color:#213b60}
 footer{text-align:center;color:#64748b;font-size:13px;padding:22px}
 @media(max-width:680px){.wrap{padding:12px}.layout{grid-template-columns:1fr}nav{order:0}.story-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.story-btn{font-size:13px}.english{font-size:17px}}
+
+.word-token{display:inline; padding:0 1px; border:0; border-radius:4px; background:transparent; color:inherit; font:inherit; line-height:inherit; cursor:pointer}
+.word-token:focus,.word-token:hover{background:#e4efff;outline:1px solid #9bbcf0}
+.sheet-backdrop{position:fixed;inset:0;background:#0b183366;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet-backdrop[hidden]{display:none}
+.bottom-sheet{width:min(100%,760px);max-height:78vh;overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding:12px 20px 28px;box-shadow:0 -8px 35px #0b183322;animation:rise .18s ease-out}
+@keyframes rise{from{transform:translateY(35px);opacity:.7}to{transform:translateY(0);opacity:1}}
+.sheet-handle{width:42px;height:5px;border-radius:8px;background:#cbd5e1;margin:0 auto 16px}
+.sheet-word{font-size:25px;font-weight:750;color:#174b91;margin:0 0 4px}
+.sheet-meaning{font-size:20px;font-weight:650;margin:0 0 12px}
+.sheet-context{background:#f1f6ff;border-radius:12px;padding:13px;line-height:1.8;margin:10px 0}
+.sheet-context .en{font-weight:600;direction:ltr;text-align:left}
+.sheet-context .ar{direction:rtl;text-align:right;margin-top:6px}
+.sheet-close{float:right;border:0;border-radius:9px;background:#e8eef7;padding:8px 12px;color:#213b60;cursor:pointer}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><h1>Yaman Stories</h1><p>Learn everyday English through short, simple stories. Read the story, check the Arabic translation, and learn useful words.</p></header>
+<header><h1>Yaman Stories</h1><p>Learn everyday English through short, simple stories. Tap any English word to see its Arabic meaning and the translated sentence in a bottom sheet.</p></header>
 <div class="layout">
 <nav><h2>Beginner stories</h2><div id="storyList" class="story-list"></div></nav>
 <main class="panel">
@@ -56,13 +70,47 @@ const stories = [
 {title:"A Helpful Neighbor",text:"Mr. Ali lives next door to Rami. One afternoon, Rami sees him carrying a heavy box. Rami offers to help. Together, they take the box inside the house. Mr. Ali thanks him and gives him some oranges from his garden. Rami is glad to help his neighbor.",ar:"يسكن السيد علي بجوار رامي. وفي أحد الأيام بعد الظهر، يراه رامي وهو يحمل صندوقاً ثقيلاً. يعرض رامي مساعدته. ويحملان الصندوق إلى داخل المنزل معاً. يشكره السيد علي ويعطيه بعض البرتقال من حديقته. يسعد رامي بمساعدة جاره.",words:[["neighbor","جار"],["next door","في البيت المجاور"],["heavy","ثقيل"],["offer","يعرض"],["glad","مسرور"]]},
 {title:"A Plan for Sunday",text:"Nora and her brother want to spend Sunday together. They make a simple plan. In the morning, they will visit the park and play football. After lunch, they will go to a bookshop. Nora wants to buy a storybook, and her brother wants a notebook. They are excited about their day.",ar:"تريد نورا وأخوها قضاء يوم الأحد معاً. يضعان خطة بسيطة. في الصباح، سيزوران الحديقة ويلعبان كرة القدم. وبعد الغداء، سيذهبان إلى متجر للكتب. تريد نورا شراء كتاب قصص، ويريد أخوها دفتراً. إنهما متحمسان لقضاء يومهما.",words:[["plan","خطة"],["spend","يقضي"],["park","حديقة"],["bookshop","متجر كتب"],["excited","متحمس"]]}
 ];
+
+const meaningMap={"my":"ـي / خاصتي","name":"اسم","is":"هو / يكون","nabil":"نبيل","and":"و","i":"أنا","am":"أكون","from":"من","yemen":"اليمن","live":"أعيش","in":"في","a":"أداة نكرة (ـٌ / واحد)","small":"صغير","house":"منزل","with":"مع","family":"العائلة","on":"في / على","first":"أولاً","day":"يوم","at":"في","new":"جديد","school":"مدرسة","meet":"ألتقي","boy":"فتى","named":"يُدعى","adam":"آدم","he":"هو","smiles":"يبتسم","says":"يقول","hello":"مرحباً","say":"أقول","nice":"سعيد / لطيف","to":"أن / إلى","you":"أنت","we":"نحن","sit":"نجلس","together":"معاً","talk":"نتحدث","during":"أثناء","lunch":"الغداء","the":"الـ (أداة تعريف)","end":"نهاية","of":"من / لـ","walk":"نمشي","home":"المنزل","happy":"سعيد","because":"لأن","have":"لدي / أملك","friend":"صديق","sara":"سارة","wakes":"تستيقظ","up":"إلى أعلى (مع wake: يستيقظ)","early":"مبكراً","every":"كل","morning":"صباح","makes":"تحضّر","her":"ـها","bed":"سرير","washes":"يغسل","face":"وجه","then":"ثم","eats":"تأكل","bread":"خبز","eggs":"بيض","for":"عن / من أجل","breakfast":"الإفطار","puts":"تضع","books":"كتب","bag":"كيس","leaves":"تغادر","seven":"السابعة / سبعة","she":"هي","walks":"تمشي","bus":"حافلة","stop":"موقف","waits":"تنتظر","likes":"تحب","start":"تبدأ","omar":"عمر","goes":"يذهب","market":"السوق","mother":"الأم","they":"هما / هم","need":"يحتاجون","some":"بعض","fruit":"فاكهة","vegetables":"خضراوات","chooses":"يختار","three":"ثلاثة","apples":"تفاحات","two":"اثنتان","oranges":"برتقال","tomatoes":"طماطم","buys":"تشتري","rice":"أرز","milk":"حليب","helps":"يساعد","carry":"يحمل","bags":"أكياس","make":"يعدّون","fresh":"طازج","salad":"سلطة","lina":"لينا","loves":"تحب","reading":"القراءة","saturday":"السبت","visits":"تزور","town":"المدينة","library":"مكتبة","looks":"تبحث","look":"يبحث","book":"كتاب","about":"عن","animals":"حيوانات","asks":"تسأل","librarian":"أمين المكتبة","help":"مساعدة","shows":"يري / يعرض","birds":"طيور","reads":"تقرأ","pages":"صفحات","borrows":"تستعير","plans":"تخطط","finish":"تنهي / تكمل","it":"إنه / هو","hassan":"حسن","wants":"يريد","leave":"يغادر","but":"لكن","cannot":"لا يستطيع","find":"يعثر على","his":"ـه / خاصته","key":"مفتاح","checks":"يتفقد","desk":"مكتب","under":"تحت","sofa":"أريكة","sister":"أخت","search":"يبحث","finally":"أخيراً","finds":"تجد","next":"بجانب / التالي","door":"باب","thanks":"يشكر","work":"العمل","decides":"يقرر","keep":"يحتفظ / يضع","same":"نفس","place":"مكان","raining":"تمطر","outside":"في الخارج","so":"لذلك","maya":"مايا","stays":"تبقى","cup":"كوب","tea":"شاي","sits":"تجلس","near":"بالقرب من","window":"نافذة","watches":"تشاهد","rain":"المطر","listens":"تستمع","sound":"صوت","water":"ماء","later":"لاحقاً","calls":"تتصل","their":"ـهم","few":"بضع","minutes":"دقائق","enjoys":"تستمتع","quiet":"هادئ","afternoon":"فترة ما بعد الظهر","today":"اليوم","yusuf":"يوسف","cook":"يطبخ","simple":"بسيط","recipe":"وصفة","chicken":"دجاج","cuts":"يقطع","onion":"بصلة","prepares":"يجهز","father":"والد","use":"يستخدم","stove":"موقد","safely":"بأمان","meal":"وجبة","smells":"تفوح رائحته","good":"جيد / طيب","mariam":"مريم","takes":"تستقل / يأخذ","visit":"يزور","aunt":"عمة / خالة","number":"رقم","before":"قبل","getting":"الصعود / الحصول","busy":"مزدحم","empty":"فارغ","seat":"مقعد","streets":"شوارع","as":"بينما / كما","moves":"تتحرك","through":"عبر","city":"مدينة","after":"بعد","twenty":"عشرون","gets":"تحصل / تنزل","off":"من (get off: ينزل)","mr":"السيد","ali":"علي","lives":"يسكن","one":"واحد / إحدى","sees":"يرى","him":"إياه / ـه","carrying":"يحمل","heavy":"ثقيل","box":"صندوق","offers":"يعرض","inside":"داخل","gives":"يعطي","garden":"حديقة","glad":"مسرور","neighbor":"جار","nora":"نورا","brother":"أخ","spend":"يقضي","sunday":"الأحد","plan":"خطة","will":"سوف","park":"حديقة","play":"يلعب","football":"كرة القدم","go":"يذهب","bookshop":"متجر كتب","buy":"يشتري","storybook":"كتاب قصص","notebook":"دفتر","are":"يكونون / هم","excited":"متحمسون"};
+const sentencePairs=[["My name is Nabil, and I am from Yemen.","اسمي نبيل، وأنا من اليمن."],["I live in a small house with my family.","أعيش في منزل صغير مع عائلتي."],["On my first day at a new school, I meet a boy named Adam.","في أول يوم لي في مدرسة جديدة، ألتقي فتى اسمه آدم."],["He smiles and says, “Hello!”","يبتسم ويقول: «مرحباً!»"],["I say, “Hello! Nice to meet you.”","أقول: «مرحباً! سعيد بلقائك»."],["We sit together and talk during lunch.","نجلس معاً ونتحدث أثناء الغداء."],["At the end of the day, we walk home together.","في نهاية اليوم، نعود إلى المنزل معاً."],["I am happy because I have a new friend.","أنا سعيد لأن لدي صديقاً جديداً."],["Sara wakes up early every morning.","تستيقظ سارة مبكراً كل صباح."],["She makes her bed and washes her face.","ترتب سريرها وتغسل وجهها."],["Then she eats bread and eggs for breakfast.","ثم تأكل الخبز والبيض على الإفطار."],["She puts her books in her bag and leaves the house at seven.","تضع كتبها في حقيبتها وتغادر المنزل في السابعة."],["She walks to the bus stop and waits for the school bus.","تمشي إلى موقف الحافلة وتنتظر حافلة المدرسة."],["Sara likes to start her day early.","تحب سارة أن تبدأ يومها مبكراً."],["Omar goes to the market with his mother.","يذهب عمر إلى السوق مع أمه."],["They need some fruit and vegetables.","يحتاجان إلى بعض الفاكهة والخضراوات."],["He chooses three apples, two oranges, and a bag of tomatoes.","يختار ثلاث تفاحات وبرتقالتين وكيساً من الطماطم."],["His mother buys rice and milk.","تشتري أمه الأرز والحليب."],["Omar helps her carry the bags home.","يساعدها عمر في حمل الأكياس إلى المنزل."],["They make a fresh salad for lunch.","يعدّان سلطة طازجة للغداء."],["Lina loves reading books.","تحب لينا قراءة الكتب."],["On Saturday, she visits the town library.","في يوم السبت، تزور مكتبة المدينة."],["She looks for a book about animals and asks the librarian for help.","تبحث عن كتاب عن الحيوانات وتسأل أمين المكتبة عن المساعدة."],["The librarian shows her a book about birds.","يريها أمين المكتبة كتاباً عن الطيور."],["Lina reads two pages and borrows the book.","تقرأ لينا صفحتين وتستعير الكتاب."],["She plans to finish it at home.","تخطط لإكماله في المنزل."],["Hassan wants to leave home, but he cannot find his key.","يريد حسن مغادرة المنزل، لكنه لا يستطيع العثور على مفتاحه."],["He checks his desk and looks under the sofa.","يتفقد مكتبه ويبحث تحت الأريكة."],["His sister helps him search.","تساعده أخته في البحث."],["Finally, she finds the key next to the door.","أخيراً، تجد المفتاح بجانب الباب."],["Hassan thanks her and leaves for work.","يشكرها حسن ويغادر إلى العمل."],["He decides to keep the key in the same place every day.","يقرر أن يضع المفتاح في المكان نفسه كل يوم."],["It is raining outside, so Maya stays at home.","تمطر في الخارج، لذلك تبقى مايا في المنزل."],["She makes a cup of tea and sits near the window.","تحضّر كوباً من الشاي وتجلس قرب النافذة."],["She watches the rain and listens to the sound of water.","تشاهد المطر وتستمع إلى صوت الماء."],["Later, she calls her friend and they talk for a few minutes.","لاحقاً، تتصل بصديقتها وتتحدثان لبضع دقائق."],["Maya enjoys the quiet afternoon.","تستمتع مايا بفترة الظهيرة الهادئة."],["Today, Yusuf wants to cook lunch.","يريد يوسف اليوم أن يطبخ الغداء."],["He reads a simple recipe for chicken and rice.","يقرأ وصفة بسيطة للدجاج والأرز."],["First, he washes the rice.","أولاً، يغسل الأرز."],["Then he cuts an onion and prepares the chicken.","ثم يقطع بصلة ويجهز الدجاج."],["His father helps him use the stove safely.","يساعده والده على استخدام الموقد بأمان."],["The meal smells good, and the family eats together.","تفوح من الطعام رائحة طيبة، وتأكل العائلة معاً."],["Mariam takes the bus to visit her aunt.","تستقل مريم الحافلة لزيارة عمتها."],["She checks the bus number before getting on.","تتحقق من رقم الحافلة قبل الصعود إليها."],["The bus is busy, but she finds an empty seat near the window.","الحافلة مزدحمة، لكنها تجد مقعداً فارغاً قرب النافذة."],["She watches the streets as the bus moves through the city.","تشاهد الشوارع بينما تتحرك الحافلة عبر المدينة."],["After twenty minutes, she gets off near her aunt's house.","بعد عشرين دقيقة، تنزل بالقرب من منزل عمتها."],["Mr. Ali lives next door to Rami.","يسكن السيد علي في المنزل المجاور لرامي."],["One afternoon, Rami sees him carrying a heavy box.","في أحد الأيام بعد الظهر، يرى رامي السيد علي وهو يحمل صندوقاً ثقيلاً."],["Rami offers to help.","يعرض رامي المساعدة."],["Together, they take the box inside the house.","يحملان الصندوق إلى داخل المنزل معاً."],["Mr. Ali thanks him and gives him some oranges from his garden.","يشكره السيد علي ويعطيه بعض البرتقال من حديقته."],["Rami is glad to help his neighbor.","يسعد رامي بمساعدة جاره."],["Nora and her brother want to spend Sunday together.","تريد نورا وأخوها قضاء يوم الأحد معاً."],["They make a simple plan.","يضعان خطة بسيطة."],["In the morning, they will visit the park and play football.","في الصباح، سيزوران الحديقة ويلعبان كرة القدم."],["After lunch, they will go to a bookshop.","بعد الغداء، سيذهبان إلى متجر للكتب."],["Nora wants to buy a storybook, and her brother wants a notebook.","تريد نورا شراء كتاب قصص، ويريد أخوها دفتراً."],["They are excited about their day.","إنهما متحمسان لقضاء يومهما."]];
+function normalizeWord(w){return w.toLowerCase().replace(/^[^a-z']+|[^a-z']+$/g,"")}
+function makeClickableText(text){
+ const chunks=text.match(/[^.!?]+[.!?]?/g)||[text];
+ return chunks.map(chunk=>{
+  const key=chunk.trim().toLowerCase().replace(/[“”"]/g,"").replace(/[.!?]+$/,"");
+  const pair=sentencePairs.find(p=>p[0].toLowerCase().replace(/[“”"]/g,"").replace(/[.!?]+$/,"")===key);
+  const ar=pair?pair[1]:"ترجمة الجملة ضمن سياق القصة.";
+  const tokens=chunk.match(/[A-Za-z]+(?:'[A-Za-z]+)?|[^A-Za-z]+/g)||[chunk];
+  const html=tokens.map(token=>{
+   if(!/[A-Za-z]/.test(token))return token;
+   const norm=normalizeWord(token);
+   const meaning=meaningMap[norm]||meaningMap[norm.replace(/s$/,"")]||"راجع معنى الكلمة ضمن الجملة";
+   return '<button type="button" class="word-token" data-word="'+token.replace(/"/g,"&quot;")+'" data-meaning="'+meaning.replace(/"/g,"&quot;")+'" data-en="'+chunk.trim().replace(/"/g,"&quot;")+'" data-ar="'+ar.replace(/"/g,"&quot;")+'">'+token+'</button>';
+  }).join("");
+  return html;
+ }).join(" ");
+}
+const sheet=document.getElementById("wordSheet");
+document.getElementById("storyText").addEventListener("click",e=>{
+ const b=e.target.closest(".word-token");if(!b)return;
+ document.getElementById("sheetWord").textContent=b.dataset.word;
+ document.getElementById("sheetMeaning").textContent=b.dataset.meaning;
+ document.getElementById("sheetEnglish").textContent=b.dataset.en;
+ document.getElementById("sheetArabic").textContent=b.dataset.ar;
+ sheet.hidden=false;document.body.style.overflow="hidden";
+});
+function closeWordSheet(){sheet.hidden=true;document.body.style.overflow=""}
+document.getElementById("closeSheet").onclick=closeWordSheet;
+sheet.addEventListener("click",e=>{if(e.target===sheet)closeWordSheet()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeWordSheet()});
+
 let current=0;
 const list=document.getElementById("storyList");
 function render(){
  const s=stories[current];
  document.getElementById("storyMeta").textContent="Level A1 · Story "+(current+1)+" of "+stories.length;
  document.getElementById("storyTitle").textContent=s.title;
- document.getElementById("storyText").textContent=s.text;
+ document.getElementById("storyText").innerHTML=makeClickableText(s.text);
  const tr=document.getElementById("translation");tr.textContent=s.ar;tr.hidden=true;
  document.getElementById("translationBtn").textContent="Show Arabic translation";
  document.getElementById("vocabulary").innerHTML=s.words.map(w=>'<div class="word"><b>'+w[0]+'</b>'+w[1]+'</div>').join("");
@@ -73,5 +121,13 @@ document.getElementById("translationBtn").onclick=()=>{const t=document.getEleme
 document.getElementById("nextBtn").onclick=()=>{current=(current+1)%stories.length;render()};
 render();
 </script>
-</body>
+
+<div id="wordSheet" class="sheet-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="sheetWord">
+ <section class="bottom-sheet">
+  <div class="sheet-handle"></div><button class="sheet-close" id="closeSheet" type="button">إغلاق ✕</button>
+  <p class="meta">معنى الكلمة في السياق</p><h2 class="sheet-word" id="sheetWord"></h2>
+  <p class="sheet-meaning" id="sheetMeaning" dir="rtl"></p>
+  <div class="sheet-context"><div class="en" id="sheetEnglish"></div><div class="ar" id="sheetArabic"></div></div>
+ </section>
+</div></body>
 </html>
