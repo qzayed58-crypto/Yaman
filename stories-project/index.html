@@ -144,7 +144,7 @@ function getContextualWordInfo(word,sentence,wordIndex){
   cool:["بارد","باردة"],kind:["لطيف","لطيفة"],friendly:["ودود","ودودة"],
   proud:["فخور","فخورة"],ready:["مستعد","مستعدة"],correct:["صحيح","صحيحة"],
   important:["مهم","مهمة"],special:["خاص","خاصة"],favorite:["مفضل","مفضلة"],
-  noisy:["مزعج","مزعجة"],quietly:["بهدوء","بهدوء"],sunny:["مشمس","مشمسة"],dark:["مظلم","مظلمة"],calm:["هادئ","هادئة"],tidy:["مرتب","مرتبة"],cloudy:["غائم","غائمة"],pleased:["مسرور","مسرورة"],thirsty:["عطشان","عطشى"],hungry:["جائع","جائعة"],lovely:["جميل","جميلة"],windy:["عاصف","عاصفة"],slow:["بطيء","بطيئة"],cool:["منعش","منعشة"],soft:["هادئ","هادئة"]
+  noisy:["مزعج","مزعجة"],quietly:["بهدوء","بهدوء"],sunny:["مشمس","مشمسة"],dark:["مظلم","مظلمة"],calm:["هادئ","هادئة"],tidy:["مرتب","مرتبة"],cloudy:["غائم","غائمة"],pleased:["مسرور","مسرورة"],thirsty:["عطشان","عطشى"],hungry:["جائع","جائعة"],lovely:["جميل","جميلة"],windy:["عاصف","عاصفة"],slow:["بطيء","بطيئة"],soft:["هادئ","هادئة"]
  };
  const nounGender={
   room:"f",house:"m",home:"m",garden:"f",library:"f",window:"f",street:"m",school:"f",family:"f",week:"m",air:"m",neck:"f",jacket:"f",job:"f",habit:"f",
@@ -167,14 +167,18 @@ function getContextualWordInfo(word,sentence,wordIndex){
  if(adjectiveForms[w]){
   const before=ws.slice(0,p).reverse();
   const after=ws.slice(p+1);
-  let gender=null;
+  let gender=null, describedNoun=null;
   // English adjectives normally precede their noun: "a quiet room".
-  for(const n of after.slice(0,3)){if(nounGender[n]){gender=nounGender[n];break;}}
+  for(const n of after.slice(0,3)){if(nounGender[n]){gender=nounGender[n];describedNoun=n;break;}}
   // Also handle predicate adjectives: "the room is bright".
   if(!gender){
-   for(const n of before.slice(0,6)){if(nounGender[n]){gender=nounGender[n];break;}}
+   for(const n of before.slice(0,6)){if(nounGender[n]){gender=nounGender[n];describedNoun=n;break;}}
   }
-  if(gender==="f"){info.meaning=adjectiveForms[w][1];info.note="هذه صفة، وقد جاءت هنا لوصف اسم مؤنث؛ لذلك ظهرت بصيغة المؤنث في العربية."; }
+  if(gender==="f"){info.meaning=adjectiveForms[w][1];info.note="هذه صفة، وقد جاءت هنا لوصف اسم مؤنث؛ لذلك ظهرت بصيغة المؤنث في العربية.";}
+  const masculinePlural=["students","neighbors","people","children","parents","friends","visitors","adults","players","customers"];
+  if(gender==="m"&&masculinePlural.includes(describedNoun)&&w==="proud"){info.meaning="فخورون";}
+  if(w==="cool"&&["air","breeze"].includes(describedNoun)){info.meaning=gender==="f"?"منعشة":"منعش";}
+  if(w==="fresh"&&describedNoun==="air"){info.meaning=gender==="f"?"منعشة":"منعش";}
  }
  return info;
 }
