@@ -69,6 +69,7 @@ footer{text-align:center;color:#64748b;font-size:13px;padding:22px}
   <div class="sheet-handle"></div><button class="sheet-close" id="closeSheet" type="button">إغلاق ✕</button>
   <p class="meta">معنى الكلمة في السياق</p><h2 class="sheet-word" id="sheetWord"></h2>
   <p class="sheet-meaning" id="sheetMeaning" dir="rtl"></p>
+  <p class="meta" id="sheetNote" dir="rtl"></p>
   <div class="sheet-context"><div class="en" id="sheetEnglish"></div><div class="ar" id="sheetArabic"></div></div>
  </section>
 </div>
@@ -92,6 +93,32 @@ const sentencePairs=[["My name is Nabil, and I am from Yemen.","اسمي نبي�
 Object.assign(meaningMap,{
 teaches:"يدرّس",dishes:"أطباق",grandparents:"الجدان",love:"يحب",strong:"قوي",fill:"يملأ",fan:"مروحة",throws:"يرمي",catch:"يمسك",sometimes:"أحياناً",becomes:"يصبح",dark:"مظلم",too:"أيضاً / أكثر من اللازم",shoe:"حذاء",assistant:"مساعد",pairs:"أزواج",try:"يحاول",pair:"زوج",around:"حول",size:"حجم",pays:"يدفع",baker:"خباز",making:"صنع / إعداد",line:"طابور / خط",greet:"يحيّي",loaves:"أرغفة",still:"ما زال",behind:"خلف",flower:"زهرة",yellow:"أصفر",beautiful:"جميل",picture:"صورة",sunny:"مشمس",sandwiches:"شطائر",bottle:"زجاجة",grass:"عشب",fountain:"نافورة",tired:"متعب",usually:"عادةً",maths:"رياضيات",hungry:"جائع",closer:"أقرب",quietly:"بهدوء",bowl:"وعاء",beside:"بجانب",leaf:"ورقة نبات",hope:"يأمل",safe:"آمن",past:"بجانب / ماضٍ",let:"يسمح / يدع",older:"أكبر سناً",thursday:"الخميس",yesterday:"أمس",answer:"إجابة / يجيب",tell:"يخبر",pain:"ألم",stomach:"معدة",should:"ينبغي",while:"بينما",sink:"حوض",soap:"صابون",towel:"منشفة",cupboard:"خزانة",wipe:"يمسح",sweep:"يكنس",floor:"أرضية",tidy:"مرتب / يرتب",monday:"الاثنين",different:"مختلف",introduce:"يعرّف",playground:"ملعب",nobody:"لا أحد",or:"أو",puzzle:"أحجية",film:"فيلم",prepare:"يحضّر",lovely:"جميل",mix:"يخلط",flour:"دقيق",sugar:"سكر",oven:"فرن",decorate:"يزين",blows:"ينفخ",candles:"شموع",calm:"هادئ",shells:"أصداف",umbrella:"مظلة",things:"أشياء",all:"كل / جميع",trying:"يحاول",gate:"بوابة",hold:"يمسك",continues:"يواصل",putting:"يضع",if:"إذا",piece:"قطعة",pieces:"قطع",shares:"يتقاسم",grapes:"عنب",thinks:"يعتقد",sharing:"مشاركة",thing:"شيء",add:"يضيف",eraser:"ممحاة",ruler:"مسطرة",tuesday:"الثلاثاء",remember:"يتذكر",left:"يسار / غادر",builds:"يبني",nest:"عش",hear:"يسمع",fly:"يطير",call:"يتصل / ينادي",celebrate:"يحتفل",waiter:"نادل",menu:"قائمة الطعام",choose:"يختار",leaving:"مغادرة",riding:"يركب",was:"كان",young:"صغير السن",were:"كانوا / كنتم",fewer:"أقل عدداً",half:"نصف",holiday:"عطلة",stories:"قصص",childhood:"طفولة",how:"كيف",always:"دائماً",station:"محطة",screen:"شاشة",platform:"رصيف / منصة",worker:"عامل",above:"فوق",journey:"رحلة",event:"حدث / مناسبة",clothes:"ملابس",changing:"تغيير",fits:"يناسب",hang:"يعلّق",radio:"مذياع",north:"الشمال",country:"بلد",may:"قد / مايو",change:"يغيّر / تغيير",cloudy:"غائم",heard:"سمع",quickly:"بسرعة",pay:"يدفع",everything:"كل شيء",remembering:"تذكّر",missing:"مفقود",living:"يعيش / معيشة",remembers:"يتذكر",cushion:"وسادة",reach:"يصل إلى",high:"مرتفع",down:"أسفل",pour:"يسكب",finishes:"ينهي",points:"نقاط",funny:"مضحك",frame:"إطار",hani:"هاني",pass:"يمرر / يمر",workers:"عمال",fixing:"إصلاح",classes:"صفوف",wishes:"أمنيات",friendly:"ودود",nearby:"بالقرب",frost:"صقيع",coat:"معطف",scarf:"وشاح",gloves:"قفازات",wet:"مبلل",handle:"مقبض / يتعامل مع",brakes:"مكابح",ride:"يركب / جولة",practise:"يتدرب",without:"دون",helmet:"خوذة",rows:"صفوف",tomato:"طماطم",cucumber:"خيار",cut:"يقطع",plate:"طبق",pleased:"مسرور",untidy:"غير مرتب",windy:"عاصف",lying:"مستلقي / يكذب",area:"منطقة",broom:"مكنسة",pavement:"رصيف المشاة",midday:"منتصف النهار",reminds:"يذكّر",prefers:"يفضّل",curtains:"ستائر",last:"الأخير / الماضي",shades:"درجات لون / ظلال",guide:"مرشد",entrance:"مدخل",map:"خريطة",elephants:"فيلة",what:"ماذا / ما",animal:"حيوان",neck:"رقبة",feed:"يطعم",sign:"لافتة",notes:"ملاحظات",closes:"يغلق",focus:"يركز",player:"لاعب",moving:"يتحرك",mistake:"خطأ",rule:"قاعدة",understand:"يفهم",agree:"يوافق",where:"أين",fare:"أجرة",printed:"مطبوع",wednesday:"الأربعاء",coach:"مدرب",entering:"دخول",side:"جانب",practises:"يتدرب",floating:"الطفو",thirty:"ثلاثون",shower:"دش / يستحم",snack:"وجبة خفيفة",ladder:"سلم",changes:"يغيّر",battery:"بطارية",even:"حتى / متساوٍ",problem:"مشكلة",affect:"يؤثر",notices:"يلاحظ",difficult:"صعب",text:"نص",worry:"يقلق",mistakes:"أخطاء",machine:"آلة",squeeze:"يعصر",pours:"يسكب",glasses:"أكواب / نظارات",something:"شيء ما",useful:"مفيد",cover:"غلاف / يغطي",wraps:"يغلّف",breeze:"نسيم",close:"يغلق / قريب",main:"رئيسي",buses:"حافلات",direction:"اتجاه",stand:"يقف",police:"الشرطة",officer:"شرطي / موظف",pharmacy:"صيدلية",prefer:"يفضّل",less:"أقل",traffic:"حركة المرور",lunchtime:"وقت الغداء",classmates:"زملاء الصف",yard:"ساحة",forgotten:"نسي",share:"يتقاسم",younger:"أصغر سناً",seeds:"بذور",soil:"تربة",tools:"أدوات",appear:"يظهر",grow:"ينمو",free:"متفرغ / مجاني",manage:"يدير / ينظم",strap:"سوار / حزام",set:"يضع / يضبط",earlier:"أبكر",daily:"يومي",schedule:"جدول",send:"يرسل",envelope:"ظرف",address:"عنوان",clearly:"بوضوح",stamp:"طابع",apartment:"شقة",building:"مبنى",person:"شخص",passing:"مرور",scores:"يسجل نقاطاً",captain:"قائد",goal:"هدف",shake:"يهز / يصافح",players:"لاعبون",son:"ابن",who:"مَن / الذي",age:"عمر",invites:"يدعو",become:"يصبح",pajamas:"ملابس النوم",instead:"بدلاً",easily:"بسهولة",regular:"منتظم",bedtime:"وقت النوم",photographs:"صور فوتوغرافية",years:"سنوات",ago:"منذ",travelled:"سافر",clear:"صافٍ / واضح",writing:"كتابة",case:"حالة / مقلمة",sharp:"حاد / مبري",classmate:"زميل صف",lends:"يعير",continue:"يواصل",sharpen:"يبري",broken:"مكسور",extra:"إضافي",drops:"قطرات / يسقط",shine:"يلمع",rainbow:"قوس قزح",steps:"درجات / خطوات",special:"خاص",spices:"توابل",nature:"طبيعة",date:"تاريخ / موعد",promise:"يعد / وعد",ideas:"أفكار",easier:"أسهل",drives:"يقود",service:"خدمة",stretch:"يمدّد",legs:"ساقان",receive:"يتلقى",taking:"أخذ",activity:"نشاط",label:"ملصق",appears:"يظهر",grandfather:"جد",forward:"إلى الأمام",hair:"شعر",sides:"جانبان",themselves:"أنفسهم",think:"يفكر / يعتقد",lot:"الكثير",follow:"يتبع",job:"وظيفة / مهمة",grew:"نشأ / نما",harbor:"ميناء",these:"هذه / هؤلاء",life:"حياة",shore:"شاطئ",far:"بعيد",wind:"رياح",seller:"بائع",weighs:"يزن",price:"سعر",sure:"متأكد",nothing:"لا شيء",damaged:"تالف",max:"ماكس",offer:"يعرض",smell:"يشم / رائحة",goodbye:"وداعاً",healthy:"صحي",habits:"عادات",group:"مجموعة",exercise:"تمرين / رياضة",sentences:"جمل",carrots:"جزر",potatoes:"بطاطس",bowls:"أوعية",spoons:"ملاعق",wonderful:"رائع",pleasant:"لطيف",energy:"طاقة",slow:"بطيء",hangs:"يعلّق",correct:"صحيح",stay:"يبقى",ice:"ثلج",cream:"كريمة",art:"فن",rainy:"ممطر",mud:"طين",cloth:"قطعة قماش",polish:"يلمّع",almost:"تقريباً",regularly:"بانتظام",public:"عام",tastes:"يتذوق",delicious:"لذيذ",made:"صنع",ring:"يرن / خاتم",electricity:"كهرباء",enter:"يدخل",fixes:"يصلح",sheet:"ورقة",fold:"يطوي",decorations:"زينة",hug:"عناق",several:"عدة",shapes:"أشكال",cloud:"سحابة",rabbit:"أرنب",section:"قسم",stream:"جدول ماء",usual:"معتاد",soft:"ناعم / هادئ",tomorrow:"غداً"
 });
+
+Object.assign(meaningMap,{anyone:"أيّ شخص",dream:"حُلْم / أمنية",your:"ـكَ / ـكِ (ضمير ملكية للمخاطَب)"});
+function getContextualWordInfo(word,sentence){
+ const w=normalizeWord(word), ws=(sentence.match(/[A-Za-z]+(?:'[A-Za-z]+)?/g)||[]).map(x=>x.toLowerCase()), p=ws.indexOf(w), next=ws[p+1]||"";
+ const info={meaning:getWordMeaning(word),note:""};
+ if(w==="a"||w==="an"){info.meaning="أداة تنكير";info.note="تسبق اسماً مفرداً غير محدد. لا تُترجم غالباً بكلمة مستقلة في العربية، لكنها تدل على أن المقصود واحد غير معيّن.";}
+ else if(w==="the"){info.meaning="أداة تعريف (الـ)";info.note="تحدد الاسم الذي بعدها، وتقابل غالباً (الـ) في العربية؛ لذلك لا تحتاج إلى ترجمة مستقلة.";}
+ else if(w==="to"){
+  const infinitives=["be","do","have","go","come","make","speak","visit","play","read","write","buy","help","learn","study","clean","carry","drink","eat","see","get","take","use","ask","work","save","meet","start","keep","put","talk","feel","rest","choose","explain","answer","return","bring","pick","catch","call","open","close","try","walk","live","know","find","give","tell","wear","wait","watch","listen","look","paint","water","remove","earn","spend","share","follow","become","arrive","enjoy","sit","smile","thank","wait"];
+  if(infinitives.includes(next)){info.meaning="أنْ";info.note="تأتي قبل الفعل لتكوين المصدر (to + verb)، وتُترجم مع الفعل غالباً، مثل: to learn = أن يتعلّم.";}
+  else{info.meaning="إلى";info.note="حرف جر يبيّن الاتجاه أو الوجهة أو الشخص المقصود. وقد يندمج مع الفعل في الترجمة العربية.";}
+ }
+ else if(["am","is","are"].includes(w)){info.meaning="فعل الكينونة (يكون)";info.note="يربط الفاعل بوصف أو اسم، أو يساعد في تكوين الزمن. كثيراً ما لا يُترجم منفرداً لأن معناه يظهر في تركيب الجملة العربية.";}
+ else if(["do","does","did"].includes(w)){info.meaning="فعل مساعد";info.note="يُستخدم لتكوين السؤال أو النفي أو التأكيد، ولا يُترجم عادةً وحده؛ بل يظهر أثره في صياغة الجملة العربية.";}
+ else if(w==="not"){info.meaning="أداة نفي";info.note="تنفي الفعل أو الوصف الذي معها، وتُترجم بحسب التركيب إلى لا أو ليس أو لم.";}
+ else if(w==="of"){info.meaning="حرف إضافة أو جر";info.note="يربط اسمين أو يبيّن علاقة الجزء بالكل أو الملكية أو المصدر؛ وقد يظهر في العربية على صورة إضافة دون كلمة مستقلة.";}
+ else if(w==="and"){info.meaning="وَ";info.note="حرف عطف يربط بين كلمتين أو جملتين.";}
+ else if(w==="your"){info.meaning="ـكَ / ـكِ";info.note="ضمير ملكية للمخاطَب، يبيّن أن الشيء يخص الشخص الذي نتحدث إليه.";}
+ else if(w==="anyone"){info.meaning="أيّ شخص / أحد";info.note="تشير إلى شخص غير محدد. وفي النفي مثل does not know anyone يكون المعنى: لا يعرف أحداً.";}
+ else if(w==="dream"){info.meaning="حُلْم / أمنية";info.note="تعني هنا أمنية أو هدفاً يتمنى الشخص تحقيقه، لا حلماً أثناء النوم.";}
+ else if(w==="because"){info.meaning="لأنّ";info.note="أداة ربط تقدّم سبب ما قبلها.";}
+ else if(w==="every"){info.meaning="كلّ";info.note="تدل على الشمول والتكرار؛ ومع day تعني every day: كل يوم.";}
+ else if(w==="there"){info.meaning="هناك";info.note="تُستخدم لتقديم وجود شيء، مثل there is/there are = يوجد.";}
+ return info;
+}
+
 function getWordMeaning(word){
  const w=normalizeWord(word);
  if(meaningMap[w]) return meaningMap[w];
@@ -121,8 +148,9 @@ function makeClickableText(text){
   const html=tokens.map(token=>{
    if(!/[A-Za-z]/.test(token))return token;
    const norm=normalizeWord(token);
-   const meaning=getWordMeaning(token);
-   return '<button type="button" class="word-token" data-word="'+token.replace(/"/g,"&quot;")+'" data-meaning="'+meaning.replace(/"/g,"&quot;")+'" data-en="'+chunk.trim().replace(/"/g,"&quot;")+'" data-ar="'+ar.replace(/"/g,"&quot;")+'">'+token+'</button>';
+   const info=getContextualWordInfo(token,chunk);
+   const meaning=info.meaning;
+   return '<button type="button" class="word-token" data-word="'+token.replace(/"/g,"&quot;")+'" data-meaning="'+meaning.replace(/"/g,"&quot;")+'" data-note="'+info.note.replace(/"/g,"&quot;")+'" data-en="'+chunk.trim().replace(/"/g,"&quot;")+'" data-ar="'+ar.replace(/"/g,"&quot;")+'">'+token+'</button>';
   }).join("");
   return html;
  }).join(" ");
@@ -132,6 +160,7 @@ document.getElementById("storyText").addEventListener("click",e=>{
  const b=e.target.closest(".word-token");if(!b)return;
  document.getElementById("sheetWord").textContent=b.dataset.word;
  document.getElementById("sheetMeaning").textContent=b.dataset.meaning;
+ document.getElementById("sheetNote").textContent=b.dataset.note||"المعنى المقصود للكلمة في هذه الجملة.";
  document.getElementById("sheetEnglish").textContent=b.dataset.en;
  document.getElementById("sheetArabic").textContent=b.dataset.ar;
  sheet.hidden=false;document.body.style.overflow="hidden";
