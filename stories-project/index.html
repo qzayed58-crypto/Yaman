@@ -104,9 +104,25 @@ teaches:"يدرّس",dishes:"أطباق",grandparents:"الجدان",love:"يح�
 });
 
 Object.assign(meaningMap,{anyone:"أيّ شخص",dream:"حُلْم / أمنية",your:"ـكَ / ـكِ (ضمير ملكية للمخاطَب)"});
-function getContextualWordInfo(word,sentence,wordIndex,translatedSentence){
+const storyContextMeanings = {
+ 0: [
+  {hello:"مرحباً",my:"ـي (ضمير ملكية)",name:"اسمي",is:"رابط بين الاسم والخبر، ولا يُترجم مستقلاً هنا",adam:"آدم"},
+  {i:"أنا",am:"أكون، وتظهر هنا في تركيب «أنا في»",twenty:"العشرين",years:"سنة",old:"من عمري"},
+  {i:"أنا",live:"أعيش",with:"مع",my:"ـي (ضمير ملكية)",family:"عائلتي",in:"في",a:"أداة تنكير لا مقابل مستقلاً لها هنا",small:"صغير",house:"منزل"},
+  {i:"أنا",like:"أحب",reading:"قراءة",books:"الكتب",and:"و",playing:"لعب",football:"كرة القدم"},
+  {i:"أنا",study:"أدرس",english:"اللغة الإنجليزية",every:"كل",day:"يوم",because:"لأنني",i:"أنا",want:"أريد",to:"أنْ",speak:"أتحدث",with:"مع",people:"أشخاص",from:"من",other:"أخرى",countries:"بلدان"},
+  {my:"ـي (ضمير ملكية)",dream:"حلمي",is:"هو، رابط بين المبتدأ والخبر",to:"أنْ",visit:"أزور",new:"جديدة",places:"أماكن",and:"و",make:"أكوّن",good:"جيدة",friends:"صداقات"}
+ ]
+};
+function getContextualWordInfo(word,sentence,wordIndex,translatedSentence,sentenceIndex){
  const w=normalizeWord(word), ws=(sentence.match(/[A-Za-z]+(?:'[A-Za-z]+)?/g)||[]).map(x=>x.toLowerCase()), p=Number.isInteger(wordIndex)?wordIndex:ws.indexOf(w), next=ws[p+1]||"";
- const info={meaning:getWordMeaning(word),note:""};\n const properNames={adam:"اسم ولد",sam:"اسم ولد",sara:"اسم بنت",yusuf:"اسم ولد",omar:"اسم ولد",nadia:"اسم بنت",sami:"اسم ولد",lina:"اسم بنت",huda:"اسم بنت",nabil:"اسم ولد",mona:"اسم بنت",rami:"اسم ولد",laila:"اسم بنت",nora:"اسم بنت",maya:"اسم بنت",hassan:"اسم ولد",mariam:"اسم بنت",ali:"اسم ولد",khalid:"اسم ولد",rana:"اسم بنت",maha:"اسم بنت"};
+ const info={meaning:getWordMeaning(word),note:""};
+ const authoredStoryMeaning=storyContextMeanings[current]?.[sentenceIndex]?.[w];
+ if(authoredStoryMeaning){
+  info.meaning=authoredStoryMeaning;
+  info.note=({adam:"اسم ولد.",hello:"تحية تُقال عند اللقاء.",english:"اسم اللغة الإنجليزية.",football:"رياضة تُلعب بالقدم.",twenty:"عدد يدل على عشرين.",countries:"جمع country، ومعناها بلدان."})[w]||"هذا هو المعنى المستخرج من ترجمة هذه الجملة في هذه القصة.";
+  return info;
+ }\n const properNames={adam:"اسم ولد",sam:"اسم ولد",sara:"اسم بنت",yusuf:"اسم ولد",omar:"اسم ولد",nadia:"اسم بنت",sami:"اسم ولد",lina:"اسم بنت",huda:"اسم بنت",nabil:"اسم ولد",mona:"اسم بنت",rami:"اسم ولد",laila:"اسم بنت",nora:"اسم بنت",maya:"اسم بنت",hassan:"اسم ولد",mariam:"اسم بنت",ali:"اسم ولد",khalid:"اسم ولد",rana:"اسم بنت",maha:"اسم بنت"};
  if(properNames[w]){
   info.meaning=({adam:"آدم",sam:"سام",sara:"سارة",yusuf:"يوسف",omar:"عمر",nadia:"نادية",sami:"سامي",lina:"لينا",huda:"هدى",nabil:"نبيل",mona:"منى",rami:"رامي",laila:"ليلى",nora:"نورا",maya:"مايا",hassan:"حسن",mariam:"مريم",ali:"علي",khalid:"خالد",rana:"رنا",maha:"مها"})[w];
   info.note=properNames[w]+". يُكتب الاسم بالعربية ولا يُترجم ترجمة معجمية.";
@@ -418,6 +434,9 @@ function getContextualWordInfo(word,sentence,wordIndex,translatedSentence){
 }
 
 function getWordMeaning(word){
+ // No dictionary lookup: meanings are authored from each story sentence translation.
+ return "يُحدَّد من ترجمة الجملة";
+ /* legacy dictionary code retained temporarily but never executed */
  const w=normalizeWord(word);
  if(meaningMap[w]) return meaningMap[w];
  const candidates=[];
@@ -447,7 +466,7 @@ function makeClickableText(text){
    if(!/[A-Za-z]/.test(token))return token;
    const norm=normalizeWord(token);
    const wordPosition=tokens.slice(0,tokenIndex).filter(t=>/[A-Za-z]/.test(t)).length;
-   const info=getContextualWordInfo(token,chunk,wordPosition,ar);
+   const info=getContextualWordInfo(token,chunk,wordPosition,ar,sentenceIndex);
    const meaning=info.meaning;
    return '<button type="button" class="word-token" data-word="'+token.replace(/"/g,"&quot;")+'" data-meaning="'+meaning.replace(/"/g,"&quot;")+'" data-note="'+info.note.replace(/"/g,"&quot;")+'" data-en="'+chunk.trim().replace(/"/g,"&quot;")+'" data-ar="'+ar.replace(/"/g,"&quot;")+'">'+token+'</button>';
   }).join("");
