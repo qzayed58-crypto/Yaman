@@ -49,19 +49,21 @@ footer{text-align:center;color:#64748b;font-size:13px;padding:22px}
 <div id="levelGrid" class="level-grid"></div>
 </section>
 <section id="levelIndex" class="panel" hidden>
-<div class="actions"><button class="action secondary" id="backLevels">← All levels</button></div>
+<div class="actions"><button class="action secondary" id="backLevels">العودة إلى المستويات</button></div>
 <h2 id="levelHeading">Level 1</h2><p id="levelDescription"></p>
 <div id="storyList" class="story-list"></div>
 </section>
 <section id="storyScreen" class="panel" hidden>
-<div class="actions"><button class="action secondary" id="backStories">← Story index</button></div>
+<div class="actions"><button class="action secondary" id="backStories">العودة إلى فهرس القصص</button></div>
 <div class="meta" id="storyMeta"></div>
 <h2 id="storyTitle"></h2>
 <div class="english" id="storyText"></div>
-<div class="actions"><button class="action" id="translationBtn">Show Arabic translation</button></div>
+<div class="actions">
+<button class="action" id="translationBtn">رؤية الترجمة</button>
+<button class="action" id="newWordsBtn">الكلمات الجديدة</button>
+</div>
 <div id="translation" class="arabic" hidden></div>
-<div class="actions"><button class="action" id="newWordsBtn">الكلمات الجديدة</button></div>
-<div class="actions" style="justify-content:space-between"><button class="action secondary" id="prevBtn">← Previous story</button><button class="action secondary" id="nextBtn">Next story →</button></div>
+<div class="actions" style="justify-content:space-between"><button class="action secondary" id="prevBtn">القصة السابقة</button><button class="action secondary" id="nextBtn">القصة التالية</button></div>
 </section>
 <section id="newWordsScreen" class="panel" hidden>
 <div class="actions"><button class="action secondary" id="backToStory">← Back to story</button></div>
@@ -237,7 +239,7 @@ function renderStory(){
 }
 document.getElementById("backLevels").onclick=()=>renderLevels();
 document.getElementById("backStories").onclick=()=>openLevel(activeLevel);
-document.getElementById("translationBtn").onclick=()=>{const t=document.getElementById("translation");t.hidden=!t.hidden;document.getElementById("translationBtn").textContent=t.hidden?"Show Arabic translation":"Hide Arabic translation"};
+document.getElementById("translationBtn").onclick=()=>{const t=document.getElementById("translation");t.hidden=!t.hidden;document.getElementById("translationBtn").textContent=t.hidden?"رؤية الترجمة":"إخفاء الترجمة"};
 document.getElementById("nextBtn").onclick=()=>{const range=levelRanges[activeLevel];if(current<range.end-1){current++;renderStory()}};
 document.getElementById("prevBtn").onclick=()=>{const range=levelRanges[activeLevel];if(current>range.start){current--;renderStory()}};
 document.getElementById("newWordsBtn").onclick=openNewWords;
