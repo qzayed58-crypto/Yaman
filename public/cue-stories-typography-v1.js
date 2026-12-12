@@ -131,3 +131,187 @@
   else init();
   // Preview runtime never persists settings or modifies story content, audio, theme, or progress.
 })();
+
+/* CUE_STORY_CONTEXT_SHEET_V2 */
+(function () {
+  'use strict';
+  var root = document.getElementById('text');
+  var sheet = document.getElementById('sheet');
+  if (!root || !sheet || !window.DATA || !Array.isArray(window.DATA.stories)) return;
+
+  // Repair the one A2 record whose sentence translations were accidentally duplicated.
+  var a2Repair = window.DATA.stories.find(function (story) { return story.code === 'A2-006'; });
+  if (a2Repair) a2Repair.cl = [
+    'في يوم السبت، سمعت لينا صندوقًا يسقط في الشقة المجاورة.',
+    'كان جارها الجديد، السيد عمر، ينقل طاولة صغيرة وحده.',
+    'عرضت لينا المساعدة، وحملاها معًا إلى المطبخ.',
+    'دعاها إلى الشاي، لكنها كانت على وشك اللحاق بقطار.',
+    'قبل أن تغادر، أعطاها ورقة عليها رقم هاتفه وشكرها بحرارة.',
+    'جعلت بداية ودية المبنى يبدو مختلفًا.'
+  ];
+
+  var EXTRA = {
+    aden:'عدن (اسم مدينة)', ate:'أكل', bad:'سيئ', barn:'حظيرة', bat:'خفاش؛ وقد تعني مضربًا بحسب السياق',
+    bean:'فاصولياء', beans:'فاصولياء', bike:'دراجة', bite:'يعضّ؛ أو قضمة', branch:'غصن',
+    broke:'كسر؛ أو انكسر', bush:'شجيرة', cafe:'مقهى', camera:'كاميرا', camps:'مخيمات',
+    candles:'شموع', carrot:'جزرة', cheap:'رخيص', chicken:'دجاج', clap:'يصفّق',
+    cough:'يسعل؛ أو سعال', cow:'بقرة', crunchy:'مقرمش', cry:'يبكي', cutting:'يقطع؛ أو التقطيع',
+    dirty:'متّسخ', doctor:'طبيب', drives:'يقود', ducks:'بطّ؛ أو بطّات', eaten:'أُكِل؛ أو مأكول',
+    eid:'عيد', elephant:'فيل', excited:'متحمّس', farther:'أبعد', fingers:'أصابع', fire:'نار',
+    float:'يطفو', funny:'مضحك', gone:'ذهب؛ أو غادر', grandma:'الجدة', "grandma's":'الخاص بالجدة',
+    grandpa:'الجد', grass:'عشب', grocery:'بقالة؛ أو مشتريات البقالة', guest:'ضيف', hang:'يعلّق',
+    hay:'تبن', healthy:'صحي', hid:'أخفى؛ أو اختبأ', hits:'يضرب', hole:'ثقب', hoof:'حافر',
+    juice:'عصير', jump:'يقفز', kick:'يركل', kicks:'يركل', leak:'تسرّب', lee:'لي (اسم عائلة)',
+    lifts:'يرفع', loaf:'رغيف', loudspeaker:'مكبّر صوت', lunchbox:'علبة طعام', max:'ماكس (اسم شخص)',
+    "max's":'الخاص بماكس', medicine:'دواء', mia:'ميا (اسم شخص)', "mia's":'الخاص بميا',
+    misses:'يفتقد؛ أو يفوّت', mix:'يخلط', mixes:'يخلط', mom:'أم', mona:'منى (اسم شخص)',
+    mountain:'جبل', mouse:'فأر', movie:'فيلم', my:'ـي؛ أو الخاص بي', nest:'عش', net:'شبكة',
+    nice:'لطيف؛ أو جميل', noura:'نورة (اسم شخص)', oil:'زيت', parents:'الوالدان', plane:'طائرة',
+    planning:'التخطيط؛ أو يخطط', plate:'طبق', pool:'مسبح', popcorn:'فشار', postcard:'بطاقة بريدية',
+    prize:'جائزة', puddle:'بركة ماء صغيرة', rabbit:'أرنب', roots:'جذور', round:'مستدير؛ أو جولة',
+    sad:'حزين', scare:'يخيف', seaside:'شاطئ البحر', setting:'إعداد؛ أو مكان بحسب السياق',
+    sheep:'خروف؛ أو غنم', shell:'صدفة؛ أو قشرة', shells:'أصداف', shoot:'يطلق؛ أو يصوّر',
+    snowball:'كرة ثلج', son:'ابن', spell:'يتهجّى', square:'مربّع', star:'نجمة؛ أو نجم',
+    sweet:'حلو؛ أو لطيف', tennis:'التنس', test:'اختبار؛ أو يختبر', tie:'يربط؛ أو ربطة عنق',
+    tonight:'الليلة', toy:'لعبة', turtle:'سلحفاة', unknown:'مجهول',
+    unpacked:'أفرغ محتويات الحقيبة؛ أو فكّ التغليف', vet:'طبيب بيطري', wave:'موجة؛ أو يلوّح',
+    waves:'أمواج؛ أو يلوّح', wheel:'عجلة', wife:'زوجة', wood:'خشب', yemen:'اليمن', yesterday:'أمس',
+    background:'خلفية', bilal:'بلال (اسم شخص)', bunches:'عناقيد؛ أو مجموعات', chose:'اختار',
+    code:'رمز؛ أو شفرة', complete:'كامل؛ أو يُكمل', confirmation:'تأكيد', direction:'اتجاه',
+    doorway:'مدخل؛ أو فتحة الباب', due:'مستحق؛ أو بسبب', emergency:'حالة طوارئ',
+    explanation:'شرح؛ أو تفسير', fair:'عادل؛ أو معرض بحسب السياق', farid:'فريد (اسم شخص)',
+    fee:'رسوم', force:'قوة؛ أو يُجبر', forecast:'توقّع؛ أو نشرة جوية', glove:'قفاز',
+    guess:'يخمّن؛ أو تخمين', guessing:'التخمين', guests:'ضيوف', hinges:'مفصلات',
+    ingredient:'مكوّن', ink:'حبر', interview:'مقابلة', online:'عبر الإنترنت', organize:'ينظّم',
+    password:'كلمة مرور', private:'خاص؛ أو سري', rana:'رنا (اسم شخص)',
+    recognize:'يتعرّف على؛ أو يميّز', reliable:'موثوق', renew:'يجدّد', replace:'يستبدل',
+    scanned:'مسح ضوئيًا', screw:'برغي؛ أو يربط ببرغي', sell:'يبيع', serious:'جادّ؛ أو خطير',
+    sorted:'رتّب؛ أو مصنّف', squeak:'صرير؛ أو يصدر صريرًا', stepped:'خطا؛ أو داس',
+    swap:'يبدّل؛ أو تبادل', third:'الثالث', tighten:'يشدّ؛ أو يحكم الإغلاق',
+    tissue:'منديل ورقي؛ أو نسيج', tying:'يربط؛ أو الربط', usual:'معتاد',
+    volunteers:'متطوّعون', zip:'سحّاب؛ أو يغلق بالسحّاب'
+  };
+
+  function normalizeText(value) {
+    return String(value || '').replace(/\\s+/g, ' ').trim();
+  }
+  function currentStoryIndex() {
+    var english = Array.prototype.map.call(root.querySelectorAll('.en'), function (el) {
+      return el.textContent || '';
+    }).join('\\n\\n');
+    var normalized = normalizeText(english);
+    return window.DATA.stories.findIndex(function (story) {
+      return normalizeText(story.text) === normalized;
+    });
+  }
+  function sentenceAt(story, offset) {
+    var text = story.text || '', parts = [], start = 0;
+    for (var i = 0; i < text.length; i++) {
+      var ch = text.charAt(i);
+      if (ch !== '.' && ch !== '?' && ch !== '!') continue;
+      if (ch === '.' && /\\b(?:Mr|Mrs)$/.test(text.slice(Math.max(start, i - 4), i))) continue;
+      var end = i + 1;
+      while (end < text.length && /["'”’)]/.test(text.charAt(end))) end++;
+      if (end === text.length || /\\s/.test(text.charAt(end))) {
+        parts.push({ start: start, end: end, text: text.slice(start, end).trim() });
+        while (end < text.length && /\\s/.test(text.charAt(end))) end++;
+        start = end;
+        i = end - 1;
+      }
+    }
+    if (start < text.length) parts.push({ start: start, end: text.length, text: text.slice(start).trim() });
+    var index = parts.findIndex(function (part) { return offset >= part.start && offset <= part.end; });
+    if (index < 0) index = 0;
+    return { en: parts[index] ? parts[index].text : text, ar: (story.cl && story.cl[index]) || (story.tr && story.tr[0]) || '' };
+  }
+
+  var lastWord = null;
+  root.addEventListener('click', function (event) {
+    var word = event.target.closest && event.target.closest('.w');
+    if (word) lastWord = word;
+  });
+
+  function enhanceSheet() {
+    if (!lastWord || !sheet.classList.contains('show')) return;
+    var storyIndex = currentStoryIndex();
+    if (storyIndex < 0) return;
+    var story = window.DATA.stories[storyIndex];
+    if (!story || story.level > 2) return;
+    var offset = Number(lastWord.dataset.s || 0);
+    var signature = story.code + ':' + offset;
+    if (sheet.dataset.cueContextKey === signature && sheet.querySelector('.cue-story-context-card')) return;
+    var meaning = sheet.querySelector('.sh-ar');
+    if (!meaning) return;
+
+    var key = String(lastWord.dataset.w || lastWord.textContent || '').toLowerCase().replace(/’/g, "'");
+    var base = window.DATA.words && window.DATA.words[key] && window.DATA.words[key].a;
+    var fallback = EXTRA[key];
+    if ((!meaning.textContent || /لا توجد تفاصيل لهذه الكلمة/.test(meaning.textContent)) && fallback) meaning.textContent = fallback;
+
+    if (base && base !== meaning.textContent) {
+      var baseLabel = document.createElement('div');
+      baseLabel.className = 'cue-sheet-label';
+      baseLabel.textContent = 'المعنى الأساسي';
+      var baseText = document.createElement('p');
+      baseText.className = 'cue-sheet-meaning';
+      baseText.textContent = base;
+      meaning.parentNode.insertBefore(baseText, meaning);
+      meaning.parentNode.insertBefore(baseLabel, baseText);
+      var contextLabel = document.createElement('div');
+      contextLabel.className = 'cue-sheet-label';
+      contextLabel.textContent = 'المعنى في سياق القصة';
+      meaning.parentNode.insertBefore(contextLabel, meaning);
+    } else {
+      var label = document.createElement('div');
+      label.className = 'cue-sheet-label';
+      label.textContent = 'المعنى بالعربية';
+      meaning.parentNode.insertBefore(label, meaning);
+    }
+
+    var context = sentenceAt(story, offset);
+    var card = document.createElement('section');
+    card.className = 'cue-story-context-card';
+    var title = document.createElement('div');
+    title.className = 'cue-sheet-label';
+    title.textContent = 'الجملة التي وردت فيها';
+    var english = document.createElement('p');
+    english.className = 'cue-story-context-en';
+    english.dir = 'ltr';
+    english.textContent = context.en;
+    var translationTitle = document.createElement('div');
+    translationTitle.className = 'cue-sheet-label cue-sheet-label-ar';
+    translationTitle.textContent = 'الترجمة السياقية للجملة';
+    var arabic = document.createElement('p');
+    arabic.className = 'cue-story-context-ar';
+    arabic.dir = 'rtl';
+    arabic.textContent = context.ar;
+    card.appendChild(title);
+    card.appendChild(english);
+    card.appendChild(translationTitle);
+    card.appendChild(arabic);
+
+    var example = sheet.querySelector('.sh-ex');
+    if (example) example.remove();
+    sheet.appendChild(card);
+    sheet.dataset.cueContextKey = signature;
+  }
+
+  var observer = new MutationObserver(function () { enhanceSheet(); });
+  observer.observe(sheet, { childList: true, subtree: true });
+  root.addEventListener('click', function () { requestAnimationFrame(enhanceSheet); });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') lastWord = null;
+  });
+
+  var style = document.createElement('style');
+  style.textContent = [
+    '.cue-sheet-label{margin:12px 0 4px;color:var(--muted);font-size:.78rem;font-weight:700;letter-spacing:.02em}',
+    '.cue-sheet-meaning{margin:0 0 8px;font-family:"Noto Naskh Arabic","Amiri",Georgia,serif;font-size:1.22rem;line-height:1.8}',
+    '.sh-ar{font-family:"Noto Naskh Arabic","Amiri",Georgia,serif!important;font-size:1.35rem!important;line-height:1.9!important}',
+    '.cue-story-context-card{margin-top:14px;padding:14px;border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));border-radius:16px;background:color-mix(in srgb,var(--accent) 7%,var(--surface))}',
+    '.cue-story-context-en{margin:0;color:var(--ink);font-family:"Literata",Georgia,"Times New Roman",serif;font-size:1.15rem;line-height:1.8;text-align:left;direction:ltr}',
+    '.cue-story-context-ar{margin:6px 0 0;color:var(--ink);font-family:"Noto Naskh Arabic","Amiri",Georgia,serif;font-size:1.25rem;line-height:2;text-align:right;direction:rtl}',
+    '.sh-exar{font-family:"Noto Naskh Arabic","Amiri",Georgia,serif!important}'
+  ].join('\\n');
+  document.head.appendChild(style);
+})();
