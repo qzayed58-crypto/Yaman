@@ -210,7 +210,7 @@
     lasts:'يستمر؛ أو يدوم', layer:'طبقة', matches:'يطابق؛ أو مباريات', pressing:'الضغط؛ أو يضغط',
     remembering:'التذكّر؛ أو يتذكّر', repairing:'إصلاح؛ أو يصلح', rested:'استراح',
     reviewed:'راجع؛ أو استعرض', risks:'مخاطر؛ أو يخاطر', sheets:'أوراق؛ أو ملاءات',
-    workers:'عمّال'
+    windows:'نوافذ', workers:'عمّال'
   };
 
   function normalizeText(value) {
