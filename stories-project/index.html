@@ -80,10 +80,9 @@ function makeClickableText(text){
  const storyArabicSentences=(stories[current]?.ar||"").match(/[^.!?؟]+[.!?؟]?/g)||[stories[current]?.ar||""];
  return chunks.map((chunk,sentenceIndex)=>{
   const key=chunk.trim().toLowerCase().replace(/[“”"]/g,"").replace(/[.!?]+$/,"");
-  const sentenceIndex=chunks.indexOf(chunk);
-  const arabicChunks=(stories[current]?.ar||"").match(/[^.!؟?]+[.!؟?]?/g)||[];
-  const pair=sentencePairs.find(p=>p[0].toLowerCase().replace(/[“”"]/g,"").replace(/[.!?]+$/,"")===key)||[null,(arabicChunks[sentenceIndex]||stories[current]?.ar||"").trim()];
-  const ar=pair?pair[1]:(storyArabicSentences[sentenceIndex]||stories[current]?.ar||"");
+  const arabicForSentence=(storyArabicSentences[sentenceIndex]||"").trim();
+  const pair=sentencePairs.find(p=>p[0].toLowerCase().replace(/[“”"]/g,"").replace(/[.!?]+$/,"")===key);
+  const ar=arabicForSentence||pair?.[1]||stories[current]?.ar||"";
   const tokens=chunk.match(/[A-Za-z]+(?:'[A-Za-z]+)?|[^A-Za-z]+/g)||[chunk];
   const html=tokens.map(token=>{
    if(!/[A-Za-z]/.test(token))return token;
