@@ -104,8 +104,8 @@ teaches:"يدرّس",dishes:"أطباق",grandparents:"الجدان",love:"يح�
 });
 
 Object.assign(meaningMap,{anyone:"أيّ شخص",dream:"حُلْم / أمنية",your:"ـكَ / ـكِ (ضمير ملكية للمخاطَب)"});
-function getContextualWordInfo(word,sentence){
- const w=normalizeWord(word), ws=(sentence.match(/[A-Za-z]+(?:'[A-Za-z]+)?/g)||[]).map(x=>x.toLowerCase()), p=ws.indexOf(w), next=ws[p+1]||"";
+function getContextualWordInfo(word,sentence,wordIndex){
+ const w=normalizeWord(word), ws=(sentence.match(/[A-Za-z]+(?:'[A-Za-z]+)?/g)||[]).map(x=>x.toLowerCase()), p=Number.isInteger(wordIndex)?wordIndex:ws.indexOf(w), next=ws[p+1]||"";
  const info={meaning:getWordMeaning(word),note:""};
  if(w==="a"||w==="an"){info.meaning="أداة تنكير";info.note="تسبق اسماً مفرداً غير محدد. لا تُترجم غالباً بكلمة مستقلة في العربية، لكنها تدل على أن المقصود واحد غير معيّن.";}
  else if(w==="the"){info.meaning="أداة تعريف (الـ)";info.note="تحدد الاسم الذي بعدها، وتقابل غالباً (الـ) في العربية؛ لذلك لا تحتاج إلى ترجمة مستقلة.";}
@@ -144,21 +144,25 @@ function getContextualWordInfo(word,sentence){
   cool:["بارد","باردة"],kind:["لطيف","لطيفة"],friendly:["ودود","ودودة"],
   proud:["فخور","فخورة"],ready:["مستعد","مستعدة"],correct:["صحيح","صحيحة"],
   important:["مهم","مهمة"],special:["خاص","خاصة"],favorite:["مفضل","مفضلة"],
-  noisy:["مزعج","مزعجة"],quietly:["بهدوء","بهدوء"]
+  noisy:["مزعج","مزعجة"],quietly:["بهدوء","بهدوء"],sunny:["مشمس","مشمسة"],dark:["مظلم","مظلمة"],calm:["هادئ","هادئة"],tidy:["مرتب","مرتبة"],cloudy:["غائم","غائمة"],pleased:["مسرور","مسرورة"],thirsty:["عطشان","عطشى"],hungry:["جائع","جائعة"],lovely:["جميل","جميلة"],windy:["عاصف","عاصفة"],slow:["بطيء","بطيئة"],cool:["منعش","منعشة"]
  };
  const nounGender={
-  room:"f",house:"f",home:"m",garden:"f",library:"f",window:"f",street:"f",school:"f",
-  classroom:"f",kitchen:"f",bedroom:"f",door:"f",bag:"f",book:"m",desk:"m",chair:"m",
+  room:"f",house:"m",home:"m",garden:"f",library:"f",window:"f",street:"m",school:"f",
+  classroom:"m",class:"m",kitchen:"m",bedroom:"m",door:"m",bag:"f",book:"m",desk:"m",chair:"m",
   table:"f",car:"f",bus:"f",bicycle:"f",bike:"f",ball:"f",shop:"m",store:"m",
-  city:"f",town:"f",road:"f",path:"m",park:"m",beach:"f",sea:"m",water:"m",
-  sun:"m",sky:"m",weather:"m",morning:"m",afternoon:"m",evening:"m",day:"m",
-  night:"f",meal:"f",food:"m",soup:"f",tea:"m",glass:"m",shirt:"m",shoe:"f",
+  city:"f",town:"f",village:"f",road:"m",path:"m",park:"m",beach:"f",sea:"m",water:"m",
+  sun:"f",sky:"f",weather:"m",morning:"m",afternoon:"f",evening:"f",evenings:"f",day:"m",
+  night:"f",meal:"f",food:"m",soup:"f",tea:"m",glass:"m",shirt:"m",shoe:"m",
   shoes:"f",coat:"m",scarf:"m",tree:"f",flower:"f",plant:"f",leaf:"f",leaves:"f",
   clock:"f",watch:"f",phone:"m",picture:"f",photo:"f",map:"f",ticket:"f",
-  bridge:"m",boat:"f",farm:"f",field:"m",animal:"m",dog:"m",cat:"f",
-  teacher:"m",student:"m",friend:"m",boy:"m",girl:"f",man:"m",woman:"f",
-  mother:"f",father:"m",sister:"f",brother:"m",carpet:"m",floor:"m",wall:"m",
-  road:"f",seat:"m",box:"m",pencil:"m",pen:"m",letter:"f",message:"f"
+  bridge:"m",boat:"m",farm:"f",field:"m",animal:"m",dog:"m",cat:"f",
+  teacher:"f",student:"m",students:"m",friend:"m",friends:"m",boy:"m",girl:"f",man:"m",woman:"f",
+  mother:"f",father:"m",sister:"f",brother:"m",cousin:"m",carpet:"m",floor:"m",wall:"m",
+  seat:"m",box:"m",pencil:"m",pen:"m",letter:"f",message:"f",breeze:"m",
+  curtains:"f",plants:"f",walks:"f",journey:"f",music:"f",clothes:"f",
+  eggs:"f",plates:"f",books:"m",pages:"f",people:"m",children:"m",lights:"f",
+  windows:"f",doors:"m",streets:"m",cars:"f",buses:"f",bags:"f",houses:"m",
+  flowers:"f",birds:"m",cloud:"f",clouds:"f",river:"m",stream:"m",umbrella:"f"
  };
  if(adjectiveForms[w]){
   const before=ws.slice(0,p).reverse();
@@ -201,10 +205,11 @@ function makeClickableText(text){
   const pair=sentencePairs.find(p=>p[0].toLowerCase().replace(/[“”"]/g,"").replace(/[.!?]+$/,"")===key);
   const ar=arabicForSentence||pair?.[1]||stories[current]?.ar||"";
   const tokens=chunk.match(/[A-Za-z]+(?:'[A-Za-z]+)?|[^A-Za-z]+/g)||[chunk];
-  const html=tokens.map(token=>{
+  const html=tokens.map((token,tokenIndex)=>{
    if(!/[A-Za-z]/.test(token))return token;
    const norm=normalizeWord(token);
-   const info=getContextualWordInfo(token,chunk);
+   const wordPosition=tokens.slice(0,tokenIndex).filter(t=>/[A-Za-z]/.test(t)).length;
+   const info=getContextualWordInfo(token,chunk,wordPosition);
    const meaning=info.meaning;
    return '<button type="button" class="word-token" data-word="'+token.replace(/"/g,"&quot;")+'" data-meaning="'+meaning.replace(/"/g,"&quot;")+'" data-note="'+info.note.replace(/"/g,"&quot;")+'" data-en="'+chunk.trim().replace(/"/g,"&quot;")+'" data-ar="'+ar.replace(/"/g,"&quot;")+'">'+token+'</button>';
   }).join("");
