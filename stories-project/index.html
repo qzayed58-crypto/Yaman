@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Ten simple English stories for beginner learners, with Arabic translations and useful vocabulary.">
+<title>Yaman Stories — English for Beginners</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#172033;background:#f4f7fb}
+*{box-sizing:border-box}body{margin:0}.wrap{max-width:960px;margin:auto;padding:24px}
+header{background:#173f78;color:white;padding:34px 22px;border-radius:18px;margin:18px 0 22px}
+header h1{margin:0 0 8px;font-size:clamp(28px,5vw,42px)}header p{margin:0;color:#e3edff;line-height:1.7}
+.layout{display:grid;grid-template-columns:250px 1fr;gap:18px}
+nav,.panel{background:white;border:1px solid #e2e8f0;border-radius:16px;padding:18px}
+nav h2,.panel h2{margin:0 0 14px;font-size:18px}
+.story-btn{display:block;width:100%;text-align:left;padding:11px 12px;margin:6px 0;border:1px solid #e2e8f0;background:#fff;border-radius:10px;color:#26364d;cursor:pointer}
+.story-btn.active{background:#eaf2ff;border-color:#7aa8ed;color:#174b91;font-weight:700}
+.meta{color:#64748b;font-size:13px;margin-bottom:14px}
+.english{font-size:18px;line-height:1.9;color:#1e293b}
+.arabic{font-size:17px;line-height:2;text-align:right;direction:rtl;background:#f8fafc;border-radius:12px;padding:14px;margin-top:14px}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px;margin-top:12px}
+.word{background:#f1f6ff;border-radius:10px;padding:10px;font-size:14px}.word b{display:block;color:#174b91;margin-bottom:3px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+button.action{border:0;background:#174b91;color:white;border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:600}
+button.secondary{background:#e8eef7;color:#213b60}
+footer{text-align:center;color:#64748b;font-size:13px;padding:22px}
+@media(max-width:680px){.wrap{padding:12px}.layout{grid-template-columns:1fr}nav{order:0}.story-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.story-btn{font-size:13px}.english{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Yaman Stories</h1><p>Learn everyday English through short, simple stories. Read the story, check the Arabic translation, and learn useful words.</p></header>
+<div class="layout">
+<nav><h2>Beginner stories</h2><div id="storyList" class="story-list"></div></nav>
+<main class="panel">
+<div class="meta" id="storyMeta">Level A1 · Story 1 of 10</div>
+<h2 id="storyTitle">A New Friend</h2>
+<div class="english" id="storyText"></div>
+<div class="actions"><button class="action" id="translationBtn">Show Arabic translation</button><button class="action secondary" id="nextBtn">Next story →</button></div>
+<div id="translation" class="arabic" hidden></div>
+<h2 style="margin-top:24px">Useful vocabulary</h2><div id="vocabulary" class="words"></div>
+</main>
+</div>
+<footer>Yaman Stories · Beginner English practice</footer>
+</div>
+<script>
+const stories = [
+{title:"A New Friend",text:"My name is Nabil, and I am from Yemen. I live in a small house with my family. On my first day at a new school, I meet a boy named Adam. He smiles and says, “Hello!” I say, “Hello! Nice to meet you.” We sit together and talk during lunch. At the end of the day, we walk home together. I am happy because I have a new friend.",ar:"اسمي نبيل، وأنا من اليمن. أعيش في منزل صغير مع عائلتي. في أول يوم لي في مدرسة جديدة، ألتقي فتى اسمه آدم. يبتسم ويقول: «مرحباً!» فأقول: «مرحباً! سعيد بلقائك». نجلس معاً ونتحدث أثناء الغداء. وفي نهاية اليوم، نعود إلى المنزل معاً. أنا سعيد لأن لدي صديقاً جديداً.",words:[["first","الأول"],["school","مدرسة"],["smile","يبتسم"],["together","معاً"],["friend","صديق"]]},
+{title:"The Busy Morning",text:"Sara wakes up early every morning. She makes her bed and washes her face. Then she eats bread and eggs for breakfast. She puts her books in her bag and leaves the house at seven. She walks to the bus stop and waits for the school bus. Sara likes to start her day early.",ar:"تستيقظ سارة مبكراً كل صباح. ترتب سريرها وتغسل وجهها. ثم تأكل الخبز والبيض على الإفطار. تضع كتبها في حقيبتها وتغادر المنزل في السابعة. تمشي إلى موقف الحافلة وتنتظر حافلة المدرسة. تحب سارة أن تبدأ يومها مبكراً.",words:[["wake up","يستيقظ"],["early","مبكراً"],["breakfast","الإفطار"],["leave","يغادر"],["wait","ينتظر"]]},
+{title:"At the Market",text:"Omar goes to the market with his mother. They need some fruit and vegetables. He chooses three apples, two oranges, and a bag of tomatoes. His mother buys rice and milk. Omar helps her carry the bags home. They make a fresh salad for lunch.",ar:"يذهب عمر إلى السوق مع أمه. إنهما يحتاجان إلى بعض الفاكهة والخضراوات. يختار ثلاث تفاحات وبرتقالتين وكيساً من الطماطم. تشتري أمه الأرز والحليب. يساعدها عمر في حمل الأكياس إلى المنزل. ويعدّان سلطة طازجة للغداء.",words:[["market","السوق"],["choose","يختار"],["vegetables","خضراوات"],["carry","يحمل"],["fresh","طازج"]]},
+{title:"A Visit to the Library",text:"Lina loves reading books. On Saturday, she visits the town library. She looks for a book about animals and asks the librarian for help. The librarian shows her a book about birds. Lina reads two pages and borrows the book. She plans to finish it at home.",ar:"تحب لينا قراءة الكتب. وفي يوم السبت، تزور مكتبة المدينة. تبحث عن كتاب عن الحيوانات وتسأل أمين المكتبة عن المساعدة. يريها أمين المكتبة كتاباً عن الطيور. تقرأ لينا صفحتين وتستعير الكتاب. وتخطط لإكماله في المنزل.",words:[["library","مكتبة"],["look for","يبحث عن"],["librarian","أمين المكتبة"],["borrow","يستعير"],["finish","ينهي"]]},
+{title:"The Lost Key",text:"Hassan wants to leave home, but he cannot find his key. He checks his desk and looks under the sofa. His sister helps him search. Finally, she finds the key next to the door. Hassan thanks her and leaves for work. He decides to keep the key in the same place every day.",ar:"يريد حسن مغادرة المنزل، لكنه لا يستطيع العثور على مفتاحه. يتفقد مكتبه ويبحث تحت الأريكة. تساعده أخته في البحث. وأخيراً، تجد المفتاح بجانب الباب. يشكرها حسن ويغادر إلى العمل. ويقرر أن يضع المفتاح في المكان نفسه كل يوم.",words:[["key","مفتاح"],["find","يعثر على"],["check","يتفقد"],["finally","أخيراً"],["decide","يقرر"]]},
+{title:"A Rainy Day",text:"It is raining outside, so Maya stays at home. She makes a cup of tea and sits near the window. She watches the rain and listens to the sound of water. Later, she calls her friend and they talk for a few minutes. Maya enjoys the quiet afternoon.",ar:"تمطر في الخارج، لذلك تبقى مايا في المنزل. تحضّر كوباً من الشاي وتجلس قرب النافذة. تشاهد المطر وتستمع إلى صوت الماء. وبعد ذلك، تتصل بصديقتها وتتحدثان لبضع دقائق. تستمتع مايا بفترة الظهيرة الهادئة.",words:[["rain","مطر"],["outside","في الخارج"],["stay","يبقى"],["window","نافذة"],["quiet","هادئ"]]},
+{title:"Learning to Cook",text:"Today, Yusuf wants to cook lunch. He reads a simple recipe for chicken and rice. First, he washes the rice. Then he cuts an onion and prepares the chicken. His father helps him use the stove safely. The meal smells good, and the family eats together.",ar:"يريد يوسف اليوم أن يطبخ الغداء. يقرأ وصفة بسيطة للدجاج والأرز. أولاً، يغسل الأرز. ثم يقطع بصلة ويجهز الدجاج. يساعده والده على استخدام الموقد بأمان. تفوح من الطعام رائحة طيبة، وتأكل العائلة معاً.",words:[["cook","يطبخ"],["recipe","وصفة"],["wash","يغسل"],["prepare","يجهز"],["safely","بأمان"]]},
+{title:"The Bus Ride",text:"Mariam takes the bus to visit her aunt. She checks the bus number before getting on. The bus is busy, but she finds an empty seat near the window. She watches the streets as the bus moves through the city. After twenty minutes, she gets off near her aunt's house.",ar:"تستقل مريم الحافلة لزيارة عمتها. تتحقق من رقم الحافلة قبل الصعود إليها. الحافلة مزدحمة، لكنها تجد مقعداً فارغاً قرب النافذة. تشاهد الشوارع بينما تتحرك الحافلة عبر المدينة. وبعد عشرين دقيقة، تنزل بالقرب من منزل عمتها.",words:[["take the bus","يستقل الحافلة"],["number","رقم"],["busy","مزدحم"],["seat","مقعد"],["get off","ينزل"]]},
+{title:"A Helpful Neighbor",text:"Mr. Ali lives next door to Rami. One afternoon, Rami sees him carrying a heavy box. Rami offers to help. Together, they take the box inside the house. Mr. Ali thanks him and gives him some oranges from his garden. Rami is glad to help his neighbor.",ar:"يسكن السيد علي بجوار رامي. وفي أحد الأيام بعد الظهر، يراه رامي وهو يحمل صندوقاً ثقيلاً. يعرض رامي مساعدته. ويحملان الصندوق إلى داخل المنزل معاً. يشكره السيد علي ويعطيه بعض البرتقال من حديقته. يسعد رامي بمساعدة جاره.",words:[["neighbor","جار"],["next door","في البيت المجاور"],["heavy","ثقيل"],["offer","يعرض"],["glad","مسرور"]]},
+{title:"A Plan for Sunday",text:"Nora and her brother want to spend Sunday together. They make a simple plan. In the morning, they will visit the park and play football. After lunch, they will go to a bookshop. Nora wants to buy a storybook, and her brother wants a notebook. They are excited about their day.",ar:"تريد نورا وأخوها قضاء يوم الأحد معاً. يضعان خطة بسيطة. في الصباح، سيزوران الحديقة ويلعبان كرة القدم. وبعد الغداء، سيذهبان إلى متجر للكتب. تريد نورا شراء كتاب قصص، ويريد أخوها دفتراً. إنهما متحمسان لقضاء يومهما.",words:[["plan","خطة"],["spend","يقضي"],["park","حديقة"],["bookshop","متجر كتب"],["excited","متحمس"]]}
+];
+let current=0;
+const list=document.getElementById("storyList");
+function render(){
+ const s=stories[current];
+ document.getElementById("storyMeta").textContent="Level A1 · Story "+(current+1)+" of "+stories.length;
+ document.getElementById("storyTitle").textContent=s.title;
+ document.getElementById("storyText").textContent=s.text;
+ const tr=document.getElementById("translation");tr.textContent=s.ar;tr.hidden=true;
+ document.getElementById("translationBtn").textContent="Show Arabic translation";
+ document.getElementById("vocabulary").innerHTML=s.words.map(w=>'<div class="word"><b>'+w[0]+'</b>'+w[1]+'</div>').join("");
+ [...list.children].forEach((b,i)=>b.classList.toggle("active",i===current));
+}
+stories.forEach((s,i)=>{const b=document.createElement("button");b.className="story-btn";b.textContent=(i+1)+". "+s.title;b.onclick=()=>{current=i;render()};list.appendChild(b)});
+document.getElementById("translationBtn").onclick=()=>{const t=document.getElementById("translation");t.hidden=!t.hidden;document.getElementById("translationBtn").textContent=t.hidden?"Show Arabic translation":"Hide Arabic translation"};
+document.getElementById("nextBtn").onclick=()=>{current=(current+1)%stories.length;render()};
+render();
+</script>
+</body>
+</html>
