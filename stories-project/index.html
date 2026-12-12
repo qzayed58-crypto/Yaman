@@ -128,6 +128,7 @@ function getContextualWordInfo(word,sentence,wordIndex){
  // Conjugate present-simple verbs according to the subject in this sentence.
  // Each entry stores the Arabic forms for I, you, he/it, she, we, and they.
  const presentVerbBases={
+  be:["أكون","تكون","يكون","تكون","نكون","يكونون"],
   walk:["أمشي","تمشي","يمشي","تمشي","نمشي","يمشون"],
   write:["أكتب","تكتب","يكتب","تكتب","نكتب","يكتبون"],
   live:["أعيش","تعيش","يعيش","تعيش","نعيش","يعيشون"],
@@ -220,9 +221,9 @@ function getContextualWordInfo(word,sentence,wordIndex){
  for(const base of Object.keys(presentVerbBases)){
   presentFormToBase[base]=base;
   if(base==="be")continue;
-  presentFormToBase[base+"s"]=base;
   if(base.endsWith("y"))presentFormToBase[base.slice(0,-1)+"ies"]=base;
-  if(["go","do"].includes(base))presentFormToBase[base+"es"]=base;
+  else if(/(ch|sh|s|x|z|o)$/.test(base))presentFormToBase[base+"es"]=base;
+  else presentFormToBase[base+"s"]=base;
  }
  Object.assign(presentFormToBase,{has:"have",does:"do",goes:"go",is:"be",am:"be",are:"be"});
  const pluralSubjects=new Set(["students","parents","sisters","brothers","friends","people","children","visitors","neighbors","adults","players","customers","workers","owners","birds","cars","books","plants","leaves","shops","students","cousins","classmates","animals","teachers","they","we"]);
@@ -291,7 +292,7 @@ function getContextualWordInfo(word,sentence,wordIndex){
   windows:"f",doors:"m",streets:"m",cars:"f",buses:"f",bags:"f",houses:"m",
   flowers:"f",birds:"m",cloud:"f",clouds:"f",river:"m",stream:"m",umbrella:"f"
  };
- if(adjectiveForms[w]){
+ if(adjectiveForms[w]&&!verbBase){
   const before=ws.slice(0,p).reverse();
   const after=ws.slice(p+1);
   let gender=null, describedNoun=null;
