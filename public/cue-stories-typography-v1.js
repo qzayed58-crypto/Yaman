@@ -189,8 +189,28 @@
     sorted:'رتّب؛ أو مصنّف', squeak:'صرير؛ أو يصدر صريرًا', stepped:'خطا؛ أو داس',
     swap:'يبدّل؛ أو تبادل', third:'الثالث', tighten:'يشدّ؛ أو يحكم الإغلاق',
     tissue:'منديل ورقي؛ أو نسيج', tying:'يربط؛ أو الربط', usual:'معتاد',
-    volunteers:'متطوّعون', zip:'سحّاب؛ أو يغلق بالسحّاب'
-  };
+    volunteers:'متطوّعون', zip:'سحّاب؛ أو يغلق بالسحّاب',
+    bananas:'موز', "brother's":'الخاص بالأخ', cans:'علب', cats:'قطط', checking:'التحقّق؛ أو يفحص',
+    "child's":'الخاص بالطفل', choosing:'الاختيار؛ أو يختار', counts:'يعدّ؛ أو عدد', evenly:'بالتساوي',
+    explains:'يشرح', farmer:'مزارع', "father's":'الخاص بالأب', feeder:'معلف؛ أو وعاء طعام للحيوان',
+    feeding:'إطعام؛ أو يطعم', fills:'يملأ', hats:'قبعات', helping:'المساعدة؛ أو يساعد',
+    hides:'يخفي؛ أو يختبئ', laces:'أربطة الحذاء', leads:'يقود؛ أو يؤدي إلى', liked:'أحبّ؛ أو أعجب بـ',
+    likes:'يحبّ؛ أو يعجبه', "lina's":'الخاص بلينا', listens:'يستمع', loves:'يحبّ', marks:'علامات؛ أو درجات',
+    meets:'يلتقي', notebooks:'دفاتر', others:'آخرون', packing:'حزم الأمتعة؛ أو التعبئة',
+    packs:'يحزم؛ أو يعبّئ', photos:'صور', picks:'يختار؛ أو يلتقط', plays:'يلعب؛ أو يعزف',
+    poster:'ملصق؛ أو إعلان', pours:'يسكب', practices:'يتدرّب؛ أو يمارس', preparing:'يجهّز؛ أو التحضير',
+    proudly:'بفخر', rained:'أمطرت', recorder:'مسجّل؛ أو آلة تسجيل', resting:'يستريح؛ أو الراحة',
+    rests:'يستريح', "sami's":'الخاص بسامي', seats:'مقاعد', "sister's":'الخاص بالأخت',
+    spending:'قضاء الوقت؛ أو الإنفاق', sticks:'أعواد؛ أو يلتصق', studies:'يدرس؛ أو دراسات',
+    studying:'الدراسة؛ أو يدرس', talks:'يتحدث', throws:'يرمي', tidied:'رتّب؛ أو نظّف',
+    watering:'يسقي؛ أو ريّ النباتات',
+    "bag's":'الخاص بالحقيبة', charged:'شحن؛ أو اتهم بحسب السياق', collected:'جمع',
+    counted:'عدّ؛ أو أحصى', "cousin's":'الخاص بابن/ابنة العم أو الخال', drinking:'الشرب؛ أو يشرب',
+    "everyone's":'الخاص بالجميع', groups:'مجموعات', houses:'منازل', indoors:'في الداخل',
+    lasts:'يستمر؛ أو يدوم', layer:'طبقة', matches:'يطابق؛ أو مباريات', pressing:'الضغط؛ أو يضغط',
+    remembering:'التذكّر؛ أو يتذكّر', repairing:'إصلاح؛ أو يصلح', rested:'استراح',
+    reviewed:'راجع؛ أو استعرض', risks:'مخاطر؛ أو يخاطر', sheets:'أوراق؛ أو ملاءات',
+    workers:'عمّال'
 
   function normalizeText(value) {
     return String(value || '').replace(/\\s+/g, ' ').trim();
