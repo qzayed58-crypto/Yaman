@@ -10,7 +10,7 @@
 *{box-sizing:border-box}body{margin:0}.wrap{max-width:960px;margin:auto;padding:24px}
 header{background:#173f78;color:white;padding:34px 22px;border-radius:18px;margin:18px 0 22px}
 header h1{margin:0 0 8px;font-size:clamp(28px,5vw,42px);color:#fff}header p{margin:0;color:#e3edff;line-height:1.7}
-.layout{display:grid;grid-template-columns:250px 1fr;gap:18px}
+.level-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}.level-card{display:block;width:100%;text-align:left;padding:20px;border:1px solid #dbe5f2;background:#f8fbff;border-radius:14px;color:#173f78;cursor:pointer}.level-card strong{display:block;font-size:20px;margin-bottom:6px}.level-card span{color:#64748b;font-size:14px}.story-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}.story-btn{margin:0}.panel[hidden]{display:none!important}
 nav,.panel{background:white;border:1px solid #e2e8f0;border-radius:16px;padding:18px}
 nav h2,.panel h2{margin:0 0 14px;font-size:18px;color:#d92d20}
 .story-btn{display:block;width:100%;text-align:left;padding:11px 12px;margin:6px 0;border:1px solid #e2e8f0;background:#fff;border-radius:10px;color:#26364d;cursor:pointer}
@@ -24,7 +24,7 @@ nav h2,.panel h2{margin:0 0 14px;font-size:18px;color:#d92d20}
 button.action{border:0;background:#174b91;color:white;border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:600}
 button.secondary{background:#e8eef7;color:#213b60}
 footer{text-align:center;color:#64748b;font-size:13px;padding:22px}
-@media(max-width:680px){.wrap{padding:12px}.layout{grid-template-columns:1fr}main{order:-1}.story-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.story-btn{font-size:13px}.english{font-size:17px}}
+@media(max-width:680px){.wrap{padding:12px}.story-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.story-btn{font-size:13px;padding:10px 8px}.english{font-size:17px}}
 
 .word-token{display:inline; padding:0 1px; border:0; border-radius:4px; background:transparent; color:inherit; font:inherit; line-height:inherit; cursor:pointer}
 .word-token:focus,.word-token:hover{background:#e4efff;outline:1px solid #9bbcf0}
@@ -44,17 +44,24 @@ footer{text-align:center;color:#64748b;font-size:13px;padding:22px}
 <body>
 <div class="wrap">
 <header><h1>Yaman Stories</h1><p>Learn everyday English through short, simple stories. Tap any English word to see its Arabic meaning and the translated sentence in a bottom sheet.</p></header>
-<div class="layout">
-<nav><h2>Beginner stories</h2><div id="storyList" class="story-list"></div></nav>
-<main class="panel">
-<div class="meta" id="storyMeta">Level A1 · Story 1 of 100</div>
-<h2 id="storyTitle">A New Friend</h2>
+<section id="levelHome" class="panel">
+<h2>Choose your level</h2><p>اختر أحد المستويات الستة لعرض فهرس قصصه.</p>
+<div id="levelGrid" class="level-grid"></div>
+</section>
+<section id="levelIndex" class="panel" hidden>
+<div class="actions"><button class="action secondary" id="backLevels">← All levels</button></div>
+<h2 id="levelHeading">Level 1</h2><p id="levelDescription"></p>
+<div id="storyList" class="story-list"></div>
+</section>
+<section id="storyScreen" class="panel" hidden>
+<div class="actions"><button class="action secondary" id="backStories">← Story index</button></div>
+<div class="meta" id="storyMeta"></div>
+<h2 id="storyTitle"></h2>
 <div class="english" id="storyText"></div>
 <div class="actions"><button class="action" id="translationBtn">Show Arabic translation</button><button class="action secondary" id="nextBtn">Next story →</button></div>
 <div id="translation" class="arabic" hidden></div>
 <h2 style="margin-top:24px">Useful vocabulary</h2><div id="vocabulary" class="words"></div>
-</main>
-</div>
+</section>
 <footer>Yaman Stories · Beginner English practice</footer>
 </div>
 <div id="wordSheet" class="sheet-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="sheetWord">
@@ -135,21 +142,55 @@ sheet.addEventListener("click",e=>{if(e.target===sheet)closeWordSheet()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeWordSheet()});
 
 let current=0;
+let activeLevel=0;
+const levelCount=6;
+const levelRanges=Array.from({length:levelCount},(_,i)=>({start:Math.floor(i*stories.length/levelCount),end:Math.floor((i+1)*stories.length/levelCount)}));
 const list=document.getElementById("storyList");
-function render(){
+const levelGrid=document.getElementById("levelGrid");
+function showScreen(id){
+ ["levelHome","levelIndex","storyScreen"].forEach(x=>document.getElementById(x).hidden=x!==id);
+ window.scrollTo({top:0,behavior:"instant"});
+}
+function renderLevels(){
+ levelGrid.innerHTML="";
+ levelRanges.forEach((range,i)=>{
+  const b=document.createElement("button");b.type="button";b.className="level-card";
+  const count=range.end-range.start;
+  b.innerHTML="<strong>Level "+(i+1)+"</strong><span>"+count+" stories</span>";
+  b.onclick=()=>openLevel(i);levelGrid.appendChild(b);
+ });
+ showScreen("levelHome");
+}
+function openLevel(i){
+ activeLevel=i;const range=levelRanges[i];
+ document.getElementById("levelHeading").textContent="Level "+(i+1);
+ document.getElementById("levelDescription").textContent="اختر قصة لفتحها وقراءتها.";
+ list.innerHTML="";
+ for(let n=range.start;n<range.end;n++){
+  const b=document.createElement("button");b.type="button";b.className="story-btn";
+  b.textContent=(n-range.start+1)+". "+stories[n].title;
+  b.onclick=()=>{current=n;renderStory();showScreen("storyScreen")};
+  list.appendChild(b);
+ }
+ showScreen("levelIndex");
+}
+function renderStory(){
  const s=stories[current];
- document.getElementById("storyMeta").textContent="Level A1 · Story "+(current+1)+" of "+stories.length;
+ const range=levelRanges[activeLevel];
+ document.getElementById("storyMeta").textContent="Level "+(activeLevel+1)+" · Story "+(current-range.start+1)+" of "+(range.end-range.start);
  document.getElementById("storyTitle").textContent=s.title;
  document.getElementById("storyText").innerHTML=makeClickableText(s.text);
  const tr=document.getElementById("translation");tr.textContent=s.ar;tr.hidden=true;
  document.getElementById("translationBtn").textContent="Show Arabic translation";
  document.getElementById("vocabulary").innerHTML=s.words.map(w=>'<div class="word"><b>'+w[0]+'</b>'+w[1]+'</div>').join("");
- [...list.children].forEach((b,i)=>b.classList.toggle("active",i===current));
+ document.getElementById("nextBtn").disabled=current>=range.end-1;
 }
-stories.forEach((s,i)=>{const b=document.createElement("button");b.className="story-btn";b.textContent=(i+1)+". "+s.title;b.onclick=()=>{current=i;render()};list.appendChild(b)});
+document.getElementById("backLevels").onclick=()=>renderLevels();
+document.getElementById("backStories").onclick=()=>openLevel(activeLevel);
 document.getElementById("translationBtn").onclick=()=>{const t=document.getElementById("translation");t.hidden=!t.hidden;document.getElementById("translationBtn").textContent=t.hidden?"Show Arabic translation":"Hide Arabic translation"};
-document.getElementById("nextBtn").onclick=()=>{current=(current+1)%stories.length;render()};
-render();
+document.getElementById("nextBtn").onclick=()=>{const range=levelRanges[activeLevel];if(current<range.end-1){current++;renderStory()}};
+
+renderLevels();
 </script>
 </body>
 </html>
