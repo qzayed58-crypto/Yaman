@@ -58,9 +58,16 @@ footer{text-align:center;color:#64748b;font-size:13px;padding:22px}
 <div class="meta" id="storyMeta"></div>
 <h2 id="storyTitle"></h2>
 <div class="english" id="storyText"></div>
-<div class="actions"><button class="action" id="translationBtn">Show Arabic translation</button><button class="action secondary" id="nextBtn">Next story →</button></div>
+<div class="actions"><button class="action" id="translationBtn">Show Arabic translation</button></div>
 <div id="translation" class="arabic" hidden></div>
-<h2 style="margin-top:24px">Useful vocabulary</h2><div id="vocabulary" class="words"></div>
+<div class="actions"><button class="action" id="newWordsBtn">الكلمات الجديدة</button></div>
+<div class="actions" style="justify-content:space-between"><button class="action secondary" id="prevBtn">← Previous story</button><button class="action secondary" id="nextBtn">Next story →</button></div>
+</section>
+<section id="newWordsScreen" class="panel" hidden>
+<div class="actions"><button class="action secondary" id="backToStory">← Back to story</button></div>
+<h2 id="newWordsHeading">الكلمات الجديدة</h2><p id="newWordsMeta" class="meta"></p>
+<div style="overflow-x:auto"><table id="newWordsTable" style="width:100%;border-collapse:collapse;text-align:left">
+<thead><tr><th style="padding:12px;border-bottom:2px solid #dbe5f2">English</th><th style="padding:12px;border-bottom:2px solid #dbe5f2;text-align:right">المعنى بالعربية</th></tr></thead><tbody id="newWordsBody"></tbody></table></div>
 </section>
 <footer>Yaman Stories · Beginner English practice</footer>
 </div>
@@ -203,6 +210,20 @@ function openLevel(i){
  }
  showScreen("levelIndex");
 }
+function openNewWords(){
+ const s=stories[current], range=levelRanges[activeLevel];
+ document.getElementById("newWordsHeading").textContent="الكلمات الجديدة — "+s.title;
+ document.getElementById("newWordsMeta").textContent="Level "+(activeLevel+1)+" · Story "+(current-range.start+1);
+ const body=document.getElementById("newWordsBody");body.innerHTML="";
+ s.words.forEach(w=>{
+  const tr=document.createElement("tr"),en=document.createElement("td"),ar=document.createElement("td");
+  en.textContent=w[0];ar.textContent=w[1];ar.dir="rtl";
+  en.style.padding="12px";ar.style.padding="12px";ar.style.textAlign="right";
+  en.style.borderBottom="1px solid #e2e8f0";ar.style.borderBottom="1px solid #e2e8f0";
+  tr.append(en,ar);body.appendChild(tr);
+ });
+ showScreen("newWordsScreen");
+}
 function renderStory(){
  const s=stories[current];
  const range=levelRanges[activeLevel];
@@ -211,13 +232,16 @@ function renderStory(){
  document.getElementById("storyText").innerHTML=makeClickableText(s.text);
  const tr=document.getElementById("translation");tr.textContent=s.ar;tr.hidden=true;
  document.getElementById("translationBtn").textContent="Show Arabic translation";
- document.getElementById("vocabulary").innerHTML=s.words.map(w=>'<div class="word"><b>'+w[0]+'</b>'+w[1]+'</div>').join("");
- document.getElementById("nextBtn").disabled=current>=range.end-1;
+  document.getElementById("nextBtn").disabled=current>=range.end-1;
+ document.getElementById("prevBtn").disabled=current<=range.start;
 }
 document.getElementById("backLevels").onclick=()=>renderLevels();
 document.getElementById("backStories").onclick=()=>openLevel(activeLevel);
 document.getElementById("translationBtn").onclick=()=>{const t=document.getElementById("translation");t.hidden=!t.hidden;document.getElementById("translationBtn").textContent=t.hidden?"Show Arabic translation":"Hide Arabic translation"};
 document.getElementById("nextBtn").onclick=()=>{const range=levelRanges[activeLevel];if(current<range.end-1){current++;renderStory()}};
+document.getElementById("prevBtn").onclick=()=>{const range=levelRanges[activeLevel];if(current>range.start){current--;renderStory()}};
+document.getElementById("newWordsBtn").onclick=openNewWords;
+document.getElementById("backToStory").onclick=()=>showScreen("storyScreen");
 
 renderLevels();
 </script>
