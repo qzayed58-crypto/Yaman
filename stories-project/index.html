@@ -128,7 +128,6 @@ function getContextualWordInfo(word,sentence,wordIndex){
  // Conjugate present-simple verbs according to the subject in this sentence.
  // Each entry stores the Arabic forms for I, you, he/it, she, we, and they.
  const presentVerbBases={
-  be:["أكون","تكون","يكون","تكون","نكون","يكونون"],
   walk:["أمشي","تمشي","يمشي","تمشي","نمشي","يمشون"],
   write:["أكتب","تكتب","يكتب","تكتب","نكتب","يكتبون"],
   live:["أعيش","تعيش","يعيش","تعيش","نعيش","يعيشون"],
@@ -204,6 +203,45 @@ function getContextualWordInfo(word,sentence,wordIndex){
   show:["أعرض","تعرض","يعرض","تعرض","نعرض","يعرضون"],
   teach:["أعلّم","تعلّم","يعلّم","تعلّم","نعلّم","يعلّمون"],
   grow:["أنمو","تنمو","ينمو","تنمو","ننمو","ينمون"],
+  leave:["أغادر","تغادر","يغادر","تغادر","نغادر","يغادرون"],
+  come:["آتي","تأتي","يأتي","تأتي","نأتي","يأتون"],
+  run:["أركض","تركض","يركض","تركض","نركض","يركضون"],
+  fix:["أصلح","تصلح","يصلح","تصلح","نصلح","يصلحون"],
+  join:["أنضم","تنضم","ينضم","تنضم","ننضم","ينضمون"],
+  own:["أملك","تملك","يملك","تملك","نملك","يملكون"],
+  sell:["أبيع","تبيع","يبيع","تبيع","نبيع","يبيعون"],
+  buy:["أشتري","تشترين","يشتري","تشتري","نشتري","يشترون"],
+  pay:["أدفع","تدفع","يدفع","تدفع","ندفع","يدفعون"],
+  wear:["أرتدي","ترتدي","يرتدي","ترتدي","نرتدي","يرتدون"],
+  drive:["أقود","تقود","يقود","تقود","نقود","يقودون"],
+  ride:["أركب","تركب","يركب","تركب","نركب","يركبون"],
+  pass:["أمرّ","تمرّ","يمرّ","تمرّ","نمرّ","يمرّون"],
+  cut:["أقطع","تقطع","يقطع","تقطع","نقطع","يقطعون"],
+  mix:["أخلط","تخلط","يخلط","تخلط","نخلط","يخلطون"],
+  add:["أضيف","تضيف","يضيف","تضيف","نضيف","يضيفون"],
+  fold:["أطوي","تطوي","يطوي","تطوي","نطوي","يطوون"],
+  draw:["أرسم","ترسم","يرسم","ترسم","نرسم","يرسمون"],
+  blow:["أنفخ","تنفخ","ينفخ","تنفخ","ننفخ","ينفخون"],
+  introduce:["أعرّف","تعرّف","يعرّف","تعرّف","نعرّف","يعرّفون"],
+  notice:["ألاحظ","تلاحظ","يلاحظ","تلاحظ","نلاحظ","يلاحظون"],
+  lend:["أعير","تعير","يعير","تعير","نعير","يعيرون"],
+  borrow:["أستعير","تستعير","يستعير","تستعير","نستعير","يستعيرون"],
+  teach:["أعلّم","تعلّم","يعلّم","تعلّم","نعلّم","يعلّمون"],
+  smell:["أشمّ","تشمّ","يشمّ","تشمّ","نشمّ","يشمّون"],
+  hope:["آمل","تأمل","يأمل","تأمل","نأمل","يأملون"],
+  happen:["أحدث","تحدث","يحدث","تحدث","نحدث","يحدثون"],
+  invite:["أدعو","تدعو","يدعو","تدعو","ندعو","يدعون"],
+  change:["أغيّر","تغيّر","يغيّر","تغيّر","نغيّر","يغيّرون"],
+  hang:["أعلّق","تعلّق","يعلّق","تعلّق","نعلّق","يعلّقون"],
+  practise:["أتدرّب","تتدرّب","يتدرّب","تتدرّب","نتدرّب","يتدرّبون"],
+  practice:["أتدرّب","تتدرّب","يتدرّب","تتدرّب","نتدرّب","يتدرّبون"],
+  travel:["أسافر","تسافر","يسافر","تسافر","نسافر","يسافرون"],
+  celebrate:["أحتفل","تحتفل","يحتفل","تحتفل","نحتفل","يحتفلون"],
+  arrive:["أصل","تصل","يصل","تصل","نصل","يصلون"],
+  contain:["أحتوي","تحتوي","يحتوي","تحتوي","نحتوي","يحتوون"],
+  notice:["ألاحظ","تلاحظ","يلاحظ","تلاحظ","نلاحظ","يلاحظون"],
+  shine:["ألمع","تلمع","يلمع","تلمع","نلمع","يلمعون"],
+  become:["أصبح","تصبح","يصبح","تصبح","نصبح","يصبحون"],
   rain:["أمطر","تمطر","يمطر","تمطر","نمطر","يمطرون"],
   ring:["أرنّ","ترنّ","يرنّ","ترنّ","نرنّ","يرنّون"],
   score:["أسجل","تسجل","يسجل","تسجل","نسجل","يسجلون"],
@@ -225,8 +263,9 @@ function getContextualWordInfo(word,sentence,wordIndex){
   else if(/(ch|sh|s|x|z|o)$/.test(base))presentFormToBase[base+"es"]=base;
   else presentFormToBase[base+"s"]=base;
  }
- Object.assign(presentFormToBase,{has:"have",does:"do",goes:"go",is:"be",am:"be",are:"be"});
+ Object.assign(presentFormToBase,{has:"have",goes:"go"});
  const pluralSubjects=new Set(["students","parents","sisters","brothers","friends","people","children","visitors","neighbors","adults","players","customers","workers","owners","birds","cars","books","plants","leaves","shops","students","cousins","classmates","animals","teachers","they","we"]);
+ const feminineSubjects=new Set(["sara","nadia","lina","huda","mona","laila","nora","mother","sister","grandmother","aunt","woman","girl","nurse","waitress","librarian"]);
  const singularSubjects=new Set(["adam","sam","sara","yusuf","omar","nadia","sami","lina","huda","nabil","mona","rami","laila","nora","sara","mother","father","sister","brother","teacher","student","boy","girl","man","woman","doctor","nurse","baker","waiter","worker","guide","owner","shopkeeper","librarian","grandmother","grandfather","uncle","aunt","coach","captain","hairdresser","seller","neighbor","cat","dog","bird","bus","train","clock","bell","weather","sun","sky","family","school","class","team","shop","store","room","garden","house","book","it","he","she"]);
  const subjectKind=()=>{
   const before=ws.slice(0,p);
@@ -241,7 +280,7 @@ function getContextualWordInfo(word,sentence,wordIndex){
    if(pluralSubjects.has(t))return "they";
    if(singularSubjects.has(t)){
     if(before.slice(Math.max(0,k-3),k).includes("and"))return "they";
-    return "he";
+    return feminineSubjects.has(t)?"she":"he";
    }
   }
   return "he";
