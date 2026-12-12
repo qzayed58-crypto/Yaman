@@ -427,8 +427,8 @@
                 <button onclick="openModalSettings()" class="bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 px-3.5 py-2 rounded-xl text-xs md:text-sm font-bold shadow-lg transition-all flex items-center gap-1 cursor-pointer">
                     ⚙️ الإعدادات
                 </button>
-                <button id="stopSaveBtn" onclick="toggleStopSave()" class="bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 px-3.5 py-2 rounded-xl text-xs md:text-sm font-bold shadow-lg transition-all flex items-center gap-1 cursor-pointer">
-                    ⏸️ إيقاف وحفظ
+                <button id="returnToLevelsBtn" onclick="goToReadHome()" class="bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 px-3.5 py-2 rounded-xl text-xs md:text-sm font-bold shadow-lg transition-all flex items-center gap-1 cursor-pointer">
+                    ↩️ رجوع
                 </button>
                 <button onclick="openIndex()" class="bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 px-3.5 py-2 rounded-xl text-xs md:text-sm font-bold shadow-lg transition-all flex items-center gap-1 cursor-pointer">
                     📑 الفهرس
@@ -5960,13 +5960,25 @@
     let lessonMode = false, lessonEnd = -1, nextCardEl = null;
 
     let isPlaying = false;
-    let isStoppedForSave = false;
     let posY = 0;
     let animId = null;
     let pIndex = 0;
     let wordsPassedCount = 0;
     let score = 0;
     let streak = 1;
+
+    const READ_NAV_KEY = '__englishTeacherReadNavigation';
+    function getReadNavigation() {
+        return window.history.state && window.history.state[READ_NAV_KEY] || null;
+    }
+    function pushReadNavigation(screen, details = {}) {
+        const currentState = window.history.state && typeof window.history.state === 'object' ? window.history.state : {};
+        const currentNavigation = getReadNavigation();
+        const depth = Number.isInteger(currentNavigation?.depth) ? currentNavigation.depth + 1 : 1;
+        window.history.pushState({ ...currentState, [READ_NAV_KEY]: { screen, ...details, depth } }, '', window.location.href);
+    }
+    const initialHistoryState = window.history.state && typeof window.history.state === 'object' ? window.history.state : {};
+    window.history.replaceState({ ...initialHistoryState, [READ_NAV_KEY]: { screen: 'levels', depth: 0 } }, '', window.location.href);
 
     function selectLevel(lvl) {
         currentLevel = lvl;
@@ -5977,9 +5989,10 @@
     // Click a level card: open it right away (settings stay available inside the game)
     function openLevel(lvl) {
         selectLevel(lvl);
+        pushReadNavigation('index', { level: lvl, returnTo: 'levels' });
         document.getElementById('screenLevel').classList.remove('active');
         startGame();
-        openIndex();
+        openIndex({ skipHistory: true });
         document.getElementById('indexTitle').textContent = '📑 فهرس المستوى — اختر درساً';
         document.getElementById('indexCloseBtn').textContent = 'ابدأ من أول المستوى';
     }
@@ -6029,14 +6042,9 @@
         initStream();
 
         isPlaying = true;
-        isStoppedForSave = false;
         score = 0;
         streak = 1;
         updateHUD();
-
-        const stopBtn = document.getElementById('stopSaveBtn');
-        stopBtn.textContent = '⏸️ إيقاف وحفظ';
-        stopBtn.classList.remove('bg-emerald-950', 'border-emerald-500', 'text-emerald-400');
 
         animId = requestAnimationFrame(runStream);
     }
@@ -6100,26 +6108,8 @@
         modal.classList.remove('flex');
         modal.classList.add('hidden');
         
-        if (!isStoppedForSave) {
-            isPlaying = true;
-            animId = requestAnimationFrame(runStream);
-        }
-    }
-
-    function toggleStopSave() {
-        isStoppedForSave = !isStoppedForSave;
-        const stopBtn = document.getElementById('stopSaveBtn');
-        if (isStoppedForSave) {
-            isPlaying = false;
-            cancelAnimationFrame(animId);
-            stopBtn.textContent = '▶️ استئناف';
-            stopBtn.classList.add('bg-emerald-950', 'border-emerald-500', 'text-emerald-400');
-        } else {
-            isPlaying = true;
-            stopBtn.textContent = '⏸️ إيقاف وحفظ';
-            stopBtn.classList.remove('bg-emerald-950', 'border-emerald-500', 'text-emerald-400');
-            animId = requestAnimationFrame(runStream);
-        }
+        isPlaying = true;
+        animId = requestAnimationFrame(runStream);
     }
 
     const streamContainer = document.getElementById('streamContainer');
@@ -6411,7 +6401,14 @@
         });
     }
 
-    function openIndex() {
+    function openIndex(options = {}) {
+        const currentNavigation = getReadNavigation();
+        if (!options.skipHistory && currentNavigation?.screen !== 'index') {
+            const returnTo = currentNavigation?.screen === 'lesson' ? 'lesson' : 'levels';
+            const details = { level: currentLevel, returnTo };
+            if (returnTo === 'lesson') details.lessonIndex = currentNavigation.idx ?? currentLessonIdx();
+            pushReadNavigation('index', details);
+        }
         isPlaying = false;
         cancelAnimationFrame(animId);
         document.getElementById('indexSearch').value = '';
@@ -6424,12 +6421,26 @@
     }
 
     function closeIndex() {
+        const navigation = getReadNavigation();
+        if (navigation?.screen === 'index') {
+            if (navigation.returnTo === 'lesson') {
+                window.history.back();
+                return;
+            }
+            if (navigation.returnTo === 'levels') {
+                const firstLesson = currentStreamPool.findIndex(item => item.startsWith('## '));
+                if (firstLesson >= 0) {
+                    jumpToLesson(firstLesson);
+                    return;
+                }
+            }
+        }
         document.getElementById('indexTitle').textContent = '📑 الفهرس';
         document.getElementById('indexCloseBtn').textContent = 'إغلاق';
         const m = document.getElementById('indexModal');
         m.classList.remove('flex');
         m.classList.add('hidden');
-        if (!isStoppedForSave && !isPlaying) {
+        if (!isPlaying) {
             isPlaying = true;
             animId = requestAnimationFrame(runStream);
         }
@@ -6441,7 +6452,8 @@
         return Math.max(vh * 0.45, vh - 290);
     }
 
-    function jumpToLesson(idx, centerTitle) {
+    function jumpToLesson(idx, centerTitle, options = {}) {
+        if (!options.skipHistory) pushReadNavigation('lesson', { level: currentLevel, idx });
         let words = 0;
         for (let i = 0; i < idx; i++) words += currentStreamPool[i].replace(/^## /, '').split(/\s+/).length;
         streamContainer.innerHTML = '';
@@ -6542,9 +6554,81 @@
             btn.classList.remove('bg-emerald-950', 'border-emerald-500', 'text-emerald-400');
             // back to the scrolling view, at the paragraph that was being read
             const n = currentStreamPool.length;
-            jumpToLesson(((readerIdx % n) + n) % n, true);
+            jumpToLesson(((readerIdx % n) + n) % n, true, { skipHistory: true });
         }
     }
+
+    function goToReadHome() {
+        const navigation = getReadNavigation();
+        const depth = Number.isInteger(navigation?.depth) ? navigation.depth : 0;
+        if (depth > 0) window.history.go(-depth);
+        else returnToLevelSelection();
+    }
+
+    function returnToLevelSelection() {
+        const indexModal = document.getElementById('indexModal');
+        indexModal.classList.remove('flex');
+        indexModal.classList.add('hidden');
+        const settingsModal = document.getElementById('settingsModal');
+        settingsModal.classList.remove('flex');
+        settingsModal.classList.add('hidden');
+        document.getElementById('screenGame').classList.remove('active');
+        document.getElementById('screenSettings').classList.remove('active');
+        document.getElementById('screenLevel').classList.add('active');
+        if (animId !== null) cancelAnimationFrame(animId);
+        animId = null;
+        isPlaying = false;
+        if (readerOn) {
+            readerOn = false;
+            readerStop();
+            document.getElementById('readerStage').classList.remove('on');
+            const readerButton = document.getElementById('readerBtn');
+            readerButton.textContent = '🔊 القارئ';
+            readerButton.classList.remove('bg-emerald-950', 'border-emerald-500', 'text-emerald-400');
+        }
+    }
+
+    window.addEventListener('popstate', event => {
+        const navigation = event.state && event.state[READ_NAV_KEY];
+        if (!navigation) return;
+
+        if (navigation.screen === 'levels') {
+            returnToLevelSelection();
+            return;
+        }
+
+        if (navigation.screen === 'index') {
+            document.getElementById('screenLevel').classList.remove('active');
+            document.getElementById('screenSettings').classList.remove('active');
+            document.getElementById('screenGame').classList.add('active');
+            const settingsModal = document.getElementById('settingsModal');
+            settingsModal.classList.remove('flex');
+            settingsModal.classList.add('hidden');
+            openIndex({ skipHistory: true });
+            if (navigation.returnTo === 'levels') {
+                document.getElementById('indexTitle').textContent = '📑 فهرس المستوى — اختر درساً';
+                document.getElementById('indexCloseBtn').textContent = 'ابدأ من أول المستوى';
+            } else {
+                document.getElementById('indexTitle').textContent = '📑 الفهرس';
+                document.getElementById('indexCloseBtn').textContent = 'إغلاق';
+            }
+            return;
+        }
+
+        if (navigation.screen === 'lesson') {
+            document.getElementById('screenLevel').classList.remove('active');
+            document.getElementById('screenSettings').classList.remove('active');
+            document.getElementById('screenGame').classList.add('active');
+            const settingsModal = document.getElementById('settingsModal');
+            settingsModal.classList.remove('flex');
+            settingsModal.classList.add('hidden');
+            if (Number.isInteger(navigation.idx)) {
+                jumpToLesson(navigation.idx, false, { skipHistory: true });
+            } else {
+                closeIndex();
+            }
+        }
+    });
 
     // ---- Go to the nearest lesson title (above or below) and put it exactly in the middle ----
     function poolAt(i) { return currentStreamPool[((i % currentStreamPool.length) + currentStreamPool.length) % currentStreamPool.length]; }
@@ -7611,20 +7695,30 @@
         });
     })();
 
-    // Press and hold anywhere on the text = pause; release = continue
+    // A short tap opens a word translation without pausing; holding for 400ms pauses until release.
     (function holdToPause() {
-        let held = false;
+        let held = false, pauseTimer = null, pausedByHold = false;
         const areas = [document.getElementById('viewport'), document.getElementById('readerStage')].filter(Boolean);
         const modalOpen = () => ['settingsModal', 'indexModal'].some(id => { const m = document.getElementById(id); return m && !m.classList.contains('hidden'); });
         function press(ev) {
-            if (ev.button > 0 || held || !isPlaying || isStoppedForSave) return;
+            if (ev.button > 0 || held || !isPlaying) return;
             if (ev.target.closest && ev.target.closest('button, a, input, select')) return;
-            held = true; isPlaying = false; cancelAnimationFrame(animId);
+            held = true;
+            pauseTimer = setTimeout(() => {
+                pauseTimer = null;
+                if (!held || !isPlaying) return;
+                pausedByHold = true;
+                isPlaying = false;
+                cancelAnimationFrame(animId);
+            }, 400);
         }
         function release() {
             if (!held) return;
             held = false;
-            if (!isStoppedForSave && !modalOpen() && !isPlaying) { isPlaying = true; cancelAnimationFrame(animId); animId = requestAnimationFrame(runStream); }
+            if (pauseTimer !== null) { clearTimeout(pauseTimer); pauseTimer = null; }
+            if (!pausedByHold) return;
+            pausedByHold = false;
+            if (!modalOpen() && !isPlaying) { isPlaying = true; cancelAnimationFrame(animId); animId = requestAnimationFrame(runStream); }
         }
         areas.forEach(a => {
             a.style.webkitUserSelect = 'none'; a.style.userSelect = 'none'; a.style.webkitTouchCallout = 'none';
