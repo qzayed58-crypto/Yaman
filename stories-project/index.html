@@ -144,7 +144,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeWordSheet()});
 let current=0;
 let activeLevel=0;
 const levelCount=6;
-const levelRanges=Array.from({length:levelCount},(_,i)=>({start:Math.floor(i*stories.length/levelCount),end:Math.floor((i+1)*stories.length/levelCount)}));
+const levelRanges=[{start:0,end:stories.length},...Array.from({length:levelCount-1},()=>({start:stories.length,end:stories.length}))];
 const list=document.getElementById("storyList");
 const levelGrid=document.getElementById("levelGrid");
 function showScreen(id){
@@ -156,7 +156,7 @@ function renderLevels(){
  levelRanges.forEach((range,i)=>{
   const b=document.createElement("button");b.type="button";b.className="level-card";
   const count=range.end-range.start;
-  b.innerHTML="<strong>Level "+(i+1)+"</strong><span>"+count+" stories</span>";
+  b.innerHTML="<strong>Level "+(i+1)+"</strong><span>"+(count?count+" lessons":"قريباً")+"</span>";
   b.onclick=()=>openLevel(i);levelGrid.appendChild(b);
  });
  showScreen("levelHome");
