@@ -8313,21 +8313,63 @@ document.getElementById("storyText").addEventListener("click",e=>{
  const paintMatch=(node,text,needle,caseInsensitive=false,preserveArabicAl=false)=>{
   node.replaceChildren();
   if(!needle){node.textContent=text;return;}
-  const source=caseInsensitive?text.toLowerCase():text;
-  const target=caseInsensitive?needle.toLowerCase():needle;
-  // عند كون الترجمة معرفة بـ«الـ»، اترك أداة التعريف خارج التلوين.
-  const stem=preserveArabicAl&&!caseInsensitive&&target.startsWith("ال")?target.slice(2):target;
-  let markStart=source.indexOf(stem);
-  let markLength=stem.length;
-  if(stem!==target&&(markStart<2||text.slice(markStart-2,markStart)!=="ال")){
-   markStart=source.indexOf(target);
-   markLength=target.length;
+  const ranges=[];
+  const addRange=(a,b)=>{if(a>=0&&b>a&&!ranges.some(r=>a<r[1]&&b>r[0]))ranges.push([a,b]);};
+  if(caseInsensitive){
+   const escaped=needle.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+   const re=new RegExp("\\b"+escaped+"\\b","gi");let m;
+   while((m=re.exec(text))!==null)addRange(m.index,m.index+m[0].length);
+  }else{
+   const target=needle.trim();
+   // First prefer the exact contextual translation, including multi-word expressions.
+   let at=0;
+   while((at=text.indexOf(target,at))!==-1){addRange(at,at+target.length);at+=Math.max(1,target.length);}
+   if(!ranges.length&&preserveArabicAl){
+    // Possessive suffix meanings such as ـي and ـها are attached to an Arabic word.
+    const suffix=target.replace(/^[ـ\-]+/,"");
+    if(/^(ي|ك|ه|ها|نا|هم|هن|كما|كم|كن|هما)$/.test(suffix)){
+     const re=new RegExp("([\\u0621-\\u064A]+)"+suffix+"(?![\\u0621-\\u064A])","g");let m;
+     while((m=re.exec(text))!==null)addRange(m.index+m[1].length,m.index+m[0].length);
+    }
+   }
+   if(!ranges.length&&preserveArabicAl){
+    const normalizeArabic=s=>s.replace(/[\\u064B-\\u065F\\u0670]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه");
+    const stripArticle=s=>s.startsWith("ال")?s.slice(2):s;
+    const stripSuffix=s=>{
+     for(const suffix of ["هما","كما","كم","كن","هم","هن","ها","نا","ه","ك","ي"]){
+      if(s.length>suffix.length+2&&s.endsWith(suffix))return s.slice(0,-suffix.length);
+     }
+     return s;
+    };
+    const targetWords=(target.match(/[\\u0621-\\u064A]+/g)||[]).map(x=>normalizeArabic(stripArticle(x)));
+    const actualWords=[...text.matchAll(/[\\u0621-\\u064A]+/g)];
+    if(targetWords.length){
+     for(let i=0;i<actualWords.length;i++){
+      const candidate=normalizeArabic(stripArticle(actualWords[i][0]));
+      const base=normalizeArabic(stripSuffix(candidate));
+      if(targetWords.length===1&&(candidate===targetWords[0]||base===targetWords[0])){
+       addRange(actualWords[i].index,actualWords[i].index+actualWords[i][0].length);
+      }else if(targetWords.length>1&&i+targetWords.length<=actualWords.length){
+       const sequence=actualWords.slice(i,i+targetWords.length).map(x=>normalizeArabic(stripArticle(x[0])));
+       if(sequence.every((x,j)=>x===targetWords[j]||normalizeArabic(stripSuffix(x))===targetWords[j])){
+        addRange(actualWords[i].index,actualWords[i+targetWords.length-1].index+actualWords[i+targetWords.length-1][0].length);
+       }
+      }
+     }
+    }
+   }
   }
-  if(markStart<0){node.textContent=text;return;}
-  node.append(document.createTextNode(text.slice(0,markStart)));
-  const mark=document.createElement("span");mark.className="word-highlight";mark.textContent=text.slice(markStart,markStart+markLength);node.append(mark);
-  node.append(document.createTextNode(text.slice(markStart+markLength)));
- };
+  if(!ranges.length){node.textContent=text;return;}
+  ranges.sort((a,b)=>a[0]-b[0]);
+  let cursor=0;
+  for(const [a,b] of ranges){
+   if(a<cursor)continue;
+   node.append(document.createTextNode(text.slice(cursor,a)));
+   const mark=document.createElement("span");mark.className="word-highlight";mark.textContent=text.slice(a,b);node.append(mark);
+   cursor=b;
+  }
+  node.append(document.createTextNode(text.slice(cursor)));
+ };;
  paintMatch(document.getElementById("sheetEnglish"),b.dataset.en,b.dataset.word,true);
  paintMatch(document.getElementById("sheetArabic"),b.dataset.ar,b.dataset.meaning,false,true);
  sheet.hidden=false;
