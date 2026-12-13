@@ -135,7 +135,16 @@ const storyContextMeanings = {
  26:[{friday:"الجمعة",nobody:"لا أحد",family:"عائلتي",has:"عليه",work:"العمل",school:"المدرسة"},{decide:"نقرر",spend:"نقضي",day:"اليوم",home:"المنزل"},{father:"أبي",makes:"يحضر",breakfast:"الإفطار",mother:"أمي",opens:"تفتح",windows:"النوافذ"},{clean:"أنظف",room:"غرفتي",help:"أساعد",sister:"أختي",puzzle:"أحجيتها"},{afternoon:"بعد الظهر",watch:"نشاهد",film:"فيلماً",together:"معاً"},{later:"لاحقاً",prepare:"نحضّر",dinner:"العشاء",talk:"نتحدث",week:"أسبوعنا"},{simple:"بسيط",lovely:"جميل",day:"يوم"}],
  27:[{today:"اليوم",sister:"أختي",birthday:"عيد ميلاد"},{mother:"أمي",make:"نصنع",cake:"كعكة",kitchen:"المطبخ"},{mix:"نخلط",flour:"الدقيق",eggs:"البيض",milk:"الحليب",sugar:"السكر",bowl:"وعاء"},{put:"نضع",cake:"الكعكة",oven:"الفرن"},{while:"بينما",cooks:"تُخبز",decorate:"أزيّن",table:"الطاولة",paper:"ورقية",flowers:"أزهار"},{comes:"تعود",home:"المنزل",sees:"ترى",cake:"الكعكة"},{smiles:"تبتسم",blows:"تطفئ بالنفخ",candles:"الشموع",thanks:"تشكرنا"}],
  28:[{family:"عائلتي",visits:"تزور",beach:"الشاطئ",early:"مبكراً",saturday:"السبت"},{weather:"الطقس",warm:"دافئ",sea:"البحر",calm:"هادئ"},{brother:"أخي",walk:"نمشي",water:"الماء",shells:"أصداف"},{father:"أبي",sits:"يجلس",umbrella:"مظلة",reads:"يقرأ",book:"كتاب"},{eat:"نأكل",sandwiches:"الشطائر",noon:"الظهر"},{collect:"نجمع",things:"أغراضنا",rubbish:"النفايات",bag:"كيس"},{leave:"نغادر",clean:"نظيفاً"}],
- 29:[{rami:"رامي",walking:"يمشي",home:"إلى المنزل",sees:"يرى",man:"رجلاً",heavy:"ثقيلة",bag:"حقيبة"},{trying:"يحاول",open:"فتح",gate:"البوابة",cannot:"لا يستطيع",hold:"حمل",key:"المفتاح"},{offers:"يعرض",carry:"يحمل",bag:"الحقيبة"},{smiles:"يبتسم",gives:"يعطي"},{walk:"يمشيان",front:"الأمامي",door:"الباب",together:"معاً"},{thanks:"يشكر",help:"مساعدته"},{continues:"يواصل",feels:"يشعر",glad:"بالسعادة"}],
+ 29:[{rami:"رامي",walking:"يمشي",home:"إلى المنزل",sees:"يرى",man:"رجلاً",heavy:"ثقيلة",bag:"حقيبة"},{trying:"يحاول",open:"فتح",gate:"البوابة",cannot:"لا يستطيع",hold:"حمل",key:"المفتاح"},{offers:"يعرض",carry:"يحمل",bag:"الحقيبة"},{smiles:"يبتسم",gives:"يعطي"},{walk:"يمشيان",front:"الأمامي",door:"الباب",together:"معاً"},{thanks:"يشكر",help:"مساعدته"},{continues:"يواصل",feels:"يشعر",glad:"بالسعادة"}],,
+ 30:[
+  {laila:"ليلى",takes:"تأخذ",a:"أداة تنكير",red:"حمراء",apple:"تفاحة",to:"إلى",school:"المدرسة",every:"كل",day:"يوم"},
+  {she:"هي",washes:"تغسل",it:"ها",before:"قبل",putting:"أن تضع",in:"في",her:"ـها",lunch:"طعام",box:"علبة"},
+  {at:"في",break:"الاستراحة",time:"وقت",her:"ـها",friend:"صديقة",asks:"تسأل",if:"إن",she:"هي",can:"تستطيع",have:"تأخذ",a:"أداة تنكير",piece:"قطعة"},
+  {laila:"ليلى",cuts:"تقطع",the:"أداة تعريف",apple:"التفاحة",into:"إلى",small:"صغيرة",pieces:"قطع",and:"و",shares:"تتقاسم",it:"ها"},
+  {her:"ـها",friend:"صديقة",gives:"تعطي",her:"ـها",some:"بعض",grapes:"العنب",in:"في",return:"المقابل"},
+  {they:"هما",enjoy:"تستمتعان",their:"ـهما",fruit:"الفاكهة",together:"معاً"},
+  {laila:"ليلى",thinks:"تعتقد",sharing:"مشاركة",food:"الطعام",is:"رابط",a:"أداة تنكير",kind:"لطيف",thing:"تصرف",to:"جزء من تركيب المصدر",do:"جزء من التعبير «شيء يُفعل»"}
+ ],
 };
 function getContextualWordInfo(word,sentence,wordIndex,translatedSentence,sentenceIndex){
  const w=normalizeWord(word), ws=(sentence.match(/[A-Za-z]+(?:'[A-Za-z]+)?/g)||[]).map(x=>x.toLowerCase()), p=Number.isInteger(wordIndex)?wordIndex:ws.indexOf(w), next=ws[p+1]||"";
