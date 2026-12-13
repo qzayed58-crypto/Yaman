@@ -8312,11 +8312,12 @@ document.getElementById("storyText").addEventListener("click",e=>{
  document.getElementById("sheetNote").textContent=b.dataset.note||"المعنى المقصود للكلمة في هذه الجملة.";
  const manualWordHighlights={
   "0":{
+   "0":{"hello":{en:[0,5],ar:[0,6]}},
    "1":{"name":{en:[3,7],ar:[0,3]},"my":{en:[0,2],ar:[3,4]}},
    "3":{"live":{en:[2,6],ar:[4,8]},"family":{en:[15,21],ar:[12,18]}},
    "4":{"reading":{en:[7,14],ar:[8,13]},"playing":{en:[25,32],ar:[21,24]}},
-   "5":{"every":{en:[16,20],ar:[26,29]},"day":{en:[21,25],ar:[29,32]},"speak":{en:[44,49],ar:[47,52]},"people":{en:[55,61],ar:[56,61]}},
-   "6":{"dream":{en:[3,8],ar:[0,4]},"friends":{en:[46,53],ar:[40,46]}}
+   "5":{"every":{en:[16,21],ar:[26,28]},"day":{en:[22,25],ar:[29,32]},"speak":{en:[44,49],ar:[47,52]},"people":{en:[55,61],ar:[56,61]}},
+   "6":{"my":{en:[0,2],ar:[3,4]},"dream":{en:[3,8],ar:[0,3]},"friends":{en:[46,53],ar:[40,46]}}
   }
  };
  const highlight=(node,text,range)=>{
