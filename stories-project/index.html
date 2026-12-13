@@ -158,9 +158,9 @@ body[data-theme="minimal"]{--word-highlight:#c62828}
 
 
 /* Story navigation stays in normal document flow below the speed control */
-.story-bottom-navigation{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:18px 0 18px;direction:rtl}
-.story-bottom-navigation #backStories{margin-inline-start:auto;transform:translateX(8px)}
-.story-bottom-navigation #storyHome{margin-inline-start:0;min-width:116px}
+.story-bottom-navigation{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:12px;width:100%;margin:18px 0 18px;direction:rtl}
+.story-bottom-navigation #backStories{grid-column:1;justify-self:center;margin:0;transform:none}
+.story-bottom-navigation #storyHome{grid-column:3;justify-self:center;margin:0;min-width:116px}
 .story-bottom-navigation button{position:static;box-shadow:none}
 
 /* Comfortable mobile safe-area spacing and floating home control */
