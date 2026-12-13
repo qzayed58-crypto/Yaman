@@ -7858,7 +7858,6 @@ function getContextualWordInfo(word,sentence,wordIndex,translatedSentence,senten
  if(personNameTypes[w]){info.note=personNameTypes[w];}
  // Keep the English word and its own Arabic equivalent separate: the possessive/object pronoun her is ها, while books is كتب. Do not absorb the pronoun into the noun translation.
  if(w==="her"){info.meaning="ها";info.note="ضمير يعود على مؤنث، ويُترجم هنا مستقلاً: ها." ;return info;}
- if(w==="books"){info.meaning="كتب";info.note="جمع book، ومعناه كتب. لا نضيف إليه ضمير الملكية her؛ فكل كلمة تُترجم مستقلة." ;return info;}
  // Contextual conjugation for am/is/are.
  if(["am","is","are"].includes(w)){
   const before=ws.slice(0,p), subject=before[before.length-1]||"", progressive=!!next&&/ing$/.test(next);
