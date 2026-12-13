@@ -230,6 +230,8 @@ const storyContextMeanings = {
 function getContextualWordInfo(word,sentence,wordIndex,translatedSentence,sentenceIndex){
  const w=normalizeWord(word), ws=(sentence.match(/[A-Za-z]+(?:'[A-Za-z]+)?/g)||[]).map(x=>x.toLowerCase()), p=Number.isInteger(wordIndex)?wordIndex:ws.indexOf(w), next=ws[p+1]||"";
  const info={meaning:getWordMeaning(word),note:""};
+ const personNameTypes={adam:"اسم رجل",sam:"اسم رجل",sara:"اسم امرأة",yusuf:"اسم رجل",omar:"اسم رجل",nadia:"اسم امرأة",sami:"اسم رجل",lina:"اسم امرأة",huda:"اسم امرأة",nabil:"اسم رجل",mona:"اسم امرأة",rami:"اسم رجل",laila:"اسم امرأة",nora:"اسم امرأة",maya:"اسم امرأة",hassan:"اسم رجل",mariam:"اسم امرأة",ali:"اسم رجل",khalid:"اسم رجل",rana:"اسم امرأة",maha:"اسم امرأة",hani:"اسم رجل"};
+ if(personNameTypes[w]){info.meaning=personNameTypes[w];info.note="";return info;}
  const authoredStoryMeaning=storyContextMeanings[current]?.[sentenceIndex]?.[w];
  if(authoredStoryMeaning){
   info.meaning=authoredStoryMeaning;
