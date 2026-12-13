@@ -8238,9 +8238,17 @@ document.getElementById("storyText").addEventListener("click",e=>{
  };
  paintMatch(document.getElementById("sheetEnglish"),b.dataset.en,b.dataset.word,true);
  paintMatch(document.getElementById("sheetArabic"),b.dataset.ar,b.dataset.meaning,false,true);
- sheet.hidden=false;document.body.style.overflow="hidden";
+ sheet.hidden=false;
+ const homeButton=document.getElementById("floatingHome");
+ if(homeButton)homeButton.hidden=true;
+ document.body.style.overflow="hidden";
 });
-function closeWordSheet(){sheet.hidden=true;document.body.style.overflow=""}
+function closeWordSheet(){
+ sheet.hidden=true;document.body.style.overflow="";
+ const homeButton=document.getElementById("floatingHome");
+ const homeScreen=document.getElementById("levelHome");
+ if(homeButton)homeButton.hidden=!homeScreen||!homeScreen.hidden;
+}
 document.getElementById("closeSheet").onclick=closeWordSheet;
 let activeSheetUtterance=null;
 function speakSheetText(text,button){
