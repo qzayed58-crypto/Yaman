@@ -84,7 +84,6 @@ footer{color:var(--muted)}
 .preview-blue{background:#075bd5}.preview-blue i:nth-child(1){background:#b8efc2}.preview-blue i:nth-child(2){background:#8bc7ff}.preview-blue i:nth-child(3){background:#d3baff}.preview-blue i:nth-child(4){background:#ffcf91}
 .preview-story{background:linear-gradient(#8bd7ff 0 40%,#fff1c7 40%)}.preview-story i{background:#f8b94e}.preview-story i:nth-child(2){background:#7bd2a1}
 .preview-minimal{background:#f7f9fc}.preview-minimal i{background:#dbeaff}.preview-minimal i:nth-child(2){background:#fff}.preview-minimal i:nth-child(3){background:#c5e9ef}
-.preview-midnight{background:#061b4d}.preview-midnight i:nth-child(1){background:#a7e65d}.preview-midnight i:nth-child(2){background:#70c5ff}.preview-midnight i:nth-child(3){background:#c39aff}.preview-midnight i:nth-child(4){background:#ffd83d}
 body[data-theme="blue"]{--page:#eaf2ff;--surface:#fff;--surface-2:#f2f7ff;--ink:#102b52;--muted:#637b9b;--accent:#075bd5;--accent-ink:#fff;--line:#d4e2f5;--card1:#c7f3ce;--card2:#b9ddff;--card3:#ddceff;--card4:#ffe0b8;--card5:#bceef0;--card6:#c8dcff}
 body[data-theme="blue"] .app-header{background:linear-gradient(135deg,#0065e8,#0646a7)}body[data-theme="blue"] .brand-copy p{color:#e5efff}
 body[data-theme="blue"] .level-card{color:#15365f}
@@ -93,6 +92,24 @@ body[data-theme="storybook"] .app-header{background:linear-gradient(120deg,#bdee
 body[data-theme="minimal"]{--page:#edf4ff;--surface:#fff;--surface-2:#f5f8fc;--ink:#102b52;--muted:#637b9b;--accent:#075bd5;--accent-ink:#fff;--line:#d7e2ef;--card1:#fff;--card2:#f8fbff;--card3:#f5f8ff;--card4:#fff;--card5:#f3fbfc;--card6:#f7faff}
 body[data-theme="minimal"] .app-header{background:#fff;border-color:#d7e2ef}body[data-theme="minimal"] .brand-copy h1{color:#102b52}body[data-theme="minimal"] .brand-copy p{color:#075bd5}body[data-theme="minimal"] .settings-trigger{background:#eef4ff;color:#173f78;border-color:#d7e2ef}
 body[data-theme="minimal"] .level-card{color:#102b52;border-color:#d7e2ef}
+body[data-theme="forest"]{--page:#edf7f0;--surface:#fff;--surface-2:#eaf5ed;--ink:#173d2b;--muted:#547565;--accent:#23784b;--accent-ink:#fff;--line:#cfe3d5;--card1:#d8f0d7;--card2:#d5eee7;--card3:#dce9f8;--card4:#f4e9c9;--card5:#d8eadf;--card6:#e2e6f5;--word-highlight:#b42318}
+body[data-theme="forest"] .app-header{background:linear-gradient(135deg,#216b45,#174b35);border-color:#216b45}
+body[data-theme="forest"] .brand-copy h1,body[data-theme="forest"] .brand-copy p{color:#fff}
+body[data-theme="forest"] .settings-trigger{background:#fff;color:#205c3d;border-color:#cfe3d5}
+body[data-theme="lavender"]{--page:#f4f0fb;--surface:#fff;--surface-2:#f0eafb;--ink:#34234f;--muted:#716184;--accent:#7651a6;--accent-ink:#fff;--line:#ded2ef;--card1:#e8ddf8;--card2:#dce8fa;--card3:#f5dfed;--card4:#e5e5fb;--card5:#d9eee9;--card6:#eee4d4;--word-highlight:#b42318}
+body[data-theme="lavender"] .app-header{background:linear-gradient(135deg,#74509e,#503778);border-color:#74509e}
+body[data-theme="lavender"] .brand-copy h1,body[data-theme="lavender"] .brand-copy p{color:#fff}
+body[data-theme="lavender"] .settings-trigger{background:#fff;color:#563b7b;border-color:#ded2ef}
+body[data-theme="rose"]{--page:#fff1f2;--surface:#fff;--surface-2:#fff0f2;--ink:#542536;--muted:#86606c;--accent:#b43d62;--accent-ink:#fff;--line:#f0d2db;--card1:#f9dce4;--card2:#f6e4d5;--card3:#eadff7;--card4:#f8e8c8;--card5:#dceee8;--card6:#e2e9fa;--word-highlight:#9f1239}
+body[data-theme="rose"] .app-header{background:linear-gradient(135deg,#a9385b,#76263f);border-color:#a9385b}
+body[data-theme="rose"] .brand-copy h1,body[data-theme="rose"] .brand-copy p{color:#fff}
+body[data-theme="rose"] .settings-trigger{background:#fff;color:#8f2f4d;border-color:#f0d2db}
+body[data-theme="blue"] .word-token,body[data-theme="storybook"] .word-token,body[data-theme="minimal"] .word-token,body[data-theme="forest"] .word-token,body[data-theme="lavender"] .word-token,body[data-theme="rose"] .word-token{color:var(--word-highlight)!important}
+body[data-theme="blue"] .level-card,body[data-theme="storybook"] .level-card,body[data-theme="minimal"] .level-card,body[data-theme="forest"] .level-card,body[data-theme="lavender"] .level-card,body[data-theme="rose"] .level-card{color:var(--ink);border-color:var(--line)}
+body[data-theme="blue"] .panel,body[data-theme="storybook"] .panel,body[data-theme="minimal"] .panel,body[data-theme="forest"] .panel,body[data-theme="lavender"] .panel,body[data-theme="rose"] .panel{color:var(--ink)}
+.theme-preview.preview-forest{background:#216b45}.preview-forest i:nth-child(1){background:#d8f0d7}.preview-forest i:nth-child(2){background:#d5eee7}.preview-forest i:nth-child(3){background:#f4e9c9}.preview-forest i:nth-child(4){background:#fff}
+.theme-preview.preview-lavender{background:#74509e}.preview-lavender i:nth-child(1){background:#e8ddf8}.preview-lavender i:nth-child(2){background:#dce8fa}.preview-lavender i:nth-child(3){background:#f5dfed}.preview-lavender i:nth-child(4){background:#fff}
+.theme-preview.preview-rose{background:#a9385b}.preview-rose i:nth-child(1){background:#f9dce4}.preview-rose i:nth-child(2){background:#f6e4d5}.preview-rose i:nth-child(3){background:#eadff7}.preview-rose i:nth-child(4){background:#fff}
 @media(max-width:540px){.wrap{padding:10px}.app-header{padding:15px 14px;gap:10px}.brand-mark{font-size:39px}.settings-trigger{width:42px;height:42px}.panel{padding:16px}.level-grid{gap:9px}.level-card{min-height:154px;border-radius:17px}.level-card .level-icon{height:92px}.level-card .level-icon svg{height:90px;max-width:125px}.level-card strong{font-size:16px}}
 
 
@@ -127,7 +144,6 @@ body.bold-text,body.bold-text button,body.bold-text input,body.bold-text .englis
 body{scroll-behavior:smooth}
 .word-token,.word-highlight{color:var(--word-highlight)!important}
 body{--word-highlight:#c62828}
-body[data-theme="midnight"]{--word-highlight:#ffd83d}
 body[data-theme="blue"]{--word-highlight:#c62828}
 body[data-theme="storybook"]{--word-highlight:#b42318}
 body[data-theme="minimal"]{--word-highlight:#c62828}
@@ -209,7 +225,9 @@ body{padding-bottom:88px;scroll-padding-bottom:88px}
   <button class="theme-option" data-theme-choice="blue" type="button"><span class="theme-preview preview-blue"><i></i><i></i><i></i><i></i></span><strong>الأزرق الكلاسيكي</strong></button>
   <button class="theme-option" data-theme-choice="storybook" type="button"><span class="theme-preview preview-story"><i></i><i></i><i></i><i></i></span><strong>عالم القصص</strong></button>
   <button class="theme-option" data-theme-choice="minimal" type="button"><span class="theme-preview preview-minimal"><i></i><i></i><i></i><i></i></span><strong>البسيط الهادئ</strong></button>
-  <button class="theme-option" data-theme-choice="midnight" type="button"><span class="theme-preview preview-midnight"><i></i><i></i><i></i><i></i></span><strong>الكحلي والذهبي</strong></button>
+  <button class="theme-option" data-theme-choice="forest" type="button"><span class="theme-preview preview-forest"><i></i><i></i><i></i><i></i></span><strong>الأخضر الطبيعي</strong></button>
+  <button class="theme-option" data-theme-choice="lavender" type="button"><span class="theme-preview preview-lavender"><i></i><i></i><i></i><i></i></span><strong>البنفسجي الهادئ</strong></button>
+  <button class="theme-option" data-theme-choice="rose" type="button"><span class="theme-preview preview-rose"><i></i><i></i><i></i><i></i></span><strong>الوردي الدافئ</strong></button>
  </div></section>
  <section id="fontSettings" class="settings-section" hidden><h3>اختر نوع الخط</h3><p class="settings-hint">آخر أربعة خطوط استخدمتها تظهر هنا.</p><div id="recentFonts" class="font-options"></div><div class="font-more-row"><button type="button" id="moreFonts" class="action secondary">عرض المزيد من الخطوط</button></div><div id="allFonts" class="font-options" hidden></div>
  <label class="bold-setting"><input id="boldText" type="checkbox"> <span><strong>خط عريض</strong><small>اجعل النص أكثر سماكة وأسهل في القراءة.</small></span></label>
@@ -8404,8 +8422,12 @@ document.getElementById("showBackgrounds").onclick=()=>settingsTab("backgrounds"
 document.getElementById("openSettings").onclick=()=>{showScreen("settingsPanel");settingsTab("backgrounds");window.scrollTo({top:0,behavior:"smooth"});};
 document.getElementById("closeSettings").onclick=()=>showScreen("levelHome");
 document.querySelectorAll("[data-theme-choice]").forEach(btn=>btn.addEventListener("click",()=>{const theme=btn.dataset.themeChoice;document.body.dataset.theme=theme;localStorage.setItem("yamanTheme",theme);document.querySelectorAll("[data-theme-choice]").forEach(x=>x.classList.toggle("selected",x===btn));}));
-document.body.dataset.theme=localStorage.getItem("yamanTheme")||"midnight";
-document.querySelectorAll("[data-theme-choice]").forEach(x=>x.classList.toggle("selected",x.dataset.themeChoice===document.body.dataset.theme));
+const savedTheme=localStorage.getItem("yamanTheme");
+const allowedThemes=["blue","storybook","minimal","forest","lavender","rose"];
+const activeTheme=allowedThemes.includes(savedTheme)?savedTheme:"blue";
+document.body.dataset.theme=activeTheme;
+localStorage.setItem("yamanTheme",activeTheme);
+document.querySelectorAll("[data-theme-choice]").forEach(x=>x.classList.toggle("selected",x.dataset.themeChoice===activeTheme));
 document.getElementById("randomStory").onclick=()=>{
  const available=stories.map((s,i)=>i).filter(i=>i>=levelRanges[0].start&&i<levelRanges[0].end);
  if(!available.length)return;
