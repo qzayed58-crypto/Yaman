@@ -193,6 +193,12 @@ body{padding-bottom:88px;scroll-padding-bottom:88px}
 .new-word-mic{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:#e4edf8;color:#244b80;font-size:17px;line-height:1;cursor:pointer}
 .new-word-mic.is-speaking{background:#ffd341;color:#102b57}
 #newWordsTable thead th:nth-child(2){width:48px;padding:8px 2px}
+.new-words-heading{text-align:center!important;margin:0 0 18px!important}
+.new-words-back-wrap{display:flex;justify-content:center;margin:18px 0 4px}
+.new-words-back-wrap button{min-width:120px}
+.story-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;direction:rtl}
+.story-title-en,.story-title-ar{font:inherit;font-size:inherit;font-weight:inherit;line-height:inherit}
+.story-title-ar{text-align:right;white-space:nowrap;direction:rtl}
 /* New words table: fixed high-contrast colors so words remain visible in every theme */
 .new-words-table-wrap{width:100%;overflow-x:auto;border:1px solid #cbd5e1;border-radius:14px;background:#fff;box-sizing:border-box}
 #newWordsTable{width:100%;border-collapse:separate;border-spacing:0;text-align:left;color:#17233b!important;background:#fff!important;font-size:16px}
@@ -238,10 +244,10 @@ body{padding-bottom:88px;scroll-padding-bottom:88px}
 <div class="story-bottom-navigation" id="storyBottomNavigation"><button class="action secondary" id="backStories" type="button">العودة إلى قائمة القصص</button><button class="action" id="storyHome" type="button"><span aria-hidden="true">⌂</span> الرئيسية</button></div>
 </div>
 <section id="newWordsScreen" class="panel" hidden>
-<div class="actions"><button class="action secondary" id="backToStory">← Back to story</button></div>
-<h2 id="newWordsHeading">الكلمات الجديدة</h2><p id="newWordsMeta" class="meta"></p>
+<h2 id="newWordsHeading" class="new-words-heading">عنوان القصة</h2>
 <div class="new-words-table-wrap"><table id="newWordsTable">
 <thead><tr><th scope="col">English</th><th scope="col" aria-label="تشغيل النطق"></th><th scope="col" dir="rtl">العربية</th></tr></thead><tbody id="newWordsBody"></tbody></table></div>
+<div class="new-words-back-wrap"><button class="action secondary" id="backToStory">رجوع</button></div>
 </section>
 <footer>Yaman Stories · Beginner English practice</footer>
 </div>
@@ -8362,6 +8368,7 @@ const levelIllustrations=[
 '<svg viewBox="0 0 160 110" role="img" aria-label="Mountain illustration"><path d="M12 96h136" stroke="#17345d" stroke-width="4" stroke-linecap="round"/><path d="M15 94l43-64 28 40 19-26 42 50z" fill="#76b8a4" stroke="#315b64" stroke-width="3" stroke-linejoin="round"/><path d="M45 50l13-20 14 20-12-5zM94 55l11-11 12 17-12-5z" fill="#fff4d9"/><path d="M15 94h130" stroke="#4d987e" stroke-width="5"/><circle cx="126" cy="20" r="11" fill="#ffd45e"/><path d="M30 85l10-10 8 10M112 88l9-12 10 12" fill="none" stroke="#3c8a72" stroke-width="3" stroke-linecap="round"/></svg>',
 '<svg viewBox="0 0 160 110" role="img" aria-label="Trophy illustration"><path d="M20 96h120" stroke="#17345d" stroke-width="4" stroke-linecap="round"/><path d="M54 18h52v25c0 20-11 31-26 31S54 63 54 43z" fill="#ffd34f" stroke="#95611f" stroke-width="3"/><path d="M54 28H35v12c0 15 10 22 24 21M106 28h19v12c0 15-10 22-24 21" fill="none" stroke="#d99a2e" stroke-width="7" stroke-linecap="round"/><path d="M72 74h16v13H72z" fill="#d99a2e"/><path d="M58 88h44v8H58z" fill="#a86b2b"/><path d="M80 28l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#fff3b5"/></svg>'
 ];
+const storyTitleTranslations={"1":"تقديم نفسي","2":"صديق جديد","3":"معرض العلوم","4":"مشكلة في الطريق","5":"مكتبة الصف","6":"زيارة إلى المركز الصحي","7":"الادخار لشراء دراجة","8":"العمل معاً","9":"وظيفة جديدة بدوام جزئي","10":"حملة تنظيف الحي","11":"عائلتي","12":"غرفتي الصغيرة","13":"كأس من الماء","14":"الكرة الحمراء","15":"حذائي الجديد","16":"في المخبز","17":"الحديقة الخضراء","18":"يوم مشمس","19":"أفضل أصدقائي","20":"القطة الصغيرة","21":"في موقف الحافلات","22":"مكالمة هاتفية","23":"الحقيبة الزرقاء","24":"عند الطبيب","25":"مطبخ نظيف","26":"الطالب الجديد","27":"يوم في المنزل","28":"كعكة عيد الميلاد","29":"على الشاطئ","30":"فتى متعاون","31":"التفاحة الحمراء","32":"حقيبتي المدرسية","33":"العصفور الصغير","34":"في المطعم","35":"نزهة في الحديقة","36":"جدتي","37":"القطار المبكر","38":"قميص جديد","39":"أخبار الصباح","40":"في المتجر","41":"الكتاب المفقود","42":"كوب من الحليب","43":"الصورة العائلية","44":"المشي إلى المدرسة","45":"المتجر الصغير","46":"صباح بارد","47":"الدراجة الجديدة","48":"في المزرعة","49":"غداء بسيط","50":"الشارع النظيف","51":"لوني المفضل","52":"زيارة إلى حديقة الحيوان","53":"الغرفة الهادئة","54":"لعبة جديدة","55":"تذكرة الحافلة","56":"في مسبح السباحة","57":"الساعة الكبيرة","58":"معلم طيب","59":"عصير البرتقال","60":"هدية صغيرة","61":"النافذة المفتوحة","62":"شارع مزدحم","63":"علبة طعامي","64":"حديقة العائلة","65":"عطلة نهاية أسبوع سعيدة","66":"الساعة الجديدة","67":"في مكتب البريد","68":"الحديقة الصغيرة","69":"مباراة كرة قدم","70":"الجار الجديد","71":"ليلة سعيدة","72":"في المتحف","73":"قلم رصاص مكسور","74":"نزهة بعد المطر","75":"طعامي المفضل","76":"مكتبة المدرسة","77":"أخت متعاونة","78":"الطريق الطويل","79":"نبتة جديدة","80":"وجبة العائلة","81":"عند مصفف الشعر","82":"المعلم الجديد","83":"نزهة مع أبي","84":"القارب الصغير","85":"في متجر الفاكهة","86":"الكلب السعيد","87":"مشروع العادات الصحية","88":"الحساء الدافئ","89":"نزهتي الصباحية","90":"الساعة الجديدة","91":"زيارة إلى ابن عمي","92":"الحذاء النظيف","93":"يوم في المدينة","94":"الطاهي الصغير","95":"جرس المدرسة","96":"هدية لأمي","97":"السماء الزرقاء","98":"في معرض الكتاب","99":"الجسر الصغير","100":"أمسية هادئة"};
 function renderLevels(){
  levelGrid.innerHTML="";
  levelRanges.forEach((range,i)=>{
@@ -8378,7 +8385,11 @@ function openLevel(i){
  list.innerHTML="";
  for(let n=range.start;n<range.end;n++){
   const b=document.createElement("button");b.type="button";b.className="story-btn";
-  b.textContent=(n-range.start+1)+". “"+stories[n].title+"”";
+  b.innerHTML="";
+  const titleRow=document.createElement("span");titleRow.className="story-title-row";
+  const englishTitle=document.createElement("span");englishTitle.className="story-title-en";englishTitle.textContent=(n-range.start+1)+". “"+stories[n].title+"”";
+  const arabicTitle=document.createElement("span");arabicTitle.className="story-title-ar";arabicTitle.textContent=storyTitleTranslations[n+1]||"";
+  titleRow.append(englishTitle,arabicTitle);b.appendChild(titleRow);
   b.onclick=()=>{current=n;renderStory();showScreen("storyScreen")};
   list.appendChild(b);
  }
@@ -8386,8 +8397,7 @@ function openLevel(i){
 }
 function openNewWords(){
  const s=stories[current], range=levelRanges[activeLevel];
- document.getElementById("newWordsHeading").textContent="الكلمات الجديدة — “"+s.title+"”";
- document.getElementById("newWordsMeta").textContent="Level "+levelNames[activeLevel]+" · Story "+(current-range.start+1);
+ document.getElementById("newWordsHeading").textContent="“"+s.title+"”";
  const body=document.getElementById("newWordsBody");body.innerHTML="";
  s.words.forEach(w=>{
   const tr=document.createElement("tr"),en=document.createElement("td"),micCell=document.createElement("td"),ar=document.createElement("td");
