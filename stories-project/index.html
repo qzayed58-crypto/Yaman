@@ -8328,12 +8328,12 @@ document.getElementById("storyText").addEventListener("click",e=>{
     // Possessive suffix meanings such as ـي and ـها are attached to an Arabic word.
     const suffix=target.replace(/^[ـ\-]+/,"");
     if(/^(ي|ك|ه|ها|نا|هم|هن|كما|كم|كن|هما)$/.test(suffix)){
-     const re=new RegExp("([\\u0621-\\u064A]+)"+suffix+"(?![\\u0621-\\u064A])","g");let m;
+     const re=new RegExp("([\u0621-\u064A]+)"+suffix+"(?![\u0621-\u064A])","g");let m;
      while((m=re.exec(text))!==null)addRange(m.index+m[1].length,m.index+m[0].length);
     }
    }
    if(!ranges.length&&preserveArabicAl){
-    const normalizeArabic=s=>s.replace(/[\\u064B-\\u065F\\u0670]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه");
+    const normalizeArabic=s=>s.replace(/[\u064B-\u065F\u0670]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه");
     const stripArticle=s=>s.startsWith("ال")?s.slice(2):s;
     const stripSuffix=s=>{
      for(const suffix of ["هما","كما","كم","كن","هم","هن","ها","نا","ه","ك","ي"]){
@@ -8341,8 +8341,8 @@ document.getElementById("storyText").addEventListener("click",e=>{
      }
      return s;
     };
-    const targetWords=(target.match(/[\\u0621-\\u064A]+/g)||[]).map(x=>normalizeArabic(stripArticle(x)));
-    const actualWords=[...text.matchAll(/[\\u0621-\\u064A]+/g)];
+    const targetWords=(target.match(/[\u0621-\u064A]+/g)||[]).map(x=>normalizeArabic(stripArticle(x)));
+    const actualWords=[...text.matchAll(/[\u0621-\u064A]+/g)];
     if(targetWords.length){
      for(let i=0;i<actualWords.length;i++){
       const candidate=normalizeArabic(stripArticle(actualWords[i][0]));
@@ -8369,7 +8369,7 @@ document.getElementById("storyText").addEventListener("click",e=>{
    cursor=b;
   }
   node.append(document.createTextNode(text.slice(cursor)));
- };;
+ };
  paintMatch(document.getElementById("sheetEnglish"),b.dataset.en,b.dataset.word,true);
  paintMatch(document.getElementById("sheetArabic"),b.dataset.ar,b.dataset.meaning,false,true);
  sheet.hidden=false;
