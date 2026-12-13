@@ -158,6 +158,7 @@ body{padding-bottom:88px;scroll-padding-bottom:88px}
 .font-more-row{justify-content:center}
 .bold-setting{direction:rtl;text-align:right}
 .settings-heading h2{ text-align:right}
+.story-navigation{gap:8px}.story-navigation #playStoryBtn{flex:0 1 auto;white-space:nowrap}.story-navigation #prevBtn,.story-navigation #nextBtn{flex:0 1 auto;min-width:0}@media(max-width:430px){.story-navigation{gap:5px}.story-navigation button{padding:10px 8px;font-size:12px}.story-navigation #playStoryBtn{font-size:12px}}
 </style>
 </head>
 <body>
@@ -187,7 +188,7 @@ body{padding-bottom:88px;scroll-padding-bottom:88px}
 <button class="action" id="newWordsBtn">الكلمات الجديدة</button>
 </div>
 <div id="translation" class="arabic" hidden></div>
-<div class="actions" style="justify-content:space-between"><button class="action secondary" id="prevBtn">القصة السابقة</button><button class="action secondary" id="nextBtn">القصة التالية</button></div>
+<div class="actions story-navigation" style="justify-content:space-between;align-items:center"><button class="action secondary" id="prevBtn">القصة السابقة</button><button class="action" id="playStoryBtn" type="button" aria-label="تشغيل القصة">▶ استمع إلى القصة</button><button class="action secondary" id="nextBtn">القصة التالية</button></div>
 </section>
 <section id="newWordsScreen" class="panel" hidden>
 <div class="actions"><button class="action secondary" id="backToStory">← Back to story</button></div>
@@ -8303,14 +8304,39 @@ function renderStory(){
  document.getElementById("storyTitle").textContent=s.title;
  document.getElementById("storyText").innerHTML=makeClickableText(s.text);
  const tr=document.getElementById("translation");tr.textContent=s.ar;tr.hidden=true;
- document.getElementById("translationBtn").textContent="Show Arabic translation";
+ document.getElementById("translationBtn").textContent="إظهار الترجمة";
+ stopStorySpeech();
   document.getElementById("nextBtn").disabled=current>=range.end-1;
  document.getElementById("prevBtn").disabled=current<=range.start;
 }
 document.getElementById("backLevels").onclick=()=>renderLevels();
 document.getElementById("backStories").onclick=()=>openLevel(activeLevel);
-document.getElementById("translationBtn").onclick=()=>{const t=document.getElementById("translation");t.hidden=!t.hidden;document.getElementById("translationBtn").textContent=t.hidden?"رؤية الترجمة":"إخفاء الترجمة"};
+document.getElementById("translationBtn").onclick=()=>{const t=document.getElementById("translation");t.hidden=!t.hidden;document.getElementById("translationBtn").textContent=t.hidden?"إظهار الترجمة":"إخفاء الترجمة"};
 document.getElementById("nextBtn").onclick=()=>{const range=levelRanges[activeLevel];if(current<range.end-1){current++;renderStory()}};
+let activeStoryUtterance=null;
+function stopStorySpeech(){
+ if("speechSynthesis" in window){window.speechSynthesis.cancel();}
+ activeStoryUtterance=null;
+ const b=document.getElementById("playStoryBtn");
+ if(b){b.textContent="▶ استمع إلى القصة";b.setAttribute("aria-label","تشغيل القصة");}
+}
+function playStorySpeech(){
+ if(!("speechSynthesis" in window)){alert("ميزة القراءة الصوتية غير مدعومة في هذا المتصفح.");return;}
+ if(window.speechSynthesis.speaking){stopStorySpeech();return;}
+ const text=stories[current]?.text||"";
+ if(!text.trim())return;
+ window.speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang="en-US";
+ utterance.rate=0.9;
+ utterance.onend=()=>{activeStoryUtterance=null;const b=document.getElementById("playStoryBtn");if(b)b.textContent="▶ استمع إلى القصة";};
+ utterance.onerror=()=>{activeStoryUtterance=null;const b=document.getElementById("playStoryBtn");if(b)b.textContent="▶ استمع إلى القصة";};
+ activeStoryUtterance=utterance;
+ document.getElementById("playStoryBtn").textContent="■ إيقاف القراءة";
+ window.speechSynthesis.speak(utterance);
+}
+document.getElementById("playStoryBtn").onclick=playStorySpeech;
+
 document.getElementById("prevBtn").onclick=()=>{const range=levelRanges[activeLevel];if(current>range.start){current--;renderStory()}};
 document.getElementById("newWordsBtn").onclick=openNewWords;
 document.getElementById("backToStory").onclick=()=>showScreen("storyScreen");
