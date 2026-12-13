@@ -174,7 +174,7 @@ body{padding-bottom:88px;scroll-padding-bottom:88px}
 .font-more-row{justify-content:center}
 .bold-setting{direction:rtl;text-align:right}
 .settings-heading h2{ text-align:right}
-.sheet-speech-controls{display:flex;justify-content:center;margin:12px 0}.sheet-speech-word{min-width:180px}.sheet-context-heading{display:flex;justify-content:flex-end;margin-bottom:8px}.sheet-sentence-speech{border:0;border-radius:999px;padding:6px 11px;background:rgba(255,211,65,.18);color:var(--text);font:inherit;font-size:12px;font-weight:700;cursor:pointer}.sheet-speech-word.is-speaking,.sheet-sentence-speech.is-speaking{background:#ffd341;color:#102b57}.story-actions{direction:rtl;justify-content:space-between;align-items:center}.story-speed-control[hidden]{display:none}.story-speed-control{position:relative;z-index:1;width:min(360px, calc(100% - 32px));margin:12px auto 20px;padding:9px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);box-shadow:0 3px 12px rgba(0,0,0,.10);text-align:center;direction:rtl}.story-speed-control[hidden]{display:none}.story-speed-control label{display:block;font-weight:700;margin-bottom:5px;color:var(--ink)}.story-speed-row{display:flex;align-items:center;gap:12px}.story-speed-row input{flex:1;min-width:0;accent-color:var(--accent);direction:ltr}.story-speed-row output{min-width:42px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}.story-navigation{gap:8px}.story-navigation #playStoryBtn{flex:0 1 auto;white-space:nowrap}.story-navigation #prevBtn,.story-navigation #nextBtn{flex:0 1 auto;min-width:0}@media(max-width:430px){.story-navigation{gap:5px}.story-navigation button{padding:10px 8px;font-size:12px}.story-navigation #playStoryBtn{font-size:12px}}
+.sheet-speech-controls{display:flex;justify-content:center;margin:12px 0}.sheet-speech-word{min-width:180px}.sheet-context-heading{display:flex;justify-content:flex-end;margin-bottom:8px}.sheet-sentence-speech{border:0;border-radius:999px;padding:6px 11px;background:rgba(255,211,65,.18);color:var(--text);font:inherit;font-size:12px;font-weight:700;cursor:pointer}.sheet-speech-word.is-speaking,.sheet-sentence-speech.is-speaking{background:#ffd341;color:#102b57}.story-actions{direction:rtl;justify-content:space-between;align-items:center}.story-speed-control[hidden]{display:none}.story-speed-control{position:relative;z-index:1;width:100%;margin:12px 0 20px;padding:9px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);box-shadow:0 3px 12px rgba(0,0,0,.10);text-align:center;direction:rtl}.story-speed-control[hidden]{display:none}.story-speed-control label{display:block;font-weight:700;margin-bottom:5px;color:var(--ink)}.story-speed-row{display:flex;align-items:center;gap:12px}.story-speed-row input{flex:1;min-width:0;accent-color:var(--accent);direction:ltr}.story-speed-row output{min-width:42px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}.story-navigation{gap:8px}.story-navigation #playStoryBtn{flex:0 1 auto;white-space:nowrap}.story-navigation #prevBtn,.story-navigation #nextBtn{flex:0 1 auto;min-width:0}@media(max-width:430px){.story-navigation{gap:5px}.story-navigation button{padding:10px 8px;font-size:12px}.story-navigation #playStoryBtn{font-size:12px}}
 </style>
 </head>
 <body>
@@ -8365,31 +8365,59 @@ document.getElementById("translationBtn").onclick=()=>{const t=document.getEleme
 document.getElementById("nextBtn").onclick=()=>{const range=levelRanges[activeLevel];if(current<range.end-1){current++;renderStory()}};
 let activeStoryUtterance=null;
 let storySpeechRate=0.9;
+let activeStoryText="";
+let storySpeechPosition=0;
+let storySpeechOffset=0;
+let storySpeechToken=0;
 const storySpeed=document.getElementById("storySpeed");
 storySpeed.addEventListener("input",()=>{
  storySpeechRate=Math.min(0.9,Math.max(0.5,Number(storySpeed.value)||0.9));
  document.getElementById("storySpeedValue").textContent=storySpeechRate.toFixed(1)+"×";
+ if(activeStoryUtterance && window.speechSynthesis?.speaking){
+  const resumeAt=storySpeechPosition;
+  window.speechSynthesis.cancel();
+  speakStoryFrom(resumeAt);
+ }
 });
 function stopStorySpeech(){
+ storySpeechToken++;
  if("speechSynthesis" in window){window.speechSynthesis.cancel();}
- activeStoryUtterance=null;
+ activeStoryUtterance=null;activeStoryText="";storySpeechPosition=0;storySpeechOffset=0;
  const b=document.getElementById("playStoryBtn");
  if(b){b.textContent="▶ استمع إلى القصة";b.setAttribute("aria-label","تشغيل القصة");}
+}
+function speakStoryFrom(startAt){
+ const start=Math.max(0,Math.min(activeStoryText.length,startAt||0));
+ storySpeechOffset=start;
+ const remaining=activeStoryText.slice(start);
+ if(!remaining.trim()){stopStorySpeech();return;}
+ const token=++storySpeechToken;
+ const utterance=new SpeechSynthesisUtterance(remaining);
+ utterance.lang="en-US";utterance.rate=storySpeechRate;
+ utterance.onboundary=(event)=>{
+  if(token===storySpeechToken && typeof event.charIndex==="number")storySpeechPosition=storySpeechOffset+event.charIndex;
+ };
+ utterance.onend=()=>{
+  if(token!==storySpeechToken)return;
+  activeStoryUtterance=null;activeStoryText="";
+  const b=document.getElementById("playStoryBtn");if(b)b.textContent="▶ استمع إلى القصة";
+ };
+ utterance.onerror=()=>{
+  if(token!==storySpeechToken)return;
+  activeStoryUtterance=null;
+  const b=document.getElementById("playStoryBtn");if(b)b.textContent="▶ استمع إلى القصة";
+ };
+ activeStoryUtterance=utterance;
+ window.speechSynthesis.speak(utterance);
 }
 function playStorySpeech(){
  if(!("speechSynthesis" in window)){alert("ميزة القراءة الصوتية غير مدعومة في هذا المتصفح.");return;}
  if(window.speechSynthesis.speaking){stopStorySpeech();return;}
- const text=stories[current]?.text||"";
- if(!text.trim())return;
- window.speechSynthesis.cancel();
- const utterance=new SpeechSynthesisUtterance(text);
- utterance.lang="en-US";
- utterance.rate=storySpeechRate;
- utterance.onend=()=>{activeStoryUtterance=null;const b=document.getElementById("playStoryBtn");if(b)b.textContent="▶ استمع إلى القصة";};
- utterance.onerror=()=>{activeStoryUtterance=null;const b=document.getElementById("playStoryBtn");if(b)b.textContent="▶ استمع إلى القصة";};
- activeStoryUtterance=utterance;
+ activeStoryText=stories[current]?.text||"";
+ if(!activeStoryText.trim())return;
+ window.speechSynthesis.cancel();storySpeechPosition=0;
  document.getElementById("playStoryBtn").textContent="■ إيقاف القراءة";
- window.speechSynthesis.speak(utterance);
+ speakStoryFrom(0);
 }
 document.getElementById("playStoryBtn").onclick=playStorySpeech;
 
