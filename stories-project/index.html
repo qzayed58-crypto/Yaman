@@ -269,6 +269,15 @@ const storyContextMeanings = {
   {i:"أنا",pay:"أدفع",for:"ثمن",the:"أداة تعريف",notebook:"الدفتر",and:"و",put:"أضع",it:"ـه",in:"في",my:"ـي",bag:"حقيبتي"},
   {it:"من",is:"يكون",nice:"جميل",to:"أن",have:"يكون",a:"أداة تنكير",friendly:"ودود",shop:"متجر",nearby:"قريب"}
  ],
+ 45:[
+    {the:"أداة تعريف",morning:"الصباح",is:"فعل ربط يربط الصباح بصفته",very:"جداً",cold:"بارد",when:"عندما",i:"أنا",wake:"أستيقظ",up:"جزء من الفعل wake up بمعنى أستيقظ"},
+    {i:"أنا",look:"أنظر",outside:"إلى الخارج",and:"و",see:"أرى",a:"أداة تنكير",little:"قليل من",frost:"الصقيع",on:"على",the:"أداة تعريف",cars:"السيارات"},
+    {i:"أنا",put:"أرتدي عند مجيئها مع on",on:"جزء من الفعل put on بمعنى أرتدي",a:"أداة تنكير",warm:"دافئ",coat:"معطف",scarf:"وشاح",and:"و",gloves:"قفازات"},
+    {my:"ـي",mother:"أمي",makes:"تحضّر",hot:"ساخناً",tea:"الشاي",for:"لـ",breakfast:"الإفطار"},
+    {i:"أنا",walk:"أمشي",carefully:"بحذر",because:"لأن",the:"أداة تعريف",ground:"الأرض",is:"فعل ربط يربط الأرض بصفّتها",wet:"مبللة"},
+    {at:"في",the:"أداة تعريف",bus:"الحافلة",stop:"موقف",my:"ـي",friend:"صديقي",gives:"يعطيني",me:"ني، ضمير مفعول به يعود على المتكلم",a:"أداة تنكير",warm:"دافئة",smile:"ابتسامة"},
+    {we:"نحن",wait:"ننتظر",together:"معاً",until:"حتى",the:"أداة تعريف",bus:"الحافلة",arrives:"تصل"}
+  ],
 };
 function getContextualWordInfo(word,sentence,wordIndex,translatedSentence,sentenceIndex){
  const w=normalizeWord(word), ws=(sentence.match(/[A-Za-z]+(?:'[A-Za-z]+)?/g)||[]).map(x=>x.toLowerCase()), p=Number.isInteger(wordIndex)?wordIndex:ws.indexOf(w), next=ws[p+1]||"";
