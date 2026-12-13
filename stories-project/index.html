@@ -41,14 +41,72 @@ footer{text-align:center;color:#64748b;font-size:13px;padding:22px}
 .sheet-context .en{font-weight:600;direction:ltr;text-align:left}
 .sheet-context .ar{direction:rtl;text-align:right;margin-top:6px}
 .sheet-close{float:right;border:0;border-radius:9px;background:#e8eef7;padding:8px 12px;color:#213b60;cursor:pointer}
+
+/* Yaman Stories home-screen themes */
+body{--page:#061b4d;--surface:#09275f;--surface-2:#103879;--ink:#f7f8ff;--muted:#c4d4f2;--accent:#ffd83d;--accent-ink:#071b48;--line:#254a86;--card1:#a7e65d;--card2:#70c5ff;--card3:#c39aff;--card4:#ffad59;--card5:#60d5d0;--card6:#4b98ff;--shadow:0 12px 32px #00103966;background:var(--page);color:var(--ink);min-height:100vh}
+.wrap{max-width:760px;margin:auto;padding:16px 18px 30px}
+.app-header{display:flex;align-items:center;gap:14px;padding:18px 20px;margin:0 0 18px;border-radius:24px;background:linear-gradient(145deg,#06143e,#0b347a);box-shadow:var(--shadow);border:1px solid #234b91}
+.brand-mark{font-size:48px;line-height:1}
+.brand-copy{flex:1}.brand-copy h1{font-size:clamp(25px,5vw,38px);margin:0;color:#fff;line-height:1.2}.brand-copy p{margin:5px 0 0;color:#ffe45a;font-weight:650;letter-spacing:.04em}
+.settings-trigger{width:46px;height:46px;border:1px solid #5475aa;border-radius:15px;background:#153d7b;color:#fff;font-size:25px;cursor:pointer}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:var(--shadow)}
+nav h2,.panel h2{color:var(--accent);font-size:22px;margin:0 0 5px}
+.home-heading p{margin:0;color:var(--muted)}
+.level-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 16px}
+.level-card{display:flex;min-height:130px;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px 8px;border:1px solid #ffffff55;border-radius:22px;background:var(--level-card);color:#071b48;box-shadow:0 5px 12px #00103922;transition:transform .15s ease,box-shadow .15s ease}
+.level-card:hover{transform:translateY(-3px);box-shadow:0 9px 18px #00103944}
+.level-card .level-icon{font-size:35px;line-height:1.15;margin-bottom:8px}
+.level-card strong{font-size:20px;letter-spacing:.02em}.level-card span{display:none}
+.level-card:nth-child(1){--level-card:var(--card1)}.level-card:nth-child(2){--level-card:var(--card2)}.level-card:nth-child(3){--level-card:var(--card3)}.level-card:nth-child(4){--level-card:var(--card4)}.level-card:nth-child(5){--level-card:var(--card5)}.level-card:nth-child(6){--level-card:var(--card6)}
+.random-story{display:flex;align-items:center;justify-content:center;gap:12px;width:min(100%,360px);margin:0 auto;padding:15px 20px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:19px;font-weight:800;cursor:pointer;box-shadow:0 5px 0 #0002}
+.random-story span{font-size:25px}
+.story-list{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.story-btn{background:var(--surface-2);border-color:var(--line);color:var(--ink)}
+.story-btn.active{background:#214d91;color:#fff}
+.meta{color:var(--muted)}
+.english{color:var(--ink)}.arabic{background:var(--surface-2);color:var(--ink)}
+button.action{background:var(--accent);color:var(--accent-ink)}button.secondary{background:var(--surface-2);color:var(--ink);border:1px solid var(--line)}
+.word{background:var(--surface-2);color:var(--ink)}.word .word-token{color:#ff7777}
+footer{color:var(--muted)}
+.settings-backdrop{position:fixed;inset:0;z-index:30;background:#0009;display:flex;align-items:center;justify-content:center;padding:18px}
+.settings-backdrop[hidden]{display:none}
+.settings-dialog{width:min(100%,520px);padding:20px;border-radius:24px;background:var(--surface);border:1px solid var(--line);box-shadow:0 20px 60px #0008}
+.settings-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
+.settings-heading h2{margin:0 0 5px;color:var(--accent)}.settings-heading p{margin:0;color:var(--muted)}
+.settings-heading button{border:0;border-radius:10px;padding:8px 11px;background:var(--surface-2);color:var(--ink);font-size:18px;cursor:pointer}
+.theme-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.theme-option{padding:9px;border:2px solid var(--line);border-radius:16px;background:var(--surface-2);color:var(--ink);text-align:left;cursor:pointer}
+.theme-option.selected{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 25%,transparent)}
+.theme-option strong{display:block;padding:8px 3px 2px;font-size:14px}
+.theme-preview{height:76px;border-radius:10px;display:grid;grid-template-columns:repeat(2,1fr);gap:5px;padding:9px}
+.theme-preview i{border-radius:7px;background:#fff8}
+.preview-blue{background:#075bd5}.preview-blue i:nth-child(1){background:#b8efc2}.preview-blue i:nth-child(2){background:#8bc7ff}.preview-blue i:nth-child(3){background:#d3baff}.preview-blue i:nth-child(4){background:#ffcf91}
+.preview-story{background:linear-gradient(#8bd7ff 0 40%,#fff1c7 40%)}.preview-story i{background:#f8b94e}.preview-story i:nth-child(2){background:#7bd2a1}
+.preview-minimal{background:#f7f9fc}.preview-minimal i{background:#dbeaff}.preview-minimal i:nth-child(2){background:#fff}.preview-minimal i:nth-child(3){background:#c5e9ef}
+.preview-midnight{background:#061b4d}.preview-midnight i:nth-child(1){background:#a7e65d}.preview-midnight i:nth-child(2){background:#70c5ff}.preview-midnight i:nth-child(3){background:#c39aff}.preview-midnight i:nth-child(4){background:#ffd83d}
+body[data-theme="blue"]{--page:#eaf2ff;--surface:#fff;--surface-2:#f2f7ff;--ink:#102b52;--muted:#637b9b;--accent:#075bd5;--accent-ink:#fff;--line:#d4e2f5;--card1:#c7f3ce;--card2:#b9ddff;--card3:#ddceff;--card4:#ffe0b8;--card5:#bceef0;--card6:#c8dcff}
+body[data-theme="blue"] .app-header{background:linear-gradient(135deg,#0065e8,#0646a7)}body[data-theme="blue"] .brand-copy p{color:#e5efff}
+body[data-theme="blue"] .level-card{color:#15365f}
+body[data-theme="storybook"]{--page:#fff5df;--surface:#fffdf7;--surface-2:#fff4d8;--ink:#18365a;--muted:#687b8e;--accent:#ff6a24;--accent-ink:#fff;--line:#f0d7a7;--card1:#f3e9a9;--card2:#b9e7f7;--card3:#ffd1b5;--card4:#ffe0ae;--card5:#c7ebd2;--card6:#d4d9ff}
+body[data-theme="storybook"] .app-header{background:linear-gradient(120deg,#bdeeff,#e7f7ff 60%,#fff1c7);border-color:#b7dff0}body[data-theme="storybook"] .brand-copy h1{color:#173b66}body[data-theme="storybook"] .brand-copy p{color:#174b91}body[data-theme="storybook"] .settings-trigger{background:#fff;color:#174b91;border-color:#c8ddeb}
+body[data-theme="minimal"]{--page:#edf4ff;--surface:#fff;--surface-2:#f5f8fc;--ink:#102b52;--muted:#637b9b;--accent:#075bd5;--accent-ink:#fff;--line:#d7e2ef;--card1:#fff;--card2:#f8fbff;--card3:#f5f8ff;--card4:#fff;--card5:#f3fbfc;--card6:#f7faff}
+body[data-theme="minimal"] .app-header{background:#fff;border-color:#d7e2ef}body[data-theme="minimal"] .brand-copy h1{color:#102b52}body[data-theme="minimal"] .brand-copy p{color:#075bd5}body[data-theme="minimal"] .settings-trigger{background:#eef4ff;color:#173f78;border-color:#d7e2ef}
+body[data-theme="minimal"] .level-card{color:#102b52;border-color:#d7e2ef}
+@media(max-width:540px){.wrap{padding:10px}.app-header{padding:15px 14px;gap:10px}.brand-mark{font-size:39px}.settings-trigger{width:42px;height:42px}.panel{padding:16px}.level-grid{gap:9px}.level-card{min-height:112px;border-radius:17px}.level-card .level-icon{font-size:30px}.level-card strong{font-size:17px}}
+
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><h1>Yaman Stories</h1><p>Learn everyday English through short, simple stories. Tap any English word to see its Arabic meaning and the translated sentence in a bottom sheet.</p></header>
-<section id="levelHome" class="panel">
-<h2>Choose your level</h2><p>اختر أحد المستويات الستة لعرض فهرس قصصه.</p>
-<div id="levelGrid" class="level-grid"></div>
+<header class="app-header">
+ <div class="brand-mark" aria-hidden="true">📖</div>
+ <div class="brand-copy"><h1>Yaman Stories</h1><p>Read · Learn · Enjoy</p></div>
+ <button class="settings-trigger" id="openSettings" type="button" aria-label="Settings" title="Settings">⚙</button>
+</header>
+<section id="levelHome" class="panel home-panel">
+ <div class="home-heading"><h2>Choose your level</h2><p>Start learning at your own pace.</p></div>
+ <div id="levelGrid" class="level-grid"></div>
+ <button class="random-story" id="randomStory" type="button"><span aria-hidden="true">⚄</span> Random Story</button>
 </section>
 <section id="levelIndex" class="panel" hidden>
 <div class="actions"><button class="action secondary" id="backLevels">العودة إلى المستويات</button></div>
@@ -74,6 +132,17 @@ footer{text-align:center;color:#64748b;font-size:13px;padding:22px}
 <thead><tr><th style="padding:12px;border-bottom:2px solid #dbe5f2">English</th><th style="padding:12px;border-bottom:2px solid #dbe5f2;text-align:right">المعنى بالعربية</th></tr></thead><tbody id="newWordsBody"></tbody></table></div>
 </section>
 <footer>Yaman Stories · Beginner English practice</footer>
+</div>
+<div class="settings-backdrop" id="settingsPanel" hidden>
+ <section class="settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="settings-heading"><div><h2 id="settingsTitle">Choose your design</h2><p>Pick the look you like best.</p></div><button id="closeSettings" type="button" aria-label="Close settings">✕</button></div>
+  <div class="theme-options">
+   <button class="theme-option" data-theme-choice="blue" type="button"><span class="theme-preview preview-blue"><i></i><i></i><i></i><i></i></span><strong>Blue classic</strong></button>
+   <button class="theme-option" data-theme-choice="storybook" type="button"><span class="theme-preview preview-story"><i></i><i></i><i></i><i></i></span><strong>Storybook</strong></button>
+   <button class="theme-option" data-theme-choice="minimal" type="button"><span class="theme-preview preview-minimal"><i></i><i></i><i></i><i></i></span><strong>Clean minimal</strong></button>
+   <button class="theme-option selected" data-theme-choice="midnight" type="button"><span class="theme-preview preview-midnight"><i></i><i></i><i></i><i></i></span><strong>Midnight gold</strong></button>
+  </div>
+ </section>
 </div>
 <div id="wordSheet" class="sheet-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="sheetWord">
  <section class="bottom-sheet">
@@ -8113,19 +8182,20 @@ function showScreen(id){
  ["levelHome","levelIndex","storyScreen"].forEach(x=>document.getElementById(x).hidden=x!==id);
  window.scrollTo({top:0,behavior:"instant"});
 }
+const levelNames=["E1","E2","B1","B2","C1","C2"];
+const levelIcons=["🌱","🏡","🏫","🏙️","⛰️","🏆"];
 function renderLevels(){
  levelGrid.innerHTML="";
  levelRanges.forEach((range,i)=>{
   const b=document.createElement("button");b.type="button";b.className="level-card";
-  const count=range.end-range.start;
-  b.innerHTML="<strong>Level "+(i+1)+"</strong><span>"+(count?count+" lessons":"قريباً")+"</span>";
+  b.innerHTML='<span class="level-icon" aria-hidden="true">'+levelIcons[i]+'</span><strong>Level '+levelNames[i]+'</strong>';
   b.onclick=()=>openLevel(i);levelGrid.appendChild(b);
  });
  showScreen("levelHome");
 }
 function openLevel(i){
  activeLevel=i;const range=levelRanges[i];
- document.getElementById("levelHeading").textContent="Level "+(i+1);
+ document.getElementById("levelHeading").textContent="Level "+levelNames[i];
  document.getElementById("levelDescription").textContent="اختر قصة لفتحها وقراءتها.";
  list.innerHTML="";
  for(let n=range.start;n<range.end;n++){
@@ -8139,7 +8209,7 @@ function openLevel(i){
 function openNewWords(){
  const s=stories[current], range=levelRanges[activeLevel];
  document.getElementById("newWordsHeading").textContent="الكلمات الجديدة — "+s.title;
- document.getElementById("newWordsMeta").textContent="Level "+(activeLevel+1)+" · Story "+(current-range.start+1);
+ document.getElementById("newWordsMeta").textContent="Level "+levelNames[activeLevel]+" · Story "+(current-range.start+1);
  const body=document.getElementById("newWordsBody");body.innerHTML="";
  s.words.forEach(w=>{
   const tr=document.createElement("tr"),en=document.createElement("td"),ar=document.createElement("td");
@@ -8153,7 +8223,7 @@ function openNewWords(){
 function renderStory(){
  const s=stories[current];
  const range=levelRanges[activeLevel];
- document.getElementById("storyMeta").textContent="Level "+(activeLevel+1)+" · Story "+(current-range.start+1)+" of "+(range.end-range.start);
+ document.getElementById("storyMeta").textContent="Level "+levelNames[activeLevel]+" · Story "+(current-range.start+1);
  document.getElementById("storyTitle").textContent=s.title;
  document.getElementById("storyText").innerHTML=makeClickableText(s.text);
  const tr=document.getElementById("translation");tr.textContent=s.ar;tr.hidden=true;
@@ -8168,6 +8238,27 @@ document.getElementById("nextBtn").onclick=()=>{const range=levelRanges[activeLe
 document.getElementById("prevBtn").onclick=()=>{const range=levelRanges[activeLevel];if(current>range.start){current--;renderStory()}};
 document.getElementById("newWordsBtn").onclick=openNewWords;
 document.getElementById("backToStory").onclick=()=>showScreen("storyScreen");
+
+
+const settingsPanel=document.getElementById("settingsPanel");
+document.getElementById("openSettings").onclick=()=>{settingsPanel.hidden=false};
+document.getElementById("closeSettings").onclick=()=>{settingsPanel.hidden=true};
+settingsPanel.addEventListener("click",e=>{if(e.target===settingsPanel)settingsPanel.hidden=true});
+document.querySelectorAll("[data-theme-choice]").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  const theme=btn.dataset.themeChoice;
+  document.body.dataset.theme=theme;
+  document.querySelectorAll("[data-theme-choice]").forEach(x=>x.classList.toggle("selected",x===btn));
+  settingsPanel.hidden=true;
+ });
+});
+document.getElementById("randomStory").onclick=()=>{
+ const available=stories.map((s,i)=>i).filter(i=>i>=levelRanges[0].start&&i<levelRanges[0].end);
+ if(!available.length)return;
+ activeLevel=0;current=available[Math.floor(Math.random()*available.length)];
+ renderStory();showScreen("storyScreen");
+};
+document.body.dataset.theme="midnight";
 
 renderLevels();
 </script>
