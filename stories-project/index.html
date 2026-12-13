@@ -161,6 +161,17 @@ body[data-theme="minimal"]{--word-highlight:#c62828}
 .story-bottom-navigation{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:12px;width:100%;margin:18px 0 18px;direction:rtl}
 .story-bottom-navigation #backStories{grid-column:1;justify-self:center;margin:0;transform:none}
 .story-bottom-navigation #storyHome{grid-column:3;justify-self:center;margin:0;min-width:116px}
+.story-bottom-navigation #storyTextColors{grid-column:2;justify-self:center;margin:0;min-width:92px}
+.story-color-overlay{position:fixed;inset:0;z-index:2500;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.55)}
+.story-color-overlay[hidden]{display:none}
+.story-color-dialog{width:min(100%,390px);max-height:min(78vh,560px);overflow:auto;padding:18px;border-radius:18px;background:var(--panel,#fff);color:var(--text,#222);box-shadow:0 16px 48px rgba(0,0,0,.3)}
+.story-color-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.story-color-header h3{margin:0;font-size:18px}
+.story-color-close{width:36px;height:36px;border:0;border-radius:50%;background:var(--line,#eee);color:inherit;font-size:25px;cursor:pointer}
+.story-color-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.story-color-swatch{width:100%;aspect-ratio:1;border:2px solid rgba(0,0,0,.14);border-radius:50%;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.story-color-swatch:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:380px){.story-color-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .story-bottom-navigation button{position:static;box-shadow:none}
 
 /* Comfortable mobile safe-area spacing and floating home control */
@@ -242,7 +253,13 @@ body{padding-bottom:88px;scroll-padding-bottom:88px}
 <div class="story-speed-control">
 <label for="storySpeed">سرعة الصوت</label>
 <div class="story-speed-row"><input id="storySpeed" type="range" min="0.5" max="0.9" step="0.1" value="0.9"><output id="storySpeedValue" for="storySpeed">0.9×</output></div>
-<div class="story-bottom-navigation" id="storyBottomNavigation"><button class="action secondary" id="backStories" type="button">العودة إلى قائمة القصص</button><button class="action" id="storyHome" type="button"><span aria-hidden="true">⌂</span> الرئيسية</button></div>
+<div class="story-bottom-navigation" id="storyBottomNavigation"><button class="action secondary" id="backStories" type="button">العودة إلى قائمة القصص</button><button class="action" id="storyTextColors" type="button" aria-haspopup="dialog" aria-controls="storyColorPicker">الألوان</button><button class="action" id="storyHome" type="button"><span aria-hidden="true">⌂</span> الرئيسية</button></div>
+</div>
+<div id="storyColorPicker" class="story-color-overlay" hidden>
+ <section class="story-color-dialog" role="dialog" aria-modal="true" aria-labelledby="storyColorTitle">
+  <div class="story-color-header"><h3 id="storyColorTitle">لون نص القصة</h3><button type="button" id="closeStoryColors" class="story-color-close" aria-label="إغلاق">×</button></div>
+  <div id="storyColorGrid" class="story-color-grid"></div>
+ </section>
 </div>
 <section id="newWordsScreen" class="panel" hidden>
 <h2 id="newWordsHeading" class="new-words-heading">عنوان القصة</h2>
@@ -8432,6 +8449,31 @@ function renderStory(){
  document.getElementById("prevBtn").disabled=current<=range.start;
 }
 document.getElementById("backLevels").onclick=()=>renderLevels();
+
+const storyColorOptions=[
+ ["أسود","#202124"],["رمادي داكن","#4b5563"],["رمادي","#737373"],["أبيض","#ffffff"],["أحمر","#d62828"],
+ ["أحمر داكن","#9d0208"],["وردي","#e75480"],["مرجاني","#ff6b6b"],["برتقالي","#f08c00"],["ذهبي","#c58b00"],
+ ["أصفر داكن","#a67c00"],["أخضر","#2b9348"],["أخضر داكن","#176b3a"],["زيتوني","#687a20"],["نعناعي","#168a75"],
+ ["فيروزي","#008c95"],["سماوي داكن","#087eaa"],["أزرق","#1769aa"],["أزرق ملكي","#2447a8"],["كحلي","#183153"],
+ ["بنفسجي","#7047a3"],["بنفسجي داكن","#512b81"],["ليلكي","#9467bd"],["موف","#985f85"],["بني","#87552b"],
+ ["بني داكن","#5c3b25"],["نحاسي","#b45f06"],["خمري","#842747"],["فحمي مزرق","#34495e"],["أخضر بحري","#236b68"]
+];
+const storyColorPicker=document.getElementById("storyColorPicker");
+const storyColorGrid=document.getElementById("storyColorGrid");
+storyColorOptions.forEach(([name,color])=>{
+ const swatch=document.createElement("button");
+ swatch.type="button";swatch.className="story-color-swatch";
+ swatch.style.backgroundColor=color;swatch.title=name;swatch.setAttribute("aria-label",name);
+ swatch.addEventListener("click",()=>{
+  document.getElementById("storyText").style.color=color;
+  storyColorPicker.hidden=true;
+ });
+ storyColorGrid.appendChild(swatch);
+});
+document.getElementById("storyTextColors").addEventListener("click",()=>{storyColorPicker.hidden=false;});
+document.getElementById("closeStoryColors").addEventListener("click",()=>{storyColorPicker.hidden=true;});
+storyColorPicker.addEventListener("click",e=>{if(e.target===storyColorPicker)storyColorPicker.hidden=true;});
+
 document.getElementById("backStories").onclick=()=>openLevel(activeLevel);
 document.getElementById("translationBtn").onclick=()=>{const t=document.getElementById("translation");t.hidden=!t.hidden;document.getElementById("translationBtn").textContent=t.hidden?"إظهار الترجمة":"إخفاء الترجمة"};
 document.getElementById("nextBtn").onclick=()=>{const range=levelRanges[activeLevel];if(current<range.end-1){current++;renderStory()}};
