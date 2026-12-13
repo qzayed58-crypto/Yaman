@@ -107,12 +107,95 @@ Object.assign(meaningMap,{anyone:"أيّ شخص",dream:"حُلْم / أمنية"
 const storyContextMeanings = {
  0: [
   {hello:"مرحباً"},
-  {my:"ـي (ضمير ملكية)",name:"اسمي",is:"رابط بين الاسم والخبر، ولا يُترجم مستقلاً هنا",adam:"آدم"},
-  {i:"أنا",am:"أكون، وتظهر هنا في تركيب «أنا في»",twenty:"العشرين",years:"سنة",old:"من عمري"},
-  {i:"أنا",live:"أعيش",with:"مع",my:"ـي (ضمير ملكية)",family:"عائلتي",in:"في",a:"أداة تنكير لا مقابل مستقلاً لها هنا",small:"صغير",house:"منزل"},
+  {my:"ـي",name:"اسمي",is:"رابط بين الاسم والخبر",adam:"آدم"},
+  {i:"أنا",am:"أكون، وتأتي هنا مع العمر بمعنى «أنا في»",twenty:"العشرين",years:"سنة",old:"من عمري"},
+  {i:"أنا",live:"أعيش",with:"مع",my:"ـي",family:"عائلتي",in:"في",a:"أداة تنكير لا مقابل مستقلاً لها",small:"صغير",house:"منزل"},
   {i:"أنا",like:"أحب",reading:"قراءة",books:"الكتب",and:"و",playing:"لعب",football:"كرة القدم"},
-  {i:"أنا",study:"أدرس",english:"اللغة الإنجليزية",every:"كل",day:"يوم",because:"لأنني",want:"أريد",to:"أنْ",speak:"أتحدث",with:"مع",people:"أشخاص",from:"من",other:"أخرى",countries:"بلدان"},
-  {my:"ـي (ضمير ملكية)",dream:"حلمي",is:"هو، رابط بين المبتدأ والخبر",to:"أنْ",visit:"أزور",new:"جديدة",places:"أماكن",and:"و",make:"أكوّن",good:"جيدة",friends:"صداقات"}
+  {i:"أنا",study:"أدرس",english:"اللغة الإنجليزية",every:"كل",day:"يوم",because:"لأن",want:"أريد",to:"أن",speak:"أتحدث",with:"مع",people:"أشخاص",from:"من",other:"أخرى",countries:"بلدان"},
+  {my:"ـي",dream:"حلمي",is:"رابط بين المبتدأ والخبر",to:"أن",visit:"أزور",new:"جديدة",places:"أماكن",and:"و",make:"أكوّن",good:"جيدة",friends:"صداقات"}
+ ],
+ 1: [
+  {adam:"آدم",goes:"يذهب",to:"إلى",a:"أداة تنكير",new:"جديدة",school:"مدرسة"},
+  {he:"هو",does:"فعل مساعد للنفي",not:"لا",know:"يعرف",anyone:"أي شخص",there:"هناك"},
+  {he:"هو",sits:"يجلس",next:"بجانب (مع to)",to:"بجانب",a:"أداة تنكير",boy:"صبي",in:"في",the:"أداة تعريف",classroom:"الصف"},
+  {the:"أداة تعريف",boy:"الصبي",smiles:"يبتسم",and:"و",says:"يقول",hello:"مرحباً"},
+  {my:"ـي",name:"اسمي",is:"رابط بين الاسم والخبر",sam:"سام"},
+  {what:"ما",is:"هو (رابط)",your:"ـك",name:"اسمك"},
+  {adam:"آدم",says:"يقول",i:"أنا",am:"أكون، وتأتي هنا بمعنى «أنا»",nice:"سعيد",to:"بـ",meet:"لقائك"},
+  {sam:"سام",asks:"يطلب",him:"منه",to:"أن",play:"يلعب",football:"كرة القدم",after:"بعد",school:"المدرسة"},
+  {adam:"آدم",is:"يكون، رابط",happy:"سعيد",because:"لأن",he:"هو",has:"لديه",a:"أداة تنكير",new:"جديد",friend:"صديق"}
+ ],
+ 2: [
+  {our:"ـنا",school:"مدرسة",has:"لديها",a:"أداة تنكير",science:"علم",fair:"معرض",this:"هذا",month:"الشهر"},
+  {sara:"سارة",and:"و",her:"ـها",friend:"صديقة",make:"تصنعان",a:"أداة تنكير",model:"نموذج",of:"لـ",the:"أداة تعريف",solar:"شمسي",system:"نظام"},
+  {they:"هما",use:"تستخدمان",balls:"كرات",for:"لـ",the:"أداة تعريف",planets:"الكواكب",and:"و",a:"أداة تنكير",lamp:"مصباح",for:"لـ",the:"أداة تعريف",sun:"الشمس"},
+  {first:"أولاً",they:"هما",paint:"تلونان",the:"أداة تعريف",balls:"الكرات"},
+  {then:"ثم",they:"هما",put:"تضعان",each:"كل",planet:"كوكب",in:"في",the:"أداة تعريف",right:"الصحيح",place:"المكان"},
+  {on:"في",the:"أداة تعريف",fair:"المعرض",day:"يوم",they:"هما",explain:"تشرحان",their:"ـهما",model:"نموذج",to:"لـ",the:"أداة تعريف",visitors:"الزوار"},
+  {many:"كثير من",students:"الطلاب",ask:"يسألون",questions:"أسئلة",and:"و",sara:"سارة",answers:"تجيب",with:"بـ",a:"أداة تنكير",smile:"ابتسامة"}
+ ],
+ 3: [
+  {yusuf:"يوسف",walks:"يمشي",to:"إلى",school:"المدرسة",every:"كل",morning:"صباح"},
+  {one:"أحد",day:"الأيام",he:"هو",sees:"يرى",a:"أداة تنكير",woman:"امرأة",near:"قرب",the:"أداة تعريف",road:"الطريق"},
+  {her:"ـها",bag:"حقيبة",is:"رابط",open:"مفتوحة",and:"و",some:"بعض",books:"الكتب",are:"تكون، رابط",on:"على",the:"أداة تعريف",ground:"الأرض"},
+  {yusuf:"يوسف",stops:"يتوقف",and:"و",helps:"يساعد",her:"ـها",pick:"التقاط",them:"إياها",up:"إلى أعلى؛ جزء من الفعل المركب pick up"},
+  {she:"هي",thanks:"تشكر",him:"ـه",and:"و",checks:"تتفقد",her:"ـها",bag:"حقيبتها"},
+  {then:"ثم",she:"هي",asks:"تسأل",him:"ـه",the:"أداة تعريف",time:"الوقت"},
+  {yusuf:"يوسف",looks:"ينظر",at:"إلى",his:"ـه",phone:"هاتف",and:"و",tells:"يخبر",her:"ـها"},
+  {he:"هو",arrives:"يصل",at:"إلى",school:"المدرسة",a:"أداة تنكير",few:"بضع",minutes:"دقائق",late:"متأخراً",but:"لكن",he:"هو",is:"يكون",happy:"سعيد",he:"هو",helped:"ساعد"}
+ ],
+ 4: [
+  {the:"أداة تعريف",students:"الطلاب",want:"يريدون",a:"أداة تنكير",small:"صغيرة",library:"مكتبة",in:"في",their:"ـهم",classroom:"صف"},
+  {each:"كل",student:"طالب",brings:"يحضر",one:"واحداً",book:"كتاب",from:"من",home:"المنزل"},
+  {their:"ـهم",teacher:"معلمة",puts:"تضع",the:"أداة تعريف",books:"الكتب",on:"على",a:"أداة تنكير",clean:"نظيف",shelf:"رف"},
+  {she:"هي",writes:"تكتب",a:"أداة تنكير",list:"قائمة",with:"بـ",the:"أداة تعريف",book:"الكتب",titles:"عناوين",and:"و",the:"أداة تعريف",students:"الطلاب",names:"أسماء"},
+  {every:"كل",week:"أسبوع",one:"واحد",student:"طالب",can:"يستطيع",borrow:"يستعير",a:"أداة تنكير",book:"كتاب"},
+  {the:"أداة تعريف",class:"الصف",agrees:"يتفق",to:"على أن",keep:"يحافظ على",the:"أداة تعريف",books:"الكتب",clean:"نظيفة",and:"و",return:"يعيد",them:"ـها",on:"في",time:"الوقت المحدد"},
+  {soon:"بعد وقت قصير",many:"كثير من",students:"الطلاب",begin:"يبدؤون",to:"أن",read:"يقرؤوا",during:"أثناء",breaks:"الاستراحات"}
+ ],
+ 5: [
+  {nadia:"نادية",does:"فعل مساعد للنفي",not:"لا",feel:"تشعر",well:"بخير",today:"اليوم"},
+  {her:"ـها",mother:"أم",takes:"تأخذ",her:"ـها",to:"إلى",the:"أداة تعريف",health:"الصحي",center:"المركز"},
+  {they:"هما",wait:"تنتظران",in:"في",a:"أداة تنكير",quiet:"هادئة",room:"غرفة",until:"حتى",the:"أداة تعريف",nurse:"الممرضة",calls:"تنادي",nadia:"نادية",name:"اسم"},
+  {the:"أداة تعريف",doctor:"الطبيب",asks:"يسأل",a:"أداة تنكير",few:"بعض",questions:"أسئلة",and:"و",checks:"يقيس",her:"ـها",temperature:"درجة الحرارة"},
+  {he:"هو",tells:"يطلب",her:"منها",to:"أن",rest:"ترتاح",and:"و",drink:"تشرب",enough:"كافية",water:"ماء"},
+  {nadia:"نادية",listens:"تستمع",carefully:"بعناية"},
+  {at:"في",home:"المنزل",she:"هي",follows:"تتبع",the:"أداة تعريف",doctor:"الطبيب",advice:"نصيحة",and:"و",feels:"تشعر",better:"بتحسن",the:"في",next:"التالي",day:"اليوم"}
+ ],
+ 6: [
+  {omar:"عمر",wants:"يريد",to:"أن",buy:"يشتري",a:"أداة تنكير",new:"جديدة",bicycle:"دراجة"},
+  {it:"هي",costs:"تكلف",more:"أكثر",money:"مالاً",than:"مما",he:"هو",has:"يملك",now:"الآن"},
+  {he:"هو",decides:"يقرر",to:"أن",save:"يدخر",a:"ـاً",little:"قليلاً",each:"كل",week:"أسبوع"},
+  {he:"هو",keeps:"يحتفظ",the:"بـ",money:"المال",in:"في",a:"أداة تنكير",small:"صغير",box:"صندوق",on:"على",his:"ـه",desk:"مكتب"},
+  {he:"هو",also:"أيضاً",helps:"يساعد",his:"ـه",uncle:"عمه",in:"في",the:"أداة تعريف",shop:"المتجر",on:"في",saturdays:"أيام السبت"},
+  {after:"بعد",two:"اثنين",months:"شهرين",he:"هو",has:"لديه",enough:"كافٍ",money:"مال"},
+  {he:"هو",goes:"يذهب",to:"إلى",the:"أداة تعريف",store:"المتجر",with:"مع",his:"ـه",father:"أبيه",and:"و",chooses:"يختار",a:"أداة تنكير",blue:"زرقاء",bicycle:"دراجة"}
+ ],
+ 7: [
+  {the:"أداة تعريف",school:"المدرسة",garden:"حديقة",is:"تكون",full:"مليئة",of:"بـ",dry:"جافة",leaves:"أوراق"},
+  {the:"أداة تعريف",teacher:"المعلمة",asks:"تطلب",the:"أداة تعريف",students:"الطلاب",to:"أن",help:"يساعدوا",clean:"تنظيف",it:"ـها"},
+  {some:"بعض",students:"الطلاب",collect:"يجمعون",the:"أداة تعريف",leaves:"الأوراق",and:"و",others:"آخرون",bring:"يحضرون",water:"الماء",for:"لـ",the:"أداة تعريف",plants:"النباتات"},
+  {lina:"لينا",and:"و",huda:"هدى",remove:"تزيلان",small:"صغيرة",stones:"حجارة",from:"من",the:"أداة تعريف",path:"الممر"},
+  {they:"هم",work:"يعملون",together:"معاً",for:"لمدة",one:"واحدة",hour:"ساعة"},
+  {the:"أداة تعريف",garden:"الحديقة",looks:"تبدو",clean:"نظيفة",again:"من جديد"},
+  {the:"أداة تعريف",teacher:"المعلمة",thanks:"تشكر",the:"أداة تعريف",class:"الصف",and:"و",the:"أداة تعريف",students:"الطلاب",feel:"يشعرون",proud:"بالفخر",of:"بـ",their:"ـهم",work:"عمل"}
+ ],
+ 8: [
+  {sami:"سامي",wants:"يريد",to:"أن",earn:"يكسب",some:"بعض",money:"المال",after:"بعد",school:"المدرسة"},
+  {his:"ـه",uncle:"عمه",owns:"يملك",a:"أداة تنكير",small:"صغير",shop:"متجر",and:"و",needs:"يحتاج",help:"مساعدة",on:"في",weekends:"عطلات نهاية الأسبوع"},
+  {sami:"سامي",puts:"يضع",items:"سلعاً",on:"على",the:"أداة تعريف",shelves:"الرفوف",and:"و",gives:"يعطي",customers:"الزبائن",their:"ـهم",bags:"أكياس"},
+  {he:"هو",listens:"يستمع",to:"إلى",his:"ـه",uncle:"عمه",and:"و",learns:"يتعلم",the:"أداة تعريف",prices:"الأسعار"},
+  {the:"أداة تعريف",work:"العمل",is:"يكون",not:"ليس",easy:"سهلاً",but:"لكن",sami:"سامي",enjoys:"يستمتع بـ",it:"به"},
+  {he:"هو",saves:"يدخر",part:"جزءاً",of:"من",his:"ـه",money:"مال",and:"و",uses:"يستخدم",the:"أداة تعريف",rest:"الباقي",to:"لـ",buy:"شراء",school:"المدرسة",supplies:"مستلزمات"}
+ ],
+ 9: [
+  {people:"الناس",in:"في",our:"ـنا",neighborhood:"حيّ",plan:"يخططون",a:"أداة تنكير",clean:"تنظيف",up:"جزء من التعبير clean-up",day:"يوم"},
+  {they:"هم",meet:"يلتقون",at:"في",the:"أداة تعريف",park:"الحديقة",on:"في",saturday:"السبت",morning:"الصباح"},
+  {the:"أداة تعريف",children:"الأطفال",pick:"يلتقطون",up:"جزء من الفعل pick up",paper:"الورق",and:"و",the:"أداة تعريف",adults:"الكبار",put:"يضعون",the:"أداة تعريف",rubbish:"النفايات",in:"في",large:"كبيرة",bags:"أكياس"},
+  {a:"أداة تنكير",shop:"متجر",owner:"صاحب",brings:"يحضر",water:"الماء",for:"لـ",everyone:"الجميع"},
+  {after:"بعد",the:"أداة تعريف",work:"العمل",the:"أداة تعريف",park:"الحديقة",looks:"تبدو",much:"بكثير",better:"أفضل"},
+  {the:"أداة تعريف",neighbors:"الجيران",talk:"يتحدثون",and:"و",thank:"يشكرون",each:"كل",other:"الآخر"},
+  {they:"هم",decide:"يقررون",to:"أن",meet:"يلتقوا",again:"مرة أخرى",next:"القادم",month:"الشهر"}
  ]
 };
 function getContextualWordInfo(word,sentence,wordIndex,translatedSentence,sentenceIndex){
