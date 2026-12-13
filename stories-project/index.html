@@ -203,7 +203,7 @@ body{padding-bottom:88px;scroll-padding-bottom:88px}
  <button class="random-story" id="randomStory" type="button"><span aria-hidden="true">⚄</span> Random Story</button>
 </section>
 <section id="levelIndex" class="panel" hidden>
-<div class="level-index-header" dir="rtl"><button class="level-back-arrow" id="backLevels" type="button" aria-label="العودة إلى قائمة المستويات" title="العودة إلى قائمة المستويات">→</button><h2 id="levelHeading">Level E1</h2><span aria-hidden="true"></span></div>
+<div class="level-index-header" dir="rtl"><button class="level-back-arrow" id="backLevels" type="button" aria-label="العودة إلى قائمة المستويات" title="العودة إلى قائمة المستويات">→</button><h2 id="levelHeading">Level A1</h2><span aria-hidden="true"></span></div>
 <div id="storyList" class="story-list"></div>
 </section>
 <section id="storyScreen" class="panel" hidden>
@@ -8314,7 +8314,7 @@ function showScreen(id){
 }
 document.getElementById("floatingHome").onclick=()=>showScreen("levelHome");
 document.getElementById("storyHome").onclick=()=>showScreen("levelHome");
-const levelNames=["E1","E2","B1","B2","C1","C2"];
+const levelNames=["A1","A2","B1","B2","C1","C2"];
 const levelIllustrations=[
 '<svg viewBox="0 0 160 110" role="img" aria-label="Castle illustration"><path d="M18 96h124" stroke="#17345d" stroke-width="4" stroke-linecap="round"/><path d="M35 95V49h90v46" fill="#f7c95c" stroke="#8a542b" stroke-width="3"/><path d="M27 50V25h20v25M68 50V17h24v33M113 50V25h20v25" fill="#d96b4b" stroke="#8a542b" stroke-width="3"/><path d="M33 25l4-13 4 13M74 17l7-14 7 14M119 25l4-13 4 13" fill="#ffd65b"/><path d="M72 95V72a9 9 0 0 1 18 0v23" fill="#8c4b36"/><path d="M43 63h12v14H43zM105 63h12v14h-12z" fill="#83c9ec" stroke="#8a542b" stroke-width="2"/><path d="M24 48h112" stroke="#8a542b" stroke-width="3"/></svg>',
 '<svg viewBox="0 0 160 110" role="img" aria-label="House illustration"><path d="M18 96h124" stroke="#17345d" stroke-width="4" stroke-linecap="round"/><path d="M35 52l45-35 45 35v43H35z" fill="#f5d58b" stroke="#8a542b" stroke-width="3"/><path d="M25 53L80 10l55 43" fill="#d86c51" stroke="#8a542b" stroke-width="4" stroke-linejoin="round"/><path d="M68 95V66a12 12 0 0 1 24 0v29" fill="#8b5b42"/><path d="M44 61h16v15H44zM101 61h16v15h-16z" fill="#86c9e9" stroke="#8a542b" stroke-width="2"/><path d="M117 22v-12h10v20" fill="#b85d48"/></svg>',
