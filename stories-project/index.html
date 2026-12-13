@@ -8339,7 +8339,7 @@ function openLevel(i){
  list.innerHTML="";
  for(let n=range.start;n<range.end;n++){
   const b=document.createElement("button");b.type="button";b.className="story-btn";
-  b.textContent=(n-range.start+1)+". "+stories[n].title;
+  b.textContent=(n-range.start+1)+". “"+stories[n].title+"”";
   b.onclick=()=>{current=n;renderStory();showScreen("storyScreen")};
   list.appendChild(b);
  }
@@ -8347,7 +8347,7 @@ function openLevel(i){
 }
 function openNewWords(){
  const s=stories[current], range=levelRanges[activeLevel];
- document.getElementById("newWordsHeading").textContent="الكلمات الجديدة — "+s.title;
+ document.getElementById("newWordsHeading").textContent="الكلمات الجديدة — “"+s.title+"”";
  document.getElementById("newWordsMeta").textContent="Level "+levelNames[activeLevel]+" · Story "+(current-range.start+1);
  const body=document.getElementById("newWordsBody");body.innerHTML="";
  s.words.forEach(w=>{
@@ -8363,7 +8363,7 @@ function renderStory(){
  const s=stories[current];
  const range=levelRanges[activeLevel];
  document.getElementById("storyMeta").textContent="Level "+levelNames[activeLevel]+" · Story "+(current-range.start+1);
- document.getElementById("storyTitle").textContent=s.title;
+ document.getElementById("storyTitle").textContent="“"+s.title+"”";
  document.getElementById("storyText").innerHTML=makeClickableText(s.text);
  const tr=document.getElementById("translation");tr.textContent=s.ar;tr.hidden=true;
  document.getElementById("translationBtn").textContent="إظهار الترجمة";
@@ -8386,9 +8386,7 @@ storySpeed.addEventListener("input",()=>{
  storySpeechRate=Math.min(0.9,Math.max(0.5,Number(storySpeed.value)||0.9));
  document.getElementById("storySpeedValue").textContent=storySpeechRate.toFixed(1)+"×";
  if(activeStoryUtterance && window.speechSynthesis?.speaking){
-  const resumeAt=storySpeechPosition;
-  window.speechSynthesis.cancel();
-  speakStoryFrom(resumeAt);
+  activeStoryUtterance.rate=storySpeechRate;
  }
 });
 function stopStorySpeech(){
