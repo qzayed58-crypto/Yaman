@@ -174,7 +174,7 @@ body{padding-bottom:88px;scroll-padding-bottom:88px}
 .font-more-row{justify-content:center}
 .bold-setting{direction:rtl;text-align:right}
 .settings-heading h2{ text-align:right}
-.sheet-speech-controls{display:flex;justify-content:center;margin:12px 0}.sheet-speech-word{min-width:180px}.sheet-context-heading{display:flex;justify-content:flex-end;margin-bottom:8px}.sheet-sentence-speech{border:0;border-radius:999px;padding:6px 11px;background:rgba(255,211,65,.18);color:var(--text);font:inherit;font-size:12px;font-weight:700;cursor:pointer}.sheet-speech-word.is-speaking,.sheet-sentence-speech.is-speaking{background:#ffd341;color:#102b57}.story-actions{direction:rtl;justify-content:space-between;align-items:center}.story-speed-control{max-width:360px;margin:14px auto 8px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.07);text-align:center;direction:rtl}.story-speed-control label{display:block;font-weight:700;margin-bottom:7px}.story-speed-row{display:flex;align-items:center;gap:12px}.story-speed-row input{flex:1;min-width:0;accent-color:#ffd341;direction:ltr}.story-speed-row output{min-width:42px;font-weight:700;font-variant-numeric:tabular-nums}.story-navigation{gap:8px}.story-navigation #playStoryBtn{flex:0 1 auto;white-space:nowrap}.story-navigation #prevBtn,.story-navigation #nextBtn{flex:0 1 auto;min-width:0}@media(max-width:430px){.story-navigation{gap:5px}.story-navigation button{padding:10px 8px;font-size:12px}.story-navigation #playStoryBtn{font-size:12px}.story-speed-control{margin-top:12px}}
+.sheet-speech-controls{display:flex;justify-content:center;margin:12px 0}.sheet-speech-word{min-width:180px}.sheet-context-heading{display:flex;justify-content:flex-end;margin-bottom:8px}.sheet-sentence-speech{border:0;border-radius:999px;padding:6px 11px;background:rgba(255,211,65,.18);color:var(--text);font:inherit;font-size:12px;font-weight:700;cursor:pointer}.sheet-speech-word.is-speaking,.sheet-sentence-speech.is-speaking{background:#ffd341;color:#102b57}.story-actions{direction:rtl;justify-content:space-between;align-items:center}.story-speed-control[hidden]{display:none}.story-speed-control{position:fixed;z-index:850;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min( min(360px, calc(100vw - 32px)), 360px);margin:0;padding:9px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);box-shadow:0 5px 22px rgba(0,0,0,.18);text-align:center;direction:rtl}.story-speed-control[hidden]{display:none}.story-speed-control label{display:block;font-weight:700;margin-bottom:5px;color:var(--ink)}.story-speed-row{display:flex;align-items:center;gap:12px}.story-speed-row input{flex:1;min-width:0;accent-color:var(--accent);direction:ltr}.story-speed-row output{min-width:42px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}.story-navigation{gap:8px}.story-navigation #playStoryBtn{flex:0 1 auto;white-space:nowrap}.story-navigation #prevBtn,.story-navigation #nextBtn{flex:0 1 auto;min-width:0}@media(max-width:430px){.story-navigation{gap:5px}.story-navigation button{padding:10px 8px;font-size:12px}.story-navigation #playStoryBtn{font-size:12px}.story-speed-control{bottom:calc(82px + env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body>
@@ -204,12 +204,12 @@ body{padding-bottom:88px;scroll-padding-bottom:88px}
 <button class="action" id="translationBtn">إظهار الترجمة</button>
 </div>
 <div id="translation" class="arabic" hidden></div>
+<div class="actions story-navigation" style="justify-content:space-between;align-items:center"><button class="action secondary" id="prevBtn">القصة السابقة</button><button class="action" id="playStoryBtn" type="button" aria-label="تشغيل القصة">▶ استمع إلى القصة</button><button class="action secondary" id="nextBtn">القصة التالية</button></div>
+</section>
 <div class="story-speed-control">
 <label for="storySpeed">سرعة الصوت</label>
 <div class="story-speed-row"><input id="storySpeed" type="range" min="0.5" max="0.9" step="0.1" value="0.9"><output id="storySpeedValue" for="storySpeed">0.9×</output></div>
 </div>
-<div class="actions story-navigation" style="justify-content:space-between;align-items:center"><button class="action secondary" id="prevBtn">القصة السابقة</button><button class="action" id="playStoryBtn" type="button" aria-label="تشغيل القصة">▶ استمع إلى القصة</button><button class="action secondary" id="nextBtn">القصة التالية</button></div>
-</section>
 <section id="newWordsScreen" class="panel" hidden>
 <div class="actions"><button class="action secondary" id="backToStory">← Back to story</button></div>
 <h2 id="newWordsHeading">الكلمات الجديدة</h2><p id="newWordsMeta" class="meta"></p>
@@ -8297,6 +8297,7 @@ const list=document.getElementById("storyList");
 const levelGrid=document.getElementById("levelGrid");
 function showScreen(id){
  ["levelHome","levelIndex","storyScreen","newWordsScreen","settingsPanel"].forEach(x=>document.getElementById(x).hidden=x!==id);
+ const speedControl=document.querySelector(".story-speed-control");if(speedControl)speedControl.hidden=id!=="storyScreen";
  const homeButton=document.getElementById("floatingHome");if(homeButton)homeButton.hidden=id==="levelHome";
  window.scrollTo({top:0,behavior:"instant"});
 }
