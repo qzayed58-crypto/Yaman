@@ -8055,8 +8055,15 @@ function makeClickableText(text){
    const norm=normalizeWord(token);
    const wordPosition=tokens.slice(0,tokenIndex).filter(t=>/[A-Za-z]/.test(t)).length;
    const info=getContextualWordInfo(token,chunk,wordPosition,ar,sentenceIndex);
-   const meaning=info.meaning;
-   return '<button type="button" class="word-token" data-word="'+token.replace(/"/g,"&quot;")+'" data-meaning="'+meaning.replace(/"/g,"&quot;")+'" data-note="'+info.note.replace(/"/g,"&quot;")+'" data-en="'+chunk.trim().replace(/"/g,"&quot;")+'" data-ar="'+ar.replace(/"/g,"&quot;")+'">'+token+'</button>';
+   const prevWord=normalizeWord(tokens.slice(0,tokenIndex).reverse().find(t=>/[A-Za-z]/.test(t))||"");
+   const nextWord=normalizeWord(tokens.slice(tokenIndex+1).find(t=>/[A-Za-z]/.test(t))||"");
+   const isEachOther=(norm==="each"&&nextWord==="other")||(norm==="other"&&prevWord==="each");
+   const expressionIndex=norm==="each"?tokenIndex:tokenIndex-2;
+   const popupWord=isEachOther?(tokens[expressionIndex]+tokens[expressionIndex+1]+tokens[expressionIndex+2]):token;
+   const expressionMeaning=storyContextMeanings[current]?.[sentenceIndex]?.each||storyContextMeanings[current]?.[sentenceIndex]?.other||info.meaning;
+   const meaning=isEachOther?expressionMeaning:info.meaning;
+   const note=isEachOther?"تعبير واحد متكامل؛ تظهر الكلمتان معاً عند النقر على أيٍّ منهما.":info.note;
+   return '<button type="button" class="word-token" data-word="'+popupWord.replace(/"/g,"&quot;")+'" data-meaning="'+meaning.replace(/"/g,"&quot;")+'" data-note="'+note.replace(/"/g,"&quot;")+'" data-en="'+chunk.trim().replace(/"/g,"&quot;")+'" data-ar="'+ar.replace(/"/g,"&quot;")+'">'+token+'</button>';
   }).join("");
   return html;
  }).join(" ");
