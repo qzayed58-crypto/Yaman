@@ -158,7 +158,7 @@ body{padding-bottom:88px;scroll-padding-bottom:88px}
 .font-more-row{justify-content:center}
 .bold-setting{direction:rtl;text-align:right}
 .settings-heading h2{ text-align:right}
-.story-navigation{gap:8px}.story-navigation #playStoryBtn{flex:0 1 auto;white-space:nowrap}.story-navigation #prevBtn,.story-navigation #nextBtn{flex:0 1 auto;min-width:0}@media(max-width:430px){.story-navigation{gap:5px}.story-navigation button{padding:10px 8px;font-size:12px}.story-navigation #playStoryBtn{font-size:12px}}
+.sheet-speech-controls{display:flex;justify-content:center;margin:12px 0}.sheet-speech-word{min-width:180px}.sheet-context-heading{display:flex;justify-content:flex-end;margin-bottom:8px}.sheet-sentence-speech{border:0;border-radius:999px;padding:6px 11px;background:rgba(255,211,65,.18);color:var(--text);font:inherit;font-size:12px;font-weight:700;cursor:pointer}.sheet-speech-word.is-speaking,.sheet-sentence-speech.is-speaking{background:#ffd341;color:#102b57}.story-navigation{gap:8px}.story-navigation #playStoryBtn{flex:0 1 auto;white-space:nowrap}.story-navigation #prevBtn,.story-navigation #nextBtn{flex:0 1 auto;min-width:0}@media(max-width:430px){.story-navigation{gap:5px}.story-navigation button{padding:10px 8px;font-size:12px}.story-navigation #playStoryBtn{font-size:12px}}
 </style>
 </head>
 <body>
@@ -184,7 +184,7 @@ body{padding-bottom:88px;scroll-padding-bottom:88px}
 <h2 id="storyTitle"></h2>
 <div class="english" id="storyText"></div>
 <div class="actions">
-<button class="action" id="translationBtn">رؤية الترجمة</button>
+<button class="action" id="translationBtn">إظهار الترجمة</button>
 <button class="action" id="newWordsBtn">الكلمات الجديدة</button>
 </div>
 <div id="translation" class="arabic" hidden></div>
@@ -216,8 +216,9 @@ body{padding-bottom:88px;scroll-padding-bottom:88px}
   <div class="sheet-handle"></div><button class="sheet-close" id="closeSheet" type="button">إغلاق ✕</button>
   <p class="meta">معنى الكلمة في السياق</p><h2 class="sheet-word" id="sheetWord"></h2>
   <p class="sheet-meaning" id="sheetMeaning" dir="rtl"></p>
+  <div class="sheet-speech-controls"><button class="action sheet-speech-word" id="speakWordBtn" type="button">🔊 استمع إلى الكلمة</button></div>
   <p class="meta" id="sheetNote" dir="rtl"></p>
-  <div class="sheet-context"><div class="en" id="sheetEnglish"></div><div class="ar" id="sheetArabic"></div></div>
+  <div class="sheet-context"><div class="sheet-context-heading"><button class="sheet-sentence-speech" id="speakSentenceBtn" type="button" aria-label="استمع إلى الجملة">🔊 استمع إلى الجملة</button></div><div class="en" id="sheetEnglish"></div><div class="ar" id="sheetArabic"></div></div>
  </section>
 </div>
 <button id="floatingHome" class="floating-home" type="button" hidden aria-label="الرئيسية"><span aria-hidden="true">⌂</span> الرئيسية</button>
@@ -8237,6 +8238,24 @@ document.getElementById("storyText").addEventListener("click",e=>{
 });
 function closeWordSheet(){sheet.hidden=true;document.body.style.overflow=""}
 document.getElementById("closeSheet").onclick=closeWordSheet;
+let activeSheetUtterance=null;
+function speakSheetText(text,button){
+ if(!("speechSynthesis" in window)){alert("ميزة القراءة الصوتية غير مدعومة في هذا المتصفح.");return;}
+ if(window.speechSynthesis.speaking && activeSheetUtterance && button.classList.contains("is-speaking")){
+  window.speechSynthesis.cancel();activeSheetUtterance=null;
+  document.querySelectorAll(".sheet-speech-word,.sheet-sentence-speech").forEach(x=>{x.classList.remove("is-speaking");x.textContent=x.id==="speakWordBtn"?"🔊 استمع إلى الكلمة":"🔊 استمع إلى الجملة";});
+  return;
+ }
+ window.speechSynthesis.cancel();
+ document.querySelectorAll(".sheet-speech-word,.sheet-sentence-speech").forEach(x=>{x.classList.remove("is-speaking");x.textContent=x.id==="speakWordBtn"?"🔊 استمع إلى الكلمة":"🔊 استمع إلى الجملة";});
+ const utterance=new SpeechSynthesisUtterance((text||"").trim());if(!utterance.text)return;
+ utterance.lang="en-US";utterance.rate=0.85;activeSheetUtterance=utterance;
+ button.classList.add("is-speaking");button.textContent="■ إيقاف القراءة";
+ const reset=()=>{if(activeSheetUtterance===utterance)activeSheetUtterance=null;button.classList.remove("is-speaking");button.textContent=button.id==="speakWordBtn"?"🔊 استمع إلى الكلمة":"🔊 استمع إلى الجملة";};
+ utterance.onend=reset;utterance.onerror=reset;window.speechSynthesis.speak(utterance);
+}
+document.getElementById("speakWordBtn").onclick=()=>speakSheetText(document.getElementById("sheetWord").textContent,document.getElementById("speakWordBtn"));
+document.getElementById("speakSentenceBtn").onclick=()=>speakSheetText(document.getElementById("sheetEnglish").textContent,document.getElementById("speakSentenceBtn"));
 sheet.addEventListener("click",e=>{if(e.target===sheet)closeWordSheet()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeWordSheet()});
 
