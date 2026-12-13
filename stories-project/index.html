@@ -8442,6 +8442,7 @@ function renderStory(){
  document.getElementById("storyMeta").textContent="Level "+levelNames[activeLevel]+" · Story "+(current-range.start+1);
  document.getElementById("storyTitle").textContent="“"+s.title+"”";
  document.getElementById("storyText").innerHTML=makeClickableText(s.text);
+ if(currentStoryTextColor)applyStoryTextColor(currentStoryTextColor);
  const tr=document.getElementById("translation");tr.textContent=s.ar;tr.hidden=true;
  document.getElementById("translationBtn").textContent="إظهار الترجمة";
  stopStorySpeech();
@@ -8460,12 +8461,19 @@ const storyColorOptions=[
 ];
 const storyColorPicker=document.getElementById("storyColorPicker");
 const storyColorGrid=document.getElementById("storyColorGrid");
+let currentStoryTextColor=null;
+function applyStoryTextColor(color){
+ const storyText=document.getElementById("storyText");
+ storyText.style.color=color;
+ storyText.querySelectorAll(".word-token,.word-highlight").forEach(word=>word.style.setProperty("color",color,"important"));
+ currentStoryTextColor=color;
+}
 storyColorOptions.forEach(([name,color])=>{
  const swatch=document.createElement("button");
  swatch.type="button";swatch.className="story-color-swatch";
  swatch.style.backgroundColor=color;swatch.title=name;swatch.setAttribute("aria-label",name);
  swatch.addEventListener("click",()=>{
-  document.getElementById("storyText").style.color=color;
+  applyStoryTextColor(color);
   storyColorPicker.hidden=true;
  });
  storyColorGrid.appendChild(swatch);
