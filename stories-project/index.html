@@ -55,7 +55,7 @@ nav h2,.panel h2{color:var(--accent);font-size:22px;margin:0 0 5px}
 .level-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 16px}
 .level-card{display:flex;min-height:130px;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px 8px;border:1px solid #ffffff55;border-radius:22px;background:var(--level-card);color:#071b48;box-shadow:0 5px 12px #00103922;transition:transform .15s ease,box-shadow .15s ease}
 .level-card:hover{transform:translateY(-3px);box-shadow:0 9px 18px #00103944}
-.level-card .level-icon{font-size:35px;line-height:1.15;margin-bottom:8px}
+.level-card .level-icon{display:flex!important;align-items:center;justify-content:center;width:100%;height:112px;margin:0 0 7px}.level-card .level-icon svg{display:block;width:100%;max-width:150px;height:108px;overflow:visible;filter:drop-shadow(0 5px 4px #00103922)}.level-card{min-height:178px;padding:10px 8px}.level-card strong{font-size:19px;letter-spacing:.03em}.level-card span{display:flex!important}
 .level-card strong{font-size:20px;letter-spacing:.02em}.level-card span{display:none}
 .level-card:nth-child(1){--level-card:var(--card1)}.level-card:nth-child(2){--level-card:var(--card2)}.level-card:nth-child(3){--level-card:var(--card3)}.level-card:nth-child(4){--level-card:var(--card4)}.level-card:nth-child(5){--level-card:var(--card5)}.level-card:nth-child(6){--level-card:var(--card6)}
 .random-story{display:flex;align-items:center;justify-content:center;gap:12px;width:min(100%,360px);margin:0 auto;padding:15px 20px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:19px;font-weight:800;cursor:pointer;box-shadow:0 5px 0 #0002}
@@ -92,7 +92,7 @@ body[data-theme="storybook"] .app-header{background:linear-gradient(120deg,#bdee
 body[data-theme="minimal"]{--page:#edf4ff;--surface:#fff;--surface-2:#f5f8fc;--ink:#102b52;--muted:#637b9b;--accent:#075bd5;--accent-ink:#fff;--line:#d7e2ef;--card1:#fff;--card2:#f8fbff;--card3:#f5f8ff;--card4:#fff;--card5:#f3fbfc;--card6:#f7faff}
 body[data-theme="minimal"] .app-header{background:#fff;border-color:#d7e2ef}body[data-theme="minimal"] .brand-copy h1{color:#102b52}body[data-theme="minimal"] .brand-copy p{color:#075bd5}body[data-theme="minimal"] .settings-trigger{background:#eef4ff;color:#173f78;border-color:#d7e2ef}
 body[data-theme="minimal"] .level-card{color:#102b52;border-color:#d7e2ef}
-@media(max-width:540px){.wrap{padding:10px}.app-header{padding:15px 14px;gap:10px}.brand-mark{font-size:39px}.settings-trigger{width:42px;height:42px}.panel{padding:16px}.level-grid{gap:9px}.level-card{min-height:112px;border-radius:17px}.level-card .level-icon{font-size:30px}.level-card strong{font-size:17px}}
+@media(max-width:540px){.wrap{padding:10px}.app-header{padding:15px 14px;gap:10px}.brand-mark{font-size:39px}.settings-trigger{width:42px;height:42px}.panel{padding:16px}.level-grid{gap:9px}.level-card{min-height:154px;border-radius:17px}.level-card .level-icon{height:92px}.level-card .level-icon svg{height:90px;max-width:125px}.level-card strong{font-size:16px}}
 
 </style>
 </head>
@@ -8182,13 +8182,20 @@ function showScreen(id){
  ["levelHome","levelIndex","storyScreen"].forEach(x=>document.getElementById(x).hidden=x!==id);
  window.scrollTo({top:0,behavior:"instant"});
 }
-const levelNames=["E1","E2","B1","B2","C1","C2"];
-const levelIcons=["🌱","🏡","🏫","🏙️","⛰️","🏆"];
+const levelNames=["A1","A2","B1","B2","C1","C2"];
+const levelIllustrations=[
+'<svg viewBox="0 0 160 110" role="img" aria-label="Castle illustration"><path d="M18 96h124" stroke="#17345d" stroke-width="4" stroke-linecap="round"/><path d="M35 95V49h90v46" fill="#f7c95c" stroke="#8a542b" stroke-width="3"/><path d="M27 50V25h20v25M68 50V17h24v33M113 50V25h20v25" fill="#d96b4b" stroke="#8a542b" stroke-width="3"/><path d="M33 25l4-13 4 13M74 17l7-14 7 14M119 25l4-13 4 13" fill="#ffd65b"/><path d="M72 95V72a9 9 0 0 1 18 0v23" fill="#8c4b36"/><path d="M43 63h12v14H43zM105 63h12v14h-12z" fill="#83c9ec" stroke="#8a542b" stroke-width="2"/><path d="M24 48h112" stroke="#8a542b" stroke-width="3"/></svg>',
+'<svg viewBox="0 0 160 110" role="img" aria-label="House illustration"><path d="M18 96h124" stroke="#17345d" stroke-width="4" stroke-linecap="round"/><path d="M35 52l45-35 45 35v43H35z" fill="#f5d58b" stroke="#8a542b" stroke-width="3"/><path d="M25 53L80 10l55 43" fill="#d86c51" stroke="#8a542b" stroke-width="4" stroke-linejoin="round"/><path d="M68 95V66a12 12 0 0 1 24 0v29" fill="#8b5b42"/><path d="M44 61h16v15H44zM101 61h16v15h-16z" fill="#86c9e9" stroke="#8a542b" stroke-width="2"/><path d="M117 22v-12h10v20" fill="#b85d48"/></svg>',
+'<svg viewBox="0 0 160 110" role="img" aria-label="School illustration"><path d="M15 96h130" stroke="#17345d" stroke-width="4" stroke-linecap="round"/><path d="M28 42h104v53H28z" fill="#f2d27b" stroke="#8a542b" stroke-width="3"/><path d="M20 43l60-30 60 30z" fill="#d96b4b" stroke="#8a542b" stroke-width="3"/><path d="M70 95V68h20v27" fill="#8b5b42"/><path d="M39 54h18v17H39zM103 54h18v17h-18z" fill="#82c9eb" stroke="#8a542b" stroke-width="2"/><path d="M72 20h16v-9H72z" fill="#f8e7b2"/><path d="M80 10V1" stroke="#8a542b" stroke-width="2"/><path d="M80 2l16 5-16 5z" fill="#e85d4a"/></svg>',
+'<svg viewBox="0 0 160 110" role="img" aria-label="City illustration"><path d="M12 96h136" stroke="#17345d" stroke-width="4" stroke-linecap="round"/><path d="M20 96V48h34v48M61 96V25h38v71M106 96V42h34v54" fill="#83c4e8" stroke="#31547d" stroke-width="3"/><path d="M68 25V13h24v12" fill="#e9a65d" stroke="#31547d" stroke-width="2"/><g fill="#fff1b5"><path d="M29 58h8v9h-8zM43 58h8v9h-8zM29 76h8v9h-8zM43 76h8v9h-8zM70 38h8v9h-8zM84 38h8v9h-8zM70 55h8v9h-8zM84 55h8v9h-8zM70 72h8v9h-8zM84 72h8v9h-8zM115 54h8v9h-8zM129 54h8v9h-8zM115 73h8v9h-8zM129 73h8v9h-8z"/></g></svg>',
+'<svg viewBox="0 0 160 110" role="img" aria-label="Mountain illustration"><path d="M12 96h136" stroke="#17345d" stroke-width="4" stroke-linecap="round"/><path d="M15 94l43-64 28 40 19-26 42 50z" fill="#76b8a4" stroke="#315b64" stroke-width="3" stroke-linejoin="round"/><path d="M45 50l13-20 14 20-12-5zM94 55l11-11 12 17-12-5z" fill="#fff4d9"/><path d="M15 94h130" stroke="#4d987e" stroke-width="5"/><circle cx="126" cy="20" r="11" fill="#ffd45e"/><path d="M30 85l10-10 8 10M112 88l9-12 10 12" fill="none" stroke="#3c8a72" stroke-width="3" stroke-linecap="round"/></svg>',
+'<svg viewBox="0 0 160 110" role="img" aria-label="Trophy illustration"><path d="M20 96h120" stroke="#17345d" stroke-width="4" stroke-linecap="round"/><path d="M54 18h52v25c0 20-11 31-26 31S54 63 54 43z" fill="#ffd34f" stroke="#95611f" stroke-width="3"/><path d="M54 28H35v12c0 15 10 22 24 21M106 28h19v12c0 15-10 22-24 21" fill="none" stroke="#d99a2e" stroke-width="7" stroke-linecap="round"/><path d="M72 74h16v13H72z" fill="#d99a2e"/><path d="M58 88h44v8H58z" fill="#a86b2b"/><path d="M80 28l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#fff3b5"/></svg>'
+];
 function renderLevels(){
  levelGrid.innerHTML="";
  levelRanges.forEach((range,i)=>{
   const b=document.createElement("button");b.type="button";b.className="level-card";
-  b.innerHTML='<span class="level-icon" aria-hidden="true">'+levelIcons[i]+'</span><strong>Level '+levelNames[i]+'</strong>';
+  b.innerHTML='<span class="level-icon">'+levelIllustrations[i]+'</span><strong>Level '+levelNames[i]+'</strong>';
   b.onclick=()=>openLevel(i);levelGrid.appendChild(b);
  });
  showScreen("levelHome");
