@@ -8346,7 +8346,7 @@ document.getElementById("storyText").addEventListener("click",e=>{
     if(targetWords.length){
      for(let i=0;i<actualWords.length;i++){
       const candidate=normalizeArabic(stripArticle(actualWords[i][0]));
-      const base=normalizeArabic(stripSuffix(candidate));
+      const base=normalizeArabic(stripSuffix(candidate)).replace(/ت$/,"ه");
       if(targetWords.length===1&&(candidate===targetWords[0]||base===targetWords[0])){
        addRange(actualWords[i].index,actualWords[i].index+actualWords[i][0].length);
       }else if(targetWords.length>1&&i+targetWords.length<=actualWords.length){
