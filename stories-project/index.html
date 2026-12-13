@@ -105,6 +105,33 @@ body{font-family:var(--app-font,system-ui,-apple-system,"Segoe UI",sans-serif)}
 .font-option.selected{outline:2px solid var(--accent);border-color:var(--accent)}
 .font-option small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
 @media(max-width:380px){.font-options{grid-template-columns:1fr}}
+
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&family=Lato:wght@400;700;900&family=Lora:wght@400;700&family=Merriweather:wght@400;700;900&family=Montserrat:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&family=Open+Sans:wght@400;600;700;800&family=Playfair+Display:wght@400;700;800&family=Poppins:wght@400;600;700;800&family=Roboto:wght@400;500;700;900&family=Source+Sans+3:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&family=Noto+Serif:wght@400;700;900&display=swap');
+.settings-page{margin-top:18px;scroll-margin-top:12px}
+.settings-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.settings-heading h2{margin:0 0 5px}.settings-heading p,.settings-hint{margin:0;color:var(--muted)}
+.settings-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.settings-tab{padding:14px;border:1px solid var(--line);border-radius:13px;background:var(--surface-2);color:var(--ink);font-weight:800;font-size:16px}
+.settings-tab.selected{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.settings-section h3{margin:12px 0 5px}.settings-section .settings-hint{margin-bottom:14px;font-size:13px}
+.font-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.font-option{padding:12px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--ink);text-align:start;cursor:pointer;font-size:16px;font-weight:700;min-height:62px}
+.font-option.selected{outline:2px solid var(--accent);border-color:var(--accent)}
+.font-option small{display:block;color:var(--muted);font-size:11px;font-weight:500;margin-top:4px}
+.font-more-row{display:flex;justify-content:center;margin:14px 0}
+.bold-setting{display:flex;align-items:center;gap:12px;padding:15px;margin-top:18px;border:1px solid var(--line);border-radius:13px;background:var(--surface-2);color:var(--ink)}
+.bold-setting input{width:20px;height:20px;accent-color:var(--accent)}
+.bold-setting span{display:flex;flex-direction:column;gap:3px}.bold-setting small{color:var(--muted)}
+body.bold-text,body.bold-text button,body.bold-text input,body.bold-text .english,body.bold-text .arabic,body.bold-text .panel,body.bold-text .story-btn{font-weight:700}
+body{scroll-behavior:smooth}
+.word-token,.word-highlight{color:var(--word-highlight)!important}
+body{--word-highlight:#c62828}
+body[data-theme="midnight"]{--word-highlight:#ffd83d}
+body[data-theme="blue"]{--word-highlight:#c62828}
+body[data-theme="storybook"]{--word-highlight:#b42318}
+body[data-theme="minimal"]{--word-highlight:#c62828}
+.word-token:focus,.word-token:hover{background:color-mix(in srgb,var(--word-highlight) 16%,transparent)}
+@media(max-width:380px){.font-options{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -144,18 +171,19 @@ body{font-family:var(--app-font,system-ui,-apple-system,"Segoe UI",sans-serif)}
 </section>
 <footer>Yaman Stories · Beginner English practice</footer>
 </div>
-<div class="settings-backdrop" id="settingsPanel" hidden>
- <section class="settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
-  <div class="settings-heading"><div><h2 id="settingsTitle">Choose your design</h2><p>Pick the look you like best.</p></div><button id="closeSettings" type="button" aria-label="Close settings">✕</button></div>
-  <div class="theme-options">
-   <button class="theme-option" data-theme-choice="blue" type="button"><span class="theme-preview preview-blue"><i></i><i></i><i></i><i></i></span><strong>Blue classic</strong></button>
-   <button class="theme-option" data-theme-choice="storybook" type="button"><span class="theme-preview preview-story"><i></i><i></i><i></i><i></i></span><strong>Storybook</strong></button>
-   <button class="theme-option" data-theme-choice="minimal" type="button"><span class="theme-preview preview-minimal"><i></i><i></i><i></i><i></i></span><strong>Clean minimal</strong></button>
-   <button class="theme-option selected" data-theme-choice="midnight" type="button"><span class="theme-preview preview-midnight"><i></i><i></i><i></i><i></i></span><strong>Midnight gold</strong></button>
-  </div>
-  <div class="font-settings"><h3>Choose your font</h3><p>Preview and select a font for the whole site.</p><div class="font-options" id="fontOptions"></div></div>
+<section id="settingsPanel" class="panel settings-page" hidden>
+ <div class="settings-heading"><div><h2 id="settingsTitle">Settings</h2><p>Choose the appearance and reading style.</p></div><button id="closeSettings" class="action secondary" type="button">Back</button></div>
+ <div class="settings-tabs"><button type="button" id="showBackgrounds" class="settings-tab selected">Backgrounds</button><button type="button" id="showFonts" class="settings-tab">Fonts</button></div>
+ <section id="backgroundSettings" class="settings-section"><h3>Choose a background</h3><p class="settings-hint">Select the site's color theme.</p><div class="theme-options">
+  <button class="theme-option" data-theme-choice="blue" type="button"><span class="theme-preview preview-blue"><i></i><i></i><i></i><i></i></span><strong>Blue classic</strong></button>
+  <button class="theme-option" data-theme-choice="storybook" type="button"><span class="theme-preview preview-story"><i></i><i></i><i></i><i></i></span><strong>Storybook</strong></button>
+  <button class="theme-option" data-theme-choice="minimal" type="button"><span class="theme-preview preview-minimal"><i></i><i></i><i></i><i></i></span><strong>Clean minimal</strong></button>
+  <button class="theme-option" data-theme-choice="midnight" type="button"><span class="theme-preview preview-midnight"><i></i><i></i><i></i><i></i></span><strong>Midnight gold</strong></button>
+ </div></section>
+ <section id="fontSettings" class="settings-section" hidden><h3>Choose a font</h3><p class="settings-hint">Your four most recently used fonts appear here.</p><div id="recentFonts" class="font-options"></div><div class="font-more-row"><button type="button" id="moreFonts" class="action secondary">More fonts</button></div><div id="allFonts" class="font-options" hidden></div>
+ <label class="bold-setting"><input id="boldText" type="checkbox"> <span><strong>Bold text</strong><small>Make the text thicker and easier to read.</small></span></label>
  </section>
-</div>
+</section>
 <div id="wordSheet" class="sheet-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="sheetWord">
  <section class="bottom-sheet">
   <div class="sheet-handle"></div><button class="sheet-close" id="closeSheet" type="button">إغلاق ✕</button>
@@ -8191,7 +8219,7 @@ const levelRanges=[{start:0,end:stories.length},...Array.from({length:levelCount
 const list=document.getElementById("storyList");
 const levelGrid=document.getElementById("levelGrid");
 function showScreen(id){
- ["levelHome","levelIndex","storyScreen"].forEach(x=>document.getElementById(x).hidden=x!==id);
+ ["levelHome","levelIndex","storyScreen","newWordsScreen","settingsPanel"].forEach(x=>document.getElementById(x).hidden=x!==id);
  window.scrollTo({top:0,behavior:"instant"});
 }
 const levelNames=["A1","A2","B1","B2","C1","C2"];
@@ -8261,55 +8289,38 @@ document.getElementById("backToStory").onclick=()=>showScreen("storyScreen");
 
 const settingsPanel=document.getElementById("settingsPanel");
 const fontChoices=[
- ["System UI",'system-ui,-apple-system,"Segoe UI",sans-serif'],
- ["Arial",'Arial,Helvetica,sans-serif'],
- ["Verdana",'Verdana,Geneva,sans-serif'],
- ["Tahoma",'Tahoma,Geneva,sans-serif'],
- ["Trebuchet MS",'"Trebuchet MS",sans-serif'],
- ["Georgia",'Georgia,serif'],
- ["Times New Roman",'"Times New Roman",serif'],
- ["Palatino",'"Palatino Linotype",Palatino,serif'],
- ["Courier New",'"Courier New",monospace'],
- ["Lucida Console",'"Lucida Console",monospace'],
- ["Impact",'Impact,Charcoal,sans-serif'],
- ["Comic Sans MS",'"Comic Sans MS",cursive'],
- ["Roboto",'Roboto,Arial,sans-serif'],
- ["Noto Sans",'"Noto Sans",Arial,sans-serif'],
- ["Sans Serif",'sans-serif']
+ ["Cairo","'Cairo',sans-serif"],["Tajawal","'Tajawal',sans-serif"],["Amiri","'Amiri',serif"],["Noto Serif","'Noto Serif',serif"],["Lora","'Lora',serif"],["Playfair Display","'Playfair Display',serif"],["Merriweather","'Merriweather',serif"],["Inter","'Inter',sans-serif"],["Roboto","'Roboto',sans-serif"],["Poppins","'Poppins',sans-serif"],["Montserrat","'Montserrat',sans-serif"],["Nunito","'Nunito',sans-serif"],["Open Sans","'Open Sans',sans-serif"],["Lato","'Lato',sans-serif"],["Source Sans 3","'Source Sans 3',sans-serif"]
 ];
-const fontOptions=document.getElementById("fontOptions");
-const savedFont=localStorage.getItem("yamanStoriesFont")||"0";
+const recentFonts=document.getElementById("recentFonts"),allFonts=document.getElementById("allFonts");
+let recentList=JSON.parse(localStorage.getItem("yamanRecentFonts")||"[0,1,2,3]");
+let activeFont=Number(localStorage.getItem("yamanStoriesFont")||"0");
 function applyFont(index,save){
- const choice=fontChoices[index]||fontChoices[0];
+ const choice=fontChoices[index]||fontChoices[0];activeFont=index;
  document.body.style.setProperty("--app-font",choice[1]);
- document.querySelectorAll(".font-option").forEach((b,i)=>b.classList.toggle("selected",i===index));
- if(save)localStorage.setItem("yamanStoriesFont",String(index));
+ if(save){recentList=[index,...recentList.filter(x=>x!==index)].slice(0,4);localStorage.setItem("yamanRecentFonts",JSON.stringify(recentList));localStorage.setItem("yamanStoriesFont",String(index));}
+ renderFontLists();
 }
-fontChoices.forEach((choice,i)=>{
- const b=document.createElement("button");b.type="button";b.className="font-option";
- const name=document.createElement("span");name.textContent=choice[0];name.style.fontFamily=choice[1];
- const sample=document.createElement("small");sample.textContent="The quick brown fox · عيّنة";sample.style.fontFamily=choice[1];
- b.append(name,sample);b.onclick=()=>applyFont(i,true);fontOptions.appendChild(b);
-});
-applyFont(Math.min(14,Math.max(0,Number(savedFont))),false);
-document.getElementById("openSettings").onclick=()=>{settingsPanel.hidden=false};
-document.getElementById("closeSettings").onclick=()=>{settingsPanel.hidden=true};
-settingsPanel.addEventListener("click",e=>{if(e.target===settingsPanel)settingsPanel.hidden=true});
-document.querySelectorAll("[data-theme-choice]").forEach(btn=>{
- btn.addEventListener("click",()=>{
-  const theme=btn.dataset.themeChoice;
-  document.body.dataset.theme=theme;
-  document.querySelectorAll("[data-theme-choice]").forEach(x=>x.classList.toggle("selected",x===btn));
-  settingsPanel.hidden=true;
- });
-});
+function fontButton(index){const c=fontChoices[index],b=document.createElement("button");b.type="button";b.className="font-option"+(index===activeFont?" selected":"");b.style.fontFamily=c[1];const name=document.createElement("span");name.textContent=c[0];const sample=document.createElement("small");sample.textContent="Aa · عيّنة للخط";sample.style.fontFamily=c[1];b.append(name,sample);b.onclick=()=>applyFont(index,true);return b;}
+function renderFontLists(){recentFonts.innerHTML="";allFonts.innerHTML="";recentList.forEach(i=>{if(fontChoices[i])recentFonts.appendChild(fontButton(i))});fontChoices.forEach((c,i)=>allFonts.appendChild(fontButton(i)));}
+applyFont(Math.min(fontChoices.length-1,Math.max(0,activeFont)),false);
+renderFontLists();
+document.getElementById("moreFonts").onclick=()=>{allFonts.hidden=!allFonts.hidden;document.getElementById("moreFonts").textContent=allFonts.hidden?"More fonts":"Show fewer";};
+const boldToggle=document.getElementById("boldText");boldToggle.checked=localStorage.getItem("yamanBoldText")==="1";document.body.classList.toggle("bold-text",boldToggle.checked);
+boldToggle.onchange=()=>{document.body.classList.toggle("bold-text",boldToggle.checked);localStorage.setItem("yamanBoldText",boldToggle.checked?"1":"0");};
+function settingsTab(which){const bg=which==="backgrounds";document.getElementById("backgroundSettings").hidden=!bg;document.getElementById("fontSettings").hidden=bg;document.getElementById("showBackgrounds").classList.toggle("selected",bg);document.getElementById("showFonts").classList.toggle("selected",!bg);}
+document.getElementById("showBackgrounds").onclick=()=>settingsTab("backgrounds");document.getElementById("showFonts").onclick=()=>settingsTab("fonts");
+document.getElementById("openSettings").onclick=()=>{showScreen("settingsPanel");settingsTab("backgrounds");window.scrollTo({top:0,behavior:"smooth"});};
+document.getElementById("closeSettings").onclick=()=>showScreen("levelHome");
+document.querySelectorAll("[data-theme-choice]").forEach(btn=>btn.addEventListener("click",()=>{const theme=btn.dataset.themeChoice;document.body.dataset.theme=theme;localStorage.setItem("yamanTheme",theme);document.querySelectorAll("[data-theme-choice]").forEach(x=>x.classList.toggle("selected",x===btn));}));
+document.body.dataset.theme=localStorage.getItem("yamanTheme")||"midnight";
+document.querySelectorAll("[data-theme-choice]").forEach(x=>x.classList.toggle("selected",x.dataset.themeChoice===document.body.dataset.theme));
 document.getElementById("randomStory").onclick=()=>{
  const available=stories.map((s,i)=>i).filter(i=>i>=levelRanges[0].start&&i<levelRanges[0].end);
  if(!available.length)return;
  activeLevel=0;current=available[Math.floor(Math.random()*available.length)];
  renderStory();showScreen("storyScreen");
 };
-document.body.dataset.theme="midnight";
+
 
 renderLevels();
 </script>
