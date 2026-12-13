@@ -8076,19 +8076,24 @@ document.getElementById("storyText").addEventListener("click",e=>{
  document.getElementById("sheetWord").textContent=b.dataset.word;
  document.getElementById("sheetMeaning").textContent=b.dataset.meaning;
  document.getElementById("sheetNote").textContent=b.dataset.note||"المعنى المقصود للكلمة في هذه الجملة.";
- const paintMatch=(node,text,needle,caseInsensitive=false)=>{
+ const paintMatch=(node,text,needle,caseInsensitive=false,preserveArabicAl=false)=>{
   node.replaceChildren();
   if(!needle){node.textContent=text;return;}
   const source=caseInsensitive?text.toLowerCase():text;
   const target=caseInsensitive?needle.toLowerCase():needle;
-  const at=source.indexOf(target);
+  // عند كون الترجمة معرفة بـ«الـ»، اترك أداة التعريف خارج التلوين.
+  const stem=preserveArabicAl&&!caseInsensitive&&target.startsWith("ال")?target.slice(2):target;
+  const at=source.indexOf(stem);
   if(at<0){node.textContent=text;return;}
-  node.append(document.createTextNode(text.slice(0,at)));
-  const mark=document.createElement("span");mark.className="word-highlight";mark.textContent=text.slice(at,at+needle.length);node.append(mark);
-  node.append(document.createTextNode(text.slice(at+needle.length)));
+  const hasArticle=stem!==target&&at>=2&&text.slice(at-2,at)==="ال";
+  const markStart=hasArticle?at:at;
+  const markLength=stem.length;
+  node.append(document.createTextNode(text.slice(0,markStart)));
+  const mark=document.createElement("span");mark.className="word-highlight";mark.textContent=text.slice(markStart,markStart+markLength);node.append(mark);
+  node.append(document.createTextNode(text.slice(markStart+markLength)));
  };
  paintMatch(document.getElementById("sheetEnglish"),b.dataset.en,b.dataset.word,true);
- paintMatch(document.getElementById("sheetArabic"),b.dataset.ar,b.dataset.meaning);
+ paintMatch(document.getElementById("sheetArabic"),b.dataset.ar,b.dataset.meaning,false,true);
  sheet.hidden=false;document.body.style.overflow="hidden";
 });
 function closeWordSheet(){sheet.hidden=true;document.body.style.overflow=""}
