@@ -374,6 +374,39 @@ function getContextualWordInfo(word,sentence,wordIndex,translatedSentence,senten
  const info={meaning:getWordMeaning(word),note:""};
  const personNameTypes={adam:"اسم رجل",sam:"اسم رجل",sara:"اسم امرأة",yusuf:"اسم رجل",omar:"اسم رجل",nadia:"اسم امرأة",sami:"اسم رجل",lina:"اسم امرأة",huda:"اسم امرأة",nabil:"اسم رجل",mona:"اسم امرأة",rami:"اسم رجل",laila:"اسم امرأة",nora:"اسم امرأة",maya:"اسم امرأة",hassan:"اسم رجل",mariam:"اسم امرأة",ali:"اسم رجل",khalid:"اسم رجل",rana:"اسم امرأة",maha:"اسم امرأة",hani:"اسم رجل"};
  if(personNameTypes[w]){info.note=personNameTypes[w];}
+ // Contextual conjugation for am/is/are.
+ if(["am","is","are"].includes(w)){
+  const before=ws.slice(0,p), subject=before[before.length-1]||"", progressive=!!next&&/ing$/.test(next);
+  const feminine=new Set(["she","sara","nadia","lina","huda","mona","laila","nora","maya","rana","maha","mariam","sister","mother","woman","girl","bag","room","window","garden","school","street","weather","sea","morning","ground","road","shop","kitchen","food","color","colour","sky","bell","electricity","clock","watch","ticket","water","juice","story","class","size","name","book","air","pencil","bridge","boat","day","evening","soup","road","pool","street","light","farm","turn"]);
+  const masculine=new Set(["he","adam","sam","yusuf","omar","sami","nabil","rami","hassan","ali","khalid","hani","boy","brother","father","uncle","man","teacher","baker","work","bread","wind","stream","dream","project","animal","sun","breakfast","color","meal","bell"]);
+  const nonHumanPlural=new Set(["books","leaves","lights","shoes","tables","clothes","windows","chairs","houses","cars","birds","oranges","students"]);
+  const humanPlural=new Set(["people","parents","students","children","workers","friends","visitors","owners","teachers","brothers"]);
+  let meaning="يكون";
+  if(w==="am") meaning="أكون";
+  else if(w==="is"){
+   if(subject==="she"||feminine.has(subject)) meaning="تكون";
+   else if(subject==="there"){
+    const following=ws.slice(p+1,p+5);
+    meaning=following.some(x=>["window","garden","school","street","bag","room","shop","clock","sea","morning","road","sister","mother","house","bridge","ticket","pool","boat","story","bell"].includes(x))?"توجد":"يوجد";
+   }else if(subject==="i") meaning="أكون";
+   else if(subject==="we") meaning="نكون";
+   else if(subject==="you") meaning="تكون";
+   else meaning="يكون";
+  }else{
+   if(subject==="we") meaning="نكون";
+   else if(subject==="you") meaning="تكون";
+   else if(subject==="there"){
+    const following=ws.slice(p+1,p+7);
+    meaning=following.some(x=>["tables","windows","books","chairs","houses","cars","birds","people","students","shoes","leaves"].includes(x))?"توجد":"يوجد";
+   }else if(humanPlural.has(subject)) meaning=subject==="parents"?"يكونان":"يكونون";
+   else if(nonHumanPlural.has(subject)) meaning="تكون";
+   else if(subject==="they") meaning="يكونون";
+   else meaning="تكون";
+  }
+  info.meaning=meaning;
+  info.note=progressive?"فعل مساعد يدل على أن الشيء يحدث الآن.":"فعل مساعد يربط المبتدأ بالخبر.";
+  return info;
+ }
  const authoredStoryMeaning=storyContextMeanings[current]?.[sentenceIndex]?.[w];
  if(authoredStoryMeaning){
   info.meaning=authoredStoryMeaning;
