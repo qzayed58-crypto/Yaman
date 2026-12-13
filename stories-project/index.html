@@ -150,7 +150,7 @@ body[data-theme="minimal"]{--word-highlight:#c62828}
 .word-token:focus,.word-token:hover{background:color-mix(in srgb,var(--word-highlight) 16%,transparent)}
 @media(max-width:380px){.font-options{grid-template-columns:1fr}}
 
-\n.level-index-header{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;margin:0 0 16px;direction:rtl}\n.level-index-header h2{margin:0!important;text-align:center!important;direction:ltr;font-size:22px}\n.level-back-arrow{width:42px;height:42px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--ink);font-size:30px;line-height:1;cursor:pointer}\n\n\n/* Story navigation stays in normal document flow below the speed control */\n.story-bottom-navigation{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:0 0 18px;direction:rtl}\n.story-bottom-navigation #backStories{margin-inline-start:auto}\n.story-bottom-navigation #storyHome{margin-inline-start:0;min-width:116px}\n.story-bottom-navigation button{position:static;transform:none;box-shadow:none}\n\n/* Comfortable mobile safe-area spacing and floating home control */
+\n.level-index-header{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center;gap:8px;margin:0 0 16px;direction:rtl}\n.level-index-header h2{grid-column:2;margin:0!important;text-align:center!important;justify-self:center;direction:ltr;font-size:23px}\n.level-back-arrow{grid-column:1;grid-row:1;width:52px;height:52px;display:flex;align-items:center;justify-content:center;border:1px solid color-mix(in srgb,var(--accent) 38%,var(--line));border-radius:16px;background:var(--accent);color:#fff;font-size:34px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.16);transition:transform .15s ease,filter .15s ease}\n.level-back-arrow:active{transform:scale(.94);filter:brightness(.94)}\n\n\n/* Story navigation stays in normal document flow below the speed control */\n.story-bottom-navigation{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:0 0 18px;direction:rtl}\n.story-bottom-navigation #backStories{margin-inline-start:auto}\n.story-bottom-navigation #storyHome{margin-inline-start:0;min-width:116px}\n.story-bottom-navigation button{position:static;transform:none;box-shadow:none}\n\n/* Comfortable mobile safe-area spacing and floating home control */
 .settings-page{padding:12px 16px 28px!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box;width:100%}
 .settings-page .font-options,.settings-page .theme-options{padding-left:2px;padding-right:2px;box-sizing:border-box}
 .settings-page .font-option,.settings-page .theme-option{min-width:0}
@@ -190,7 +190,7 @@ body{padding-bottom:88px;scroll-padding-bottom:88px}
  <button class="random-story" id="randomStory" type="button"><span aria-hidden="true">⚄</span> Random Story</button>
 </section>
 <section id="levelIndex" class="panel" hidden>
-<div class="level-index-header" dir="rtl"><button class="level-back-arrow" id="backLevels" type="button" aria-label="العودة إلى قائمة المستويات" title="العودة إلى قائمة المستويات">←</button><h2 id="levelHeading">Level E1</h2><span aria-hidden="true"></span></div>
+<div class="level-index-header" dir="rtl"><button class="level-back-arrow" id="backLevels" type="button" aria-label="العودة إلى قائمة المستويات" title="العودة إلى قائمة المستويات">→</button><h2 id="levelHeading">Level A1</h2><span aria-hidden="true"></span></div>
 <div id="storyList" class="story-list"></div>
 </section>
 <section id="storyScreen" class="panel" hidden>
@@ -8300,7 +8300,7 @@ function showScreen(id){
  window.scrollTo({top:0,behavior:"instant"});
 }
 document.getElementById("floatingHome").onclick=()=>showScreen("levelHome");\ndocument.getElementById("storyHome").onclick=()=>showScreen("levelHome");
-const levelNames=["E1","E2","B1","B2","C1","C2"];
+const levelNames=["A1","A2","B1","B2","C1","C2"];
 const levelIllustrations=[
 '<svg viewBox="0 0 160 110" role="img" aria-label="Castle illustration"><path d="M18 96h124" stroke="#17345d" stroke-width="4" stroke-linecap="round"/><path d="M35 95V49h90v46" fill="#f7c95c" stroke="#8a542b" stroke-width="3"/><path d="M27 50V25h20v25M68 50V17h24v33M113 50V25h20v25" fill="#d96b4b" stroke="#8a542b" stroke-width="3"/><path d="M33 25l4-13 4 13M74 17l7-14 7 14M119 25l4-13 4 13" fill="#ffd65b"/><path d="M72 95V72a9 9 0 0 1 18 0v23" fill="#8c4b36"/><path d="M43 63h12v14H43zM105 63h12v14h-12z" fill="#83c9ec" stroke="#8a542b" stroke-width="2"/><path d="M24 48h112" stroke="#8a542b" stroke-width="3"/></svg>',
 '<svg viewBox="0 0 160 110" role="img" aria-label="House illustration"><path d="M18 96h124" stroke="#17345d" stroke-width="4" stroke-linecap="round"/><path d="M35 52l45-35 45 35v43H35z" fill="#f5d58b" stroke="#8a542b" stroke-width="3"/><path d="M25 53L80 10l55 43" fill="#d86c51" stroke="#8a542b" stroke-width="4" stroke-linejoin="round"/><path d="M68 95V66a12 12 0 0 1 24 0v29" fill="#8b5b42"/><path d="M44 61h16v15H44zM101 61h16v15h-16z" fill="#86c9e9" stroke="#8a542b" stroke-width="2"/><path d="M117 22v-12h10v20" fill="#b85d48"/></svg>',
