@@ -8551,8 +8551,8 @@ const fontChoices=[
  ["Cairo","'Cairo',sans-serif"],["Tajawal","'Tajawal',sans-serif"],["Amiri","'Amiri',serif"],["Noto Serif","'Noto Serif',serif"],["Lora","'Lora',serif"],["Playfair Display","'Playfair Display',serif"],["Merriweather","'Merriweather',serif"],["Inter","'Inter',sans-serif"],["Roboto","'Roboto',sans-serif"],["Poppins","'Poppins',sans-serif"],["Montserrat","'Montserrat',sans-serif"],["Nunito","'Nunito',sans-serif"],["Open Sans","'Open Sans',sans-serif"],["Lato","'Lato',sans-serif"],["Source Sans 3","'Source Sans 3',sans-serif"]
 ];
 const recentFonts=document.getElementById("recentFonts"),allFonts=document.getElementById("allFonts");
-let recentList=JSON.parse(localStorage.getItem("yamanRecentFonts")||"[0,1,2,3]");
-let activeFont=Number(localStorage.getItem("yamanStoriesFont")||"0");
+let recentList=JSON.parse(localStorage.getItem("yamanRecentFonts")||"[3,0,1,2]");
+let activeFont=Number(localStorage.getItem("yamanStoriesFont")||"3");
 function applyFont(index,save){
  const choice=fontChoices[index]||fontChoices[0];activeFont=index;
  document.body.style.setProperty("--app-font",choice[1]);
@@ -8564,7 +8564,7 @@ function renderFontLists(){recentFonts.innerHTML="";allFonts.innerHTML="";recent
 applyFont(Math.min(fontChoices.length-1,Math.max(0,activeFont)),false);
 renderFontLists();
 document.getElementById("moreFonts").onclick=()=>{allFonts.hidden=!allFonts.hidden;document.getElementById("moreFonts").textContent=allFonts.hidden?"عرض المزيد من الخطوط":"عرض أقل";};
-const boldToggle=document.getElementById("boldText");boldToggle.checked=localStorage.getItem("yamanBoldText")==="1";document.body.classList.toggle("bold-text",boldToggle.checked);
+const boldToggle=document.getElementById("boldText");const savedBoldText=localStorage.getItem("yamanBoldText");boldToggle.checked=savedBoldText===null?true:savedBoldText==="1";document.body.classList.toggle("bold-text",boldToggle.checked);if(savedBoldText===null)localStorage.setItem("yamanBoldText","1");
 boldToggle.onchange=()=>{document.body.classList.toggle("bold-text",boldToggle.checked);localStorage.setItem("yamanBoldText",boldToggle.checked?"1":"0");};
 function settingsTab(which){const sections={backgrounds:"backgroundSettings",fonts:"fontSettings",colors:"textColorSettings"};Object.entries(sections).forEach(([key,id])=>document.getElementById(id).hidden=key!==which);document.getElementById("showBackgrounds").classList.toggle("selected",which==="backgrounds");document.getElementById("showFonts").classList.toggle("selected",which==="fonts");document.getElementById("showTextColors").classList.toggle("selected",which==="colors");}
 document.getElementById("showBackgrounds").onclick=()=>settingsTab("backgrounds");document.getElementById("showFonts").onclick=()=>settingsTab("fonts");document.getElementById("showTextColors").onclick=()=>settingsTab("colors");
