@@ -189,16 +189,16 @@ body{padding-bottom:88px;scroll-padding-bottom:88px}
 .settings-heading h2{ text-align:right}
 .sheet-speech-controls{display:flex;justify-content:center;margin:12px 0}.sheet-speech-word{min-width:180px}.sheet-context-heading{display:flex;justify-content:flex-end;margin-bottom:8px}.sheet-sentence-speech{border:0;border-radius:999px;padding:6px 11px;background:rgba(255,211,65,.18);color:var(--text);font:inherit;font-size:12px;font-weight:700;cursor:pointer}.sheet-speech-word.is-speaking,.sheet-sentence-speech.is-speaking{background:#ffd341;color:#102b57}.story-actions{direction:rtl;justify-content:space-between;align-items:center}.story-speed-control[hidden]{display:none}.story-speed-control{position:relative;z-index:1;width:100%;margin:12px 0 20px;padding:9px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);box-shadow:0 3px 12px rgba(0,0,0,.10);text-align:center;direction:rtl}.story-speed-control[hidden]{display:none}.story-speed-control label{display:block;font-weight:700;margin-bottom:5px;color:var(--ink)}.story-speed-row{display:flex;align-items:center;gap:12px}.story-speed-row input{flex:1;min-width:0;accent-color:var(--accent);direction:ltr}.story-speed-row output{min-width:42px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}.story-navigation{gap:8px}.story-navigation #playStoryBtn{flex:0 1 auto;white-space:nowrap}.story-navigation #prevBtn,.story-navigation #nextBtn{flex:0 1 auto;min-width:0}@media(max-width:430px){.story-navigation{gap:5px}.story-navigation button{padding:10px 8px;font-size:12px}.story-navigation #playStoryBtn{font-size:12px}}
 
-/* New words table: theme-aware readable text and a distinct header band */
-.new-words-table-wrap{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-sizing:border-box}
-#newWordsTable{width:100%;border-collapse:separate;border-spacing:0;text-align:left;color:var(--ink);background:var(--surface);font-size:16px}
-#newWordsTable thead th{padding:14px 12px;background:var(--accent);color:var(--accent-ink);font-weight:800;border:0;border-bottom:2px solid var(--line)}
+/* New words table: fixed high-contrast colors so words remain visible in every theme */
+.new-words-table-wrap{width:100%;overflow-x:auto;border:1px solid #cbd5e1;border-radius:14px;background:#fff;box-sizing:border-box}
+#newWordsTable{width:100%;border-collapse:separate;border-spacing:0;text-align:left;color:#17233b!important;background:#fff!important;font-size:16px}
+#newWordsTable thead th{padding:14px 12px;background:#244b80!important;color:#fff!important;font-weight:800;border:0;border-bottom:2px solid #18365e}
 #newWordsTable thead th:first-child{border-top-left-radius:12px;text-align:left}
 #newWordsTable thead th:last-child{border-top-right-radius:12px;text-align:right}
-#newWordsTable tbody td{padding:12px;color:var(--ink);background:var(--surface-2);border:0;border-bottom:1px solid var(--line)}
+#newWordsTable tbody td{padding:12px;color:#17233b!important;-webkit-text-fill-color:#17233b!important;background:#f0f4f9!important;border:0;border-bottom:1px solid #d7e0eb;opacity:1;visibility:visible}
+#newWordsTable tbody tr:nth-child(even) td{background:#fff!important}
 #newWordsTable tbody tr:last-child td{border-bottom:0}
 #newWordsTable tbody td:last-child{text-align:right;direction:rtl;font-weight:600}
-#newWordsTable tbody tr:nth-child(even) td{background:var(--surface)}
 </style>
 </head>
 <body>
