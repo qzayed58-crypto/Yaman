@@ -150,7 +150,7 @@ body[data-theme="minimal"]{--word-highlight:#c62828}
 .word-token:focus,.word-token:hover{background:color-mix(in srgb,var(--word-highlight) 16%,transparent)}
 @media(max-width:380px){.font-options{grid-template-columns:1fr}}
 
-\n.level-index-header{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;margin:0 0 16px;direction:rtl}\n.level-index-header h2{margin:0!important;text-align:center!important;direction:ltr;font-size:22px}\n.level-back-arrow{width:42px;height:42px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--ink);font-size:30px;line-height:1;cursor:pointer}\n\n/* Comfortable mobile safe-area spacing and floating home control */
+\n.level-index-header{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;margin:0 0 16px;direction:rtl}\n.level-index-header h2{margin:0!important;text-align:center!important;direction:ltr;font-size:22px}\n.level-back-arrow{width:42px;height:42px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--ink);font-size:30px;line-height:1;cursor:pointer}\n\n\n/* Story navigation stays in normal document flow below the speed control */\n.story-bottom-navigation{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:0 0 18px;direction:rtl}\n.story-bottom-navigation #backStories{margin-inline-start:auto}\n.story-bottom-navigation #storyHome{margin-inline-start:0;min-width:116px}\n.story-bottom-navigation button{position:static;transform:none;box-shadow:none}\n\n/* Comfortable mobile safe-area spacing and floating home control */
 .settings-page{padding:12px 16px 28px!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box;width:100%}
 .settings-page .font-options,.settings-page .theme-options{padding-left:2px;padding-right:2px;box-sizing:border-box}
 .settings-page .font-option,.settings-page .theme-option{min-width:0}
@@ -194,7 +194,6 @@ body{padding-bottom:88px;scroll-padding-bottom:88px}
 <div id="storyList" class="story-list"></div>
 </section>
 <section id="storyScreen" class="panel" hidden>
-<div class="actions"><button class="action secondary" id="backStories">العودة إلى فهرس القصص</button></div>
 <div class="meta" id="storyMeta"></div>
 <h2 id="storyTitle"></h2>
 <div class="english" id="storyText"></div>
@@ -208,7 +207,7 @@ body{padding-bottom:88px;scroll-padding-bottom:88px}
 <div class="story-speed-control">
 <label for="storySpeed">سرعة الصوت</label>
 <div class="story-speed-row"><input id="storySpeed" type="range" min="0.5" max="0.9" step="0.1" value="0.9"><output id="storySpeedValue" for="storySpeed">0.9×</output></div>
-</div>
+<div class="story-bottom-navigation" id="storyBottomNavigation"><button class="action secondary" id="backStories" type="button">العودة إلى قائمة القصص</button><button class="action" id="storyHome" type="button"><span aria-hidden="true">⌂</span> الرئيسية</button></div>
 <section id="newWordsScreen" class="panel" hidden>
 <div class="actions"><button class="action secondary" id="backToStory">← Back to story</button></div>
 <h2 id="newWordsHeading">الكلمات الجديدة</h2><p id="newWordsMeta" class="meta"></p>
@@ -8297,10 +8296,10 @@ const levelGrid=document.getElementById("levelGrid");
 function showScreen(id){
  ["levelHome","levelIndex","storyScreen","newWordsScreen","settingsPanel"].forEach(x=>document.getElementById(x).hidden=x!==id);
  const speedControl=document.querySelector(".story-speed-control");if(speedControl)speedControl.hidden=id!=="storyScreen";
- const homeButton=document.getElementById("floatingHome");if(homeButton)homeButton.hidden=id==="levelHome";
+ const homeButton=document.getElementById("floatingHome");if(homeButton)homeButton.hidden=id==="levelHome"||id==="storyScreen";
  window.scrollTo({top:0,behavior:"instant"});
 }
-document.getElementById("floatingHome").onclick=()=>showScreen("levelHome");
+document.getElementById("floatingHome").onclick=()=>showScreen("levelHome");\ndocument.getElementById("storyHome").onclick=()=>showScreen("levelHome");
 const levelNames=["E1","E2","B1","B2","C1","C2"];
 const levelIllustrations=[
 '<svg viewBox="0 0 160 110" role="img" aria-label="Castle illustration"><path d="M18 96h124" stroke="#17345d" stroke-width="4" stroke-linecap="round"/><path d="M35 95V49h90v46" fill="#f7c95c" stroke="#8a542b" stroke-width="3"/><path d="M27 50V25h20v25M68 50V17h24v33M113 50V25h20v25" fill="#d96b4b" stroke="#8a542b" stroke-width="3"/><path d="M33 25l4-13 4 13M74 17l7-14 7 14M119 25l4-13 4 13" fill="#ffd65b"/><path d="M72 95V72a9 9 0 0 1 18 0v23" fill="#8c4b36"/><path d="M43 63h12v14H43zM105 63h12v14h-12z" fill="#83c9ec" stroke="#8a542b" stroke-width="2"/><path d="M24 48h112" stroke="#8a542b" stroke-width="3"/></svg>',
