@@ -7895,7 +7895,27 @@ function getContextualWordInfo(word,sentence,wordIndex,translatedSentence,senten
  const authoredStoryMeaning=storyContextMeanings[current]?.[sentenceIndex]?.[w];
  if(authoredStoryMeaning){
   info.meaning=authoredStoryMeaning;
-  info.note=personNameTypes[w]||({adam:"اسم ولد.",hello:"تحية تُقال عند اللقاء.",english:"اسم اللغة الإنجليزية.",football:"رياضة تُلعب بالقدم.",twenty:"عدد يدل على عشرين.",countries:"جمع country، ومعناها بلدان."})[w]||"هذا هو المعنى المستخرج من ترجمة هذه الجملة في هذه القصة.";
+  // Separate possessive determiners from the following noun. The English pronoun
+  // gets its own Arabic meaning, so the noun must not keep the same suffix.
+  const owner=ws[p-1];
+  const ownerSuffixes={my:["ي"],her:["ها"],his:["ه"],our:["نا"],their:["هما","هم"],its:["ه"]};
+  const suffixes=ownerSuffixes[owner]||[];
+  if(suffixes.length){
+   let base=info.meaning;
+   if(owner==="my"&&({ "أبي":"أب","أمي":"أم","أخي":"أخ","عمي":"عم","جدي":"جد","والداي":"والدان","جدينا":"جدّان","حذائي":"حذاء" })[base]) base=({ "أبي":"أب","أمي":"أم","أخي":"أخ","عمي":"عم","جدي":"جد","والداي":"والدان","جدينا":"جدّان","حذائي":"حذاء" })[base];
+   else if(owner==="his"&&({ "أبيه":"أب","أخيه":"أخ","أخوه":"أخ","أبوه":"أب","عمه":"عم" })[base]) base=({ "أبيه":"أب","أخيه":"أخ","أخوه":"أخ","أبوه":"أب","عمه":"عم" })[base];
+   else {
+    const suffix=suffixes.find(s=>base.endsWith(s));
+    if(suffix){
+     base=base.slice(0,-suffix.length);
+     if((owner==="my"||owner==="her"||owner==="our"||owner==="their")&&/[ت]$/.test(base)) base=base.slice(0,-1)+"ة";
+    }
+   }
+   info.meaning=base;
+   info.note="تُترجم هذه الكلمة مستقلة عن ضمير الملكية السابق؛ الضمير له ترجمة منفصلة.";
+  }else{
+   info.note=personNameTypes[w]||({adam:"اسم ولد.",hello:"تحية تُقال عند اللقاء.",english:"اسم اللغة الإنجليزية.",football:"رياضة تُلعب بالقدم.",twenty:"عدد يدل على عشرين.",countries:"جمع country، ومعناها بلدان."})[w]||"هذا هو المعنى المستخرج من ترجمة هذه الجملة في هذه القصة.";
+  }
   return info;
  }
  const properNames={adam:"اسم ولد",sam:"اسم ولد",sara:"اسم بنت",yusuf:"اسم ولد",omar:"اسم ولد",nadia:"اسم بنت",sami:"اسم ولد",lina:"اسم بنت",huda:"اسم بنت",nabil:"اسم ولد",mona:"اسم بنت",rami:"اسم ولد",laila:"اسم بنت",nora:"اسم بنت",maya:"اسم بنت",hassan:"اسم ولد",mariam:"اسم بنت",ali:"اسم ولد",khalid:"اسم ولد",rana:"اسم بنت",maha:"اسم بنت"};
