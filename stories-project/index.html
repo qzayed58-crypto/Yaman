@@ -128,7 +128,7 @@ body{font-family:var(--app-font,system-ui,-apple-system,"Segoe UI",sans-serif)}
 .settings-page{margin-top:18px;scroll-margin-top:12px;border:0!important;box-shadow:none!important;background:transparent!important;padding:10px 0!important}
 .settings-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
 .settings-heading h2{margin:0 0 5px}.settings-heading p,.settings-hint{margin:0;color:var(--muted)}
-.settings-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.settings-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0}.text-color-picker{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px;border:1px solid var(--line);border-radius:13px;background:var(--surface-2);color:var(--ink);font-weight:700}.text-color-picker input{width:58px;height:42px;padding:3px;border:1px solid var(--line);border-radius:9px;background:var(--surface);cursor:pointer}.text-color-preview{margin:14px 0;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--ink);font-size:18px;line-height:1.8}
 .settings-tab{padding:14px;border:1px solid var(--line);border-radius:13px;background:var(--surface-2);color:var(--ink);font-weight:800;font-size:16px}
 .settings-tab.selected{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .settings-section h3{margin:12px 0 5px}.settings-section .settings-hint{margin-bottom:14px;font-size:13px}
@@ -242,7 +242,7 @@ body{padding-bottom:88px;scroll-padding-bottom:88px}
 </div>
 <section id="settingsPanel" class="panel settings-page" hidden>
  <div class="settings-heading"><div><h2 id="settingsTitle">الإعدادات</h2><p>اختر المظهر وطريقة عرض النص.</p></div><button id="closeSettings" class="action secondary" type="button">رجوع</button></div>
- <div class="settings-tabs"><button type="button" id="showBackgrounds" class="settings-tab selected">الخلفيات</button><button type="button" id="showFonts" class="settings-tab">الخطوط</button></div>
+ <div class="settings-tabs"><button type="button" id="showBackgrounds" class="settings-tab selected">الخلفيات</button><button type="button" id="showFonts" class="settings-tab">الخطوط</button><button type="button" id="showTextColors" class="settings-tab">ألوان الخط</button></div>
  <section id="backgroundSettings" class="settings-section"><h3>اختر الخلفية</h3><p class="settings-hint">اختر ألوان الموقع ومظهره.</p><div class="theme-options">
   <button class="theme-option" data-theme-choice="blue" type="button"><span class="theme-preview preview-blue"><i></i><i></i><i></i><i></i></span><strong>الأزرق الكلاسيكي</strong></button>
   <button class="theme-option" data-theme-choice="storybook" type="button"><span class="theme-preview preview-story"><i></i><i></i><i></i><i></i></span><strong>عالم القصص</strong></button>
@@ -254,6 +254,7 @@ body{padding-bottom:88px;scroll-padding-bottom:88px}
  <section id="fontSettings" class="settings-section" hidden><h3>اختر نوع الخط</h3><p class="settings-hint">آخر أربعة خطوط استخدمتها تظهر هنا.</p><div id="recentFonts" class="font-options"></div><div class="font-more-row"><button type="button" id="moreFonts" class="action secondary">عرض المزيد من الخطوط</button></div><div id="allFonts" class="font-options" hidden></div>
  <label class="bold-setting"><input id="boldText" type="checkbox"> <span><strong>خط عريض</strong><small>اجعل النص أكثر سماكة وأسهل في القراءة.</small></span></label>
  </section>
+ <section id="textColorSettings" class="settings-section" hidden><h3>ألوان الخط</h3><p class="settings-hint">اختر لون النص، وستُحفظ اختياراتك تلقائياً على هذا الجهاز.</p><label class="text-color-picker"><span>لون الخط</span><input id="textColorPicker" type="color" value="#f7f8ff" aria-label="اختر لون الخط"></label><p class="text-color-preview" id="textColorPreview">معاينة لون النص — The quick brown fox.</p><button type="button" class="action secondary" id="resetTextColor">استعادة لون الثيم</button></section>
 </section>
 <div id="wordSheet" class="sheet-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="sheetWord">
  <section class="bottom-sheet">
@@ -8465,8 +8466,13 @@ renderFontLists();
 document.getElementById("moreFonts").onclick=()=>{allFonts.hidden=!allFonts.hidden;document.getElementById("moreFonts").textContent=allFonts.hidden?"عرض المزيد من الخطوط":"عرض أقل";};
 const boldToggle=document.getElementById("boldText");boldToggle.checked=localStorage.getItem("yamanBoldText")==="1";document.body.classList.toggle("bold-text",boldToggle.checked);
 boldToggle.onchange=()=>{document.body.classList.toggle("bold-text",boldToggle.checked);localStorage.setItem("yamanBoldText",boldToggle.checked?"1":"0");};
-function settingsTab(which){const bg=which==="backgrounds";document.getElementById("backgroundSettings").hidden=!bg;document.getElementById("fontSettings").hidden=bg;document.getElementById("showBackgrounds").classList.toggle("selected",bg);document.getElementById("showFonts").classList.toggle("selected",!bg);}
-document.getElementById("showBackgrounds").onclick=()=>settingsTab("backgrounds");document.getElementById("showFonts").onclick=()=>settingsTab("fonts");
+function settingsTab(which){const sections={backgrounds:"backgroundSettings",fonts:"fontSettings",colors:"textColorSettings"};Object.entries(sections).forEach(([key,id])=>document.getElementById(id).hidden=key!==which);document.getElementById("showBackgrounds").classList.toggle("selected",which==="backgrounds");document.getElementById("showFonts").classList.toggle("selected",which==="fonts");document.getElementById("showTextColors").classList.toggle("selected",which==="colors");}
+document.getElementById("showBackgrounds").onclick=()=>settingsTab("backgrounds");document.getElementById("showFonts").onclick=()=>settingsTab("fonts");document.getElementById("showTextColors").onclick=()=>settingsTab("colors");
+const textColorPicker=document.getElementById("textColorPicker"),textColorPreview=document.getElementById("textColorPreview");
+function applyTextColor(color,save){document.body.style.setProperty("--ink",color);textColorPicker.value=color;textColorPreview.style.color=color;if(save)localStorage.setItem("yamanTextColor",color);}
+const savedTextColor=localStorage.getItem("yamanTextColor");if(savedTextColor&&/^#[0-9a-f]{6}$/i.test(savedTextColor))applyTextColor(savedTextColor,false);
+textColorPicker.addEventListener("input",()=>applyTextColor(textColorPicker.value,true));
+document.getElementById("resetTextColor").onclick=()=>{localStorage.removeItem("yamanTextColor");document.body.style.removeProperty("--ink");textColorPicker.value="#f7f8ff";textColorPreview.style.color="";};
 document.getElementById("openSettings").onclick=()=>{showScreen("settingsPanel");settingsTab("backgrounds");window.scrollTo({top:0,behavior:"smooth"});};
 document.getElementById("closeSettings").onclick=()=>showScreen("levelHome");
 document.querySelectorAll("[data-theme-choice]").forEach(btn=>btn.addEventListener("click",()=>{const theme=btn.dataset.themeChoice;document.body.dataset.theme=theme;localStorage.setItem("yamanTheme",theme);document.querySelectorAll("[data-theme-choice]").forEach(x=>x.classList.toggle("selected",x===btn));}));
