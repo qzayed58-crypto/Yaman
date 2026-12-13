@@ -123,7 +123,8 @@ function getContextualWordInfo(word,sentence,wordIndex,translatedSentence,senten
   info.meaning=authoredStoryMeaning;
   info.note=({adam:"اسم ولد.",hello:"تحية تُقال عند اللقاء.",english:"اسم اللغة الإنجليزية.",football:"رياضة تُلعب بالقدم.",twenty:"عدد يدل على عشرين.",countries:"جمع country، ومعناها بلدان."})[w]||"هذا هو المعنى المستخرج من ترجمة هذه الجملة في هذه القصة.";
   return info;
- }\n const properNames={adam:"اسم ولد",sam:"اسم ولد",sara:"اسم بنت",yusuf:"اسم ولد",omar:"اسم ولد",nadia:"اسم بنت",sami:"اسم ولد",lina:"اسم بنت",huda:"اسم بنت",nabil:"اسم ولد",mona:"اسم بنت",rami:"اسم ولد",laila:"اسم بنت",nora:"اسم بنت",maya:"اسم بنت",hassan:"اسم ولد",mariam:"اسم بنت",ali:"اسم ولد",khalid:"اسم ولد",rana:"اسم بنت",maha:"اسم بنت"};
+ }
+ const properNames={adam:"اسم ولد",sam:"اسم ولد",sara:"اسم بنت",yusuf:"اسم ولد",omar:"اسم ولد",nadia:"اسم بنت",sami:"اسم ولد",lina:"اسم بنت",huda:"اسم بنت",nabil:"اسم ولد",mona:"اسم بنت",rami:"اسم ولد",laila:"اسم بنت",nora:"اسم بنت",maya:"اسم بنت",hassan:"اسم ولد",mariam:"اسم بنت",ali:"اسم ولد",khalid:"اسم ولد",rana:"اسم بنت",maha:"اسم بنت"};
  if(properNames[w]){
   info.meaning=({adam:"آدم",sam:"سام",sara:"سارة",yusuf:"يوسف",omar:"عمر",nadia:"نادية",sami:"سامي",lina:"لينا",huda:"هدى",nabil:"نبيل",mona:"منى",rami:"رامي",laila:"ليلى",nora:"نورا",maya:"مايا",hassan:"حسن",mariam:"مريم",ali:"علي",khalid:"خالد",rana:"رنا",maha:"مها"})[w];
   info.note=properNames[w]+". يُكتب الاسم بالعربية ولا يُترجم ترجمة معجمية.";
