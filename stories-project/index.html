@@ -26,8 +26,10 @@ button.secondary{background:#e8eef7;color:#213b60}
 footer{text-align:center;color:#64748b;font-size:13px;padding:22px}
 @media(max-width:680px){.wrap{padding:12px}.story-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.story-btn{font-size:13px;padding:10px 8px}.english{font-size:17px}}
 
-.word-token{display:inline; padding:0 1px; border:0; border-radius:4px; background:transparent; color:inherit; font:inherit; line-height:inherit; cursor:pointer}
-.word-token{color:#c62828}.word-token:focus,.word-token:hover{background:#ffe8e8;outline:1px solid #e6a0a0}\n.sheet-word,.sheet-meaning{color:#c62828}\n.word-highlight{color:#c62828;font-weight:800}
+.word-token{display:inline; padding:0 1px; border:0; border-radius:4px; background:transparent; color:#c62828; font:inherit; line-height:inherit; cursor:pointer}
+.word-token:focus,.word-token:hover{background:#ffe8e8;outline:1px solid #e6a0a0}
+.sheet-word,.sheet-meaning{color:#c62828 !important}
+.word-highlight{color:#c62828 !important;font-weight:800}
 .sheet-backdrop{position:fixed;inset:0;background:#0b183366;z-index:20;display:flex;align-items:flex-end;justify-content:center}
 .sheet-backdrop[hidden]{display:none}
 .bottom-sheet{width:min(100%,760px);max-height:78vh;overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding:12px 20px 28px;box-shadow:0 -8px 35px #0b183322;animation:rise .18s ease-out}
@@ -8074,16 +8076,18 @@ document.getElementById("storyText").addEventListener("click",e=>{
  document.getElementById("sheetWord").textContent=b.dataset.word;
  document.getElementById("sheetMeaning").textContent=b.dataset.meaning;
  document.getElementById("sheetNote").textContent=b.dataset.note||"المعنى المقصود للكلمة في هذه الجملة.";
- const paintMatch=(node,text,needle)=>{
+ const paintMatch=(node,text,needle,caseInsensitive=false)=>{
   node.replaceChildren();
   if(!needle){node.textContent=text;return;}
-  const at=text.indexOf(needle);
+  const source=caseInsensitive?text.toLowerCase():text;
+  const target=caseInsensitive?needle.toLowerCase():needle;
+  const at=source.indexOf(target);
   if(at<0){node.textContent=text;return;}
   node.append(document.createTextNode(text.slice(0,at)));
   const mark=document.createElement("span");mark.className="word-highlight";mark.textContent=text.slice(at,at+needle.length);node.append(mark);
   node.append(document.createTextNode(text.slice(at+needle.length)));
  };
- paintMatch(document.getElementById("sheetEnglish"),b.dataset.en,b.dataset.word);
+ paintMatch(document.getElementById("sheetEnglish"),b.dataset.en,b.dataset.word,true);
  paintMatch(document.getElementById("sheetArabic"),b.dataset.ar,b.dataset.meaning);
  sheet.hidden=false;document.body.style.overflow="hidden";
 });
