@@ -8083,11 +8083,13 @@ document.getElementById("storyText").addEventListener("click",e=>{
   const target=caseInsensitive?needle.toLowerCase():needle;
   // عند كون الترجمة معرفة بـ«الـ»، اترك أداة التعريف خارج التلوين.
   const stem=preserveArabicAl&&!caseInsensitive&&target.startsWith("ال")?target.slice(2):target;
-  const at=source.indexOf(stem);
-  if(at<0){node.textContent=text;return;}
-  const hasArticle=stem!==target&&at>=2&&text.slice(at-2,at)==="ال";
-  const markStart=hasArticle?at:at;
-  const markLength=stem.length;
+  let markStart=source.indexOf(stem);
+  let markLength=stem.length;
+  if(stem!==target&&(markStart<2||text.slice(markStart-2,markStart)!=="ال")){
+   markStart=source.indexOf(target);
+   markLength=target.length;
+  }
+  if(markStart<0){node.textContent=text;return;}
   node.append(document.createTextNode(text.slice(0,markStart)));
   const mark=document.createElement("span");mark.className="word-highlight";mark.textContent=text.slice(markStart,markStart+markLength);node.append(mark);
   node.append(document.createTextNode(text.slice(markStart+markLength)));
