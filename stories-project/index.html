@@ -158,7 +158,7 @@ body{padding-bottom:88px;scroll-padding-bottom:88px}
 .font-more-row{justify-content:center}
 .bold-setting{direction:rtl;text-align:right}
 .settings-heading h2{ text-align:right}
-.sheet-speech-controls{display:flex;justify-content:center;margin:12px 0}.sheet-speech-word{min-width:180px}.sheet-context-heading{display:flex;justify-content:flex-end;margin-bottom:8px}.sheet-sentence-speech{border:0;border-radius:999px;padding:6px 11px;background:rgba(255,211,65,.18);color:var(--text);font:inherit;font-size:12px;font-weight:700;cursor:pointer}.sheet-speech-word.is-speaking,.sheet-sentence-speech.is-speaking{background:#ffd341;color:#102b57}.story-navigation{gap:8px}.story-navigation #playStoryBtn{flex:0 1 auto;white-space:nowrap}.story-navigation #prevBtn,.story-navigation #nextBtn{flex:0 1 auto;min-width:0}@media(max-width:430px){.story-navigation{gap:5px}.story-navigation button{padding:10px 8px;font-size:12px}.story-navigation #playStoryBtn{font-size:12px}}
+.sheet-speech-controls{display:flex;justify-content:center;margin:12px 0}.sheet-speech-word{min-width:180px}.sheet-context-heading{display:flex;justify-content:flex-end;margin-bottom:8px}.sheet-sentence-speech{border:0;border-radius:999px;padding:6px 11px;background:rgba(255,211,65,.18);color:var(--text);font:inherit;font-size:12px;font-weight:700;cursor:pointer}.sheet-speech-word.is-speaking,.sheet-sentence-speech.is-speaking{background:#ffd341;color:#102b57}.story-actions{direction:rtl;justify-content:space-between;align-items:center}.story-speed-control{max-width:360px;margin:14px auto 8px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.07);text-align:center;direction:rtl}.story-speed-control label{display:block;font-weight:700;margin-bottom:7px}.story-speed-row{display:flex;align-items:center;gap:12px}.story-speed-row input{flex:1;min-width:0;accent-color:#ffd341;direction:ltr}.story-speed-row output{min-width:42px;font-weight:700;font-variant-numeric:tabular-nums}.story-navigation{gap:8px}.story-navigation #playStoryBtn{flex:0 1 auto;white-space:nowrap}.story-navigation #prevBtn,.story-navigation #nextBtn{flex:0 1 auto;min-width:0}@media(max-width:430px){.story-navigation{gap:5px}.story-navigation button{padding:10px 8px;font-size:12px}.story-navigation #playStoryBtn{font-size:12px}.story-speed-control{margin-top:12px}}
 </style>
 </head>
 <body>
@@ -183,11 +183,15 @@ body{padding-bottom:88px;scroll-padding-bottom:88px}
 <div class="meta" id="storyMeta"></div>
 <h2 id="storyTitle"></h2>
 <div class="english" id="storyText"></div>
-<div class="actions">
-<button class="action" id="translationBtn">إظهار الترجمة</button>
+<div class="actions story-actions">
 <button class="action" id="newWordsBtn">الكلمات الجديدة</button>
+<button class="action" id="translationBtn">إظهار الترجمة</button>
 </div>
 <div id="translation" class="arabic" hidden></div>
+<div class="story-speed-control">
+<label for="storySpeed">سرعة الصوت</label>
+<div class="story-speed-row"><input id="storySpeed" type="range" min="0.5" max="0.9" step="0.1" value="0.9"><output id="storySpeedValue" for="storySpeed">0.9×</output></div>
+</div>
 <div class="actions story-navigation" style="justify-content:space-between;align-items:center"><button class="action secondary" id="prevBtn">القصة السابقة</button><button class="action" id="playStoryBtn" type="button" aria-label="تشغيل القصة">▶ استمع إلى القصة</button><button class="action secondary" id="nextBtn">القصة التالية</button></div>
 </section>
 <section id="newWordsScreen" class="panel" hidden>
@@ -8333,6 +8337,12 @@ document.getElementById("backStories").onclick=()=>openLevel(activeLevel);
 document.getElementById("translationBtn").onclick=()=>{const t=document.getElementById("translation");t.hidden=!t.hidden;document.getElementById("translationBtn").textContent=t.hidden?"إظهار الترجمة":"إخفاء الترجمة"};
 document.getElementById("nextBtn").onclick=()=>{const range=levelRanges[activeLevel];if(current<range.end-1){current++;renderStory()}};
 let activeStoryUtterance=null;
+let storySpeechRate=0.9;
+const storySpeed=document.getElementById("storySpeed");
+storySpeed.addEventListener("input",()=>{
+ storySpeechRate=Math.min(0.9,Math.max(0.5,Number(storySpeed.value)||0.9));
+ document.getElementById("storySpeedValue").textContent=storySpeechRate.toFixed(1)+"×";
+});
 function stopStorySpeech(){
  if("speechSynthesis" in window){window.speechSynthesis.cancel();}
  activeStoryUtterance=null;
@@ -8347,7 +8357,7 @@ function playStorySpeech(){
  window.speechSynthesis.cancel();
  const utterance=new SpeechSynthesisUtterance(text);
  utterance.lang="en-US";
- utterance.rate=0.9;
+ utterance.rate=storySpeechRate;
  utterance.onend=()=>{activeStoryUtterance=null;const b=document.getElementById("playStoryBtn");if(b)b.textContent="▶ استمع إلى القصة";};
  utterance.onerror=()=>{activeStoryUtterance=null;const b=document.getElementById("playStoryBtn");if(b)b.textContent="▶ استمع إلى القصة";};
  activeStoryUtterance=utterance;
