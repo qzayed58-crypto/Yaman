@@ -120,3 +120,41 @@
   const observer = new MutationObserver(schedule);
   observer.observe(pane, { childList:true, subtree:true, characterData:true });
 })();
+
+/* CUE_A1_LESSON_2_CARDS_V1: structured sequence for Personal Pronoun Groups. */
+(function () {
+  'use strict';
+  const pane = document.getElementById('pane-home');
+  if (!pane) return;
+  const cards = [
+    { title:'لماذا نقسم الضمائر؟', body:'بعد أن تعرفنا إلى الضمائر الشخصية، سنرتبها في مجموعات. يساعدنا هذا التقسيم على معرفة الضمير المناسب، وسيساعدنا لاحقًا في اختيار الفعل المساعد.', rule:'3 مجموعات رئيسية', examples:[['I / He / She / It / You / We / They','الضمائر الشخصية السبعة']], note:'سنصنف الضمائر بحسب طريقة استخدامها في هذا الدرس.' },
+    { title:'المجموعة الأولى: المتكلم', body:'المتكلم هو الشخص الذي يتحدث. في هذا التقسيم نضع I وحده؛ لأنه يشير إلى المتكلم عندما يتحدث عن نفسه.', rule:'I = أنا', examples:[['I am a student.','أنا طالب.'],['I like English.','أنا أحب الإنجليزية.']], note:'هذه المجموعة تضم ضميرًا واحدًا فقط: I.' },
+    { title:'المجموعة الثانية: المفرد الغائب', body:'الغائب هو شخص أو شيء نتحدث عنه، وليس الشخص الذي نخاطبه. وتضم هذه المجموعة ثلاثة ضمائر للمفرد: للمذكر، وللمؤنث، ولغير الإنسان.', rule:'He = هو　 |　 She = هي　 |　 It = لغير الإنسان', examples:[['He is Ali.','هو علي.'],['She is Sara.','هي سارة.'],['It is a book.','إنه كتاب.']], note:'هذه المجموعة مخصصة للمفرد الغائب.' },
+    { title:'المجموعة الثالثة: ضمائر الجمع', body:'تضم هذه المجموعة You وWe وThey وفق تصنيف الدرس. نستخدم We عندما نضم أنفسنا إلى المجموعة، وThey عندما نتحدث عن مجموعة غائبة.', rule:'You　 |　 We　 |　 They', examples:[['You are students.','أنتم طلاب.'],['We are friends.','نحن أصدقاء.'],['They are here.','هم هنا.']], note:'You قد يخاطب شخصًا واحدًا أو أكثر، لكنه موضوع هنا ضمن هذه المجموعة التعليمية.' },
+    { title:'افهم الفرق بين المجموعات', body:'اسأل نفسك: هل أتحدث عن نفسي؟ أم عن شخص أو شيء غائب؟ أم عن مجموعة؟ الإجابة تساعدك على تحديد المجموعة بسرعة.', rule:'I → المتكلم　 |　 He / She / It → المفرد الغائب　 |　 You / We / They → المجموعة الثالثة', examples:[['I am ready.','أنا مستعد.'],['She is kind.','هي لطيفة.'],['They are happy.','هم سعداء.']], note:'لا تخلط بين المتكلم والغائب: I للمتكلم، أما He وShe وIt فلما نتحدث عنه.' },
+    { title:'مراجعة المجموعات الثلاث', body:'راجع أسماء المجموعات والضمائر التي تنتمي إلى كل واحدة قبل الانتقال إلى الدرس التالي.', rule:'1) I　　2) He / She / It　　3) You / We / They', examples:[['I → المتكلم','I = أنا'],['He / She / It → المفرد الغائب','هو / هي / لغير الإنسان'],['You / We / They → المجموعة الثالثة','أنت / نحن / هم']], note:'احفظ المجموعات بهذا الترتيب؛ سنستخدمها في درس am وis وare.' }
+  ];
+  let active = false, queued = false;
+  function schedule(){ if(!active||queued)return; queued=true; setTimeout(function(){queued=false;render();},35); }
+  function render(){
+    if(!active)return;
+    const count=pane.querySelector('.gr-count'), card=pane.querySelector('.gr-card');
+    if(!count||!card)return;
+    const m=count.textContent.match(/البطاقة\s*(\d+)\s*من\s*(\d+)/);
+    if(!m)return;
+    const n=Number(m[1]), d=cards[n-1];
+    if(!d||card.dataset.cueA1Lesson2===String(n))return;
+    const examples=d.examples.map(x=>'<div class="cue-a1-example"><p class="cue-a1-en" dir="ltr">'+x[0]+'</p><p class="cue-a1-ar" dir="rtl">'+x[1]+'</p></div>').join('');
+    card.className='gr-card cue-a1-pronoun-card';
+    card.dataset.cueA1Lesson2=String(n);
+    card.innerHTML='<h2 class="cue-a1-title">'+d.title+'</h2><p class="cue-a1-copy">'+d.body+'</p><p class="cue-a1-rule">'+d.rule+'</p>'+examples+'<p class="cue-a1-note"><b>تذكّر:</b> '+d.note+'</p>';
+  }
+  pane.addEventListener('click',function(e){
+    const t=e.target&&e.target.closest?e.target.closest('[data-act]'):null;if(!t)return;
+    const a=t.dataset.act;
+    if(a==='open'){active=t.dataset.i==='1';if(active)schedule();}
+    else if(a==='levels'||a==='list')active=false;
+    else if(a==='next'||a==='prev')schedule();
+  });
+  new MutationObserver(schedule).observe(pane,{childList:true,subtree:true,characterData:true});
+})();
