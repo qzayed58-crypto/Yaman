@@ -414,3 +414,22 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install, { once: true });
   else install();
 })();
+
+/* Load the dedicated grammar-card presentation only on the learning home. */
+(function () {
+  'use strict';
+  function loadGrammarCards() {
+    if (!document.getElementById('pane-home') || document.getElementById('cue-grammar-cards-script')) return false;
+    var script = document.createElement('script');
+    script.id = 'cue-grammar-cards-script';
+    script.src = '/grammar-cards.js?v=20261223-a1';
+    script.async = true;
+    document.head.appendChild(script);
+    return true;
+  }
+  if (loadGrammarCards()) return;
+  var observer = new MutationObserver(function () {
+    if (loadGrammarCards()) observer.disconnect();
+  });
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+})();
