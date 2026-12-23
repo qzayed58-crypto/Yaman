@@ -342,3 +342,25 @@ function render(){if(!active)return;const count=pane.querySelector('.gr-count'),
 pane.addEventListener('click',e=>{const t=e.target&&e.target.closest?e.target.closest('[data-act]'):null;if(!t)return;const a=t.dataset.act;if(a==='open'){active=t.dataset.i==='11';if(active)schedule();}else if(a==='levels'||a==='list')active=false;else if(a==='next'||a==='prev')schedule();});
 new MutationObserver(schedule).observe(pane,{childList:true,subtree:true,characterData:true});
 })();
+
+
+/* CUE_A1_LESSON_13_CARDS_V1: possessive adjectives. */
+(function(){
+'use strict';const pane=document.getElementById('pane-home');if(!pane)return;
+const cards=[
+{title:'ما صفات الملكية؟',body:'نستخدم صفات الملكية لنبين أن شيئًا يخص شخصًا أو شيئًا. في الإنجليزية تأتي كلمة الملكية قبل الاسم ومنفصلة عنه، بينما قد تكون في العربية لاحقة متصلة بآخر الاسم.',rule:'my / your / his / her / its / our / their',examples:[['my pen','قلمي'],['your book','كتابك'],['his car','سيارته'],['our house','بيتنا']],note:'صفة الملكية تأتي قبل الاسم مباشرة في الإنجليزية.'},
+{title:'My للمتكلم I',body:'نستخدم my عندما يكون الشيء ملكًا للمتكلم، أي الشخص الذي يقول I. تأتي my قبل الاسم.',rule:'I → my',examples:[['my pen','قلمي'],['my book','كتابي'],['my bag','حقيبتي']],note:'في العربية تأتي ياء الملكية بعد الاسم، أما my فتأتي قبله.'},
+{title:'Your للمخاطب You',body:'نستخدم your عندما نتحدث عن شيء يخص الشخص الذي نخاطبه. وتبقى your نفسها سواء خاطبنا شخصًا واحدًا أو أكثر.',rule:'You → your',examples:[['your pen','قلمك'],['your car','سيارتك'],['your house','بيتك']],note:'السياق يوضح هل المقصود كاف المفرد أم كاف الجمع.'},
+{title:'His للضمير He',body:'نستخدم his لبيان أن الشيء يخص شخصًا مذكرًا نتحدث عنه، أي الشخص الذي نعبر عنه بالضمير He.',rule:'He → his',examples:[['his book','كتابه'],['his bag','حقيبته'],['his car','سيارته']],note:'اختر his عندما يكون صاحب الشيء هو الشخص المذكر الذي نتحدث عنه.'},
+{title:'Her للضمير She',body:'نستخدم her عندما يكون الشيء ملكًا لشخص مؤنث نتحدث عنه، أي الشخص الذي نعبر عنه بالضمير She.',rule:'She → her',examples:[['her pen','قلمها'],['her house','بيتها'],['her bag','حقيبتها']],note:'Her هنا صفة ملكية تأتي قبل الاسم، وليست ضمير مفعول به في هذا الدرس.'},
+{title:'Its للشيء أو الحيوان',body:'نستخدم its لبيان أن شيئًا يخص حيوانًا أو شيئًا غير إنسان. وقد نترجمها إلى ه أو ها بحسب الاسم في العربية.',rule:'It → its',examples:[['its name','اسمه / اسمها'],['its tail','ذيله / ذيلها'],['its color','لونه / لونها']],note:'انتبه: its للملكية ولا تحتوي على فاصلة عليا.'},
+{title:'Our للمتكلم مع الآخرين',body:'نستخدم our عندما يكون الشيء ملكًا لنا نحن ومجموعة معنا؛ أي عندما نستخدم الضمير We.',rule:'We → our',examples:[['our house','بيتنا'],['our car','سيارتنا'],['our books','كتبنا']],note:'Our تقابل غالبًا اللاحقة نا في العربية.'},
+{title:'Their للغائبين',body:'نستخدم their عندما يكون الشيء ملكًا لمجموعة من الأشخاص أو الأشياء التي نتحدث عنها، أي مع الضمير They.',rule:'They → their',examples:[['their pen','قلمهم'],['their house','بيتهم'],['their cars','سياراتهم']],note:'Their تبقى كما هي مع الاسم المفرد أو الجمع.'},
+{title:'قواعد مهمة لصفات الملكية',body:'تأتي صفة الملكية قبل الاسم، ولا نضع a أو an قبلها، ولا نضيف s إليها عندما يكون الاسم جمعًا. الاسم وحده هو الذي يتغير إلى الجمع.',rule:'my pen / my pens\nnot: a my pen / mys pens',examples:[['my pen','قلمي'],['my pens','أقلامي'],['their book','كتابهم'],['their books','كتبهم']],note:'لا تخلط بين its وit’s: الأولى للملكية، والثانية اختصار it is.'},
+{title:'حلّل جملة كاملة',body:'انظر إلى الجملة التالية: أداة الإشارة تحدد الشيء، والفعل المساعد يتبعها، ثم تأتي صفة الملكية قبل الاسم.',rule:'This + is + my + pen',examples:[['This is my pen.','هذا قلمي.'],['These are your pens.','هذه أقلامك.'],['This is their house.','هذا بيتهم.']],note:'في الإنجليزية my وyour وtheir كلمات مستقلة قبل الاسم، وفي العربية تتصل علامة الملكية بآخر الاسم.'}
+];
+let active=false,queued=false;function schedule(){if(!active||queued)return;queued=true;setTimeout(()=>{queued=false;render();},35);}
+function render(){if(!active)return;const count=pane.querySelector('.gr-count'),card=pane.querySelector('.gr-card');if(!count||!card)return;const m=count.textContent.match(/البطاقة\s*(\d+)\s*من\s*(\d+)/);if(!m)return;const n=+m[1],d=cards[n-1];if(!d||card.dataset.cueA1Lesson13===String(n))return;const ex=d.examples.map(x=>'<div class="cue-a1-example"><p class="cue-a1-en" dir="ltr">'+x[0]+'</p><p class="cue-a1-ar" dir="rtl">'+x[1]+'</p></div>').join('');card.className='gr-card cue-a1-pronoun-card';card.dataset.cueA1Lesson13=String(n);card.innerHTML='<h2 class="cue-a1-title">'+d.title+'</h2><p class="cue-a1-copy">'+d.body+'</p><p class="cue-a1-rule" style="white-space:pre-line">'+d.rule+'</p>'+ex+'<p class="cue-a1-note"><b>تذكّر:</b> '+d.note+'</p>';}
+pane.addEventListener('click',e=>{const t=e.target&&e.target.closest?e.target.closest('[data-act]'):null;if(!t)return;const a=t.dataset.act;if(a==='open'){active=t.dataset.i==='12';if(active)schedule();}else if(a==='levels'||a==='list')active=false;else if(a==='next'||a==='prev')schedule();});
+new MutationObserver(schedule).observe(pane,{childList:true,subtree:true,characterData:true});
+})();
