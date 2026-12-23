@@ -200,3 +200,23 @@ function render(){if(!active)return;const count=pane.querySelector('.gr-count'),
 pane.addEventListener('click',e=>{const t=e.target&&e.target.closest?e.target.closest('[data-act]'):null;if(!t)return;const a=t.dataset.act;if(a==='open'){active=t.dataset.i==='3';if(active)schedule();}else if(a==='levels'||a==='list')active=false;else if(a==='next'||a==='prev')schedule();});
 new MutationObserver(schedule).observe(pane,{childList:true,subtree:true,characterData:true});
 })();
+
+
+/* CUE_A1_LESSON_5_CARDS_V1: guided adjective practice for all seven subject pronouns. */
+(function(){
+'use strict';const pane=document.getElementById('pane-home');if(!pane)return;
+const cards=[
+{title:'كيف نضيف وصفًا إلى الجملة؟',body:'تدرّب الآن على استخدام الضمير مع الفعل المساعد ثم صفة تصف الشخص أو الشيء. تذكّر أن الفعل المساعد يتغير بحسب الضمير.',rule:'Pronoun + am / is / are + adjective',examples:[['I am hungry.','أنا جائع.'],['He is tall.','هو طويل.'],['We are happy.','نحن سعداء.']],note:'الصفة تأتي بعد الفعل المساعد في أمثلة هذا الدرس.'},
+{title:'تدريب مع I am',body:'مع I نستخدم am، ثم نختار صفة مناسبة. يمكن أن نصف شعورنا أو حالتنا.',rule:'I am + adjective',examples:[['I am hungry.','أنا جائع.'],['I am tired.','أنا متعب.'],['I am ready.','أنا مستعد.'],['I am happy.','أنا سعيد.']],note:'لا تقل I is أو I are؛ الصيغة الصحيحة هي I am.'},
+{title:'تدريب مع He is',body:'نستخدم He is عندما نصف شخصًا مذكرًا واحدًا. اختر صفة تناسب المعنى.',rule:'He is + adjective',examples:[['He is tall.','هو طويل.'],['He is strong.','هو قوي.'],['He is smart.','هو ذكي.'],['He is busy.','هو مشغول.']],note:'He مفرد مذكر، لذلك يأتي معه is.'},
+{title:'تدريب مع She is',body:'نستخدم She is عندما نصف شخصًا مؤنثًا واحدًا. انتبه إلى أن ترجمة الصفة العربية تتغير لتناسب المؤنث.',rule:'She is + adjective',examples:[['She is beautiful.','هي جميلة.'],['She is kind.','هي طيبة.'],['She is smart.','هي ذكية.'],['She is happy.','هي سعيدة.']],note:'في الإنجليزية لا تتغير الصفة هنا بسبب التأنيث، لكن ترجمتها العربية قد تتغير.'},
+{title:'تدريب مع It is',body:'نستخدم It is لوصف شيء أو حيوان أو حالة الطقس عندما نتحدث عنها بصيغة المفرد غير الإنسان.',rule:'It is + adjective',examples:[['It is big.','هو كبير.'],['It is small.','هو صغير.'],['It is cold.','الجو بارد.'],['It is new.','إنه جديد.']],note:'اختر ترجمة عربية تناسب الشيء أو السياق الذي تتحدث عنه.'},
+{title:'تدريب مع You are',body:'نستخدم You are عند مخاطبة شخص أو مجموعة. في هذا التدريب نضيف صفة بعد are.',rule:'You are + adjective',examples:[['You are ready.','أنت مستعد.'],['You are brave.','أنت شجاع.'],['You are nice.','أنت لطيف.']],note:'You قد تعني أنت أو أنتم، والسياق يحدد المقصود.'},
+{title:'تدريب مع We are وThey are',body:'نستخدم We are عندما نتحدث عن أنفسنا مع آخرين، وThey are عندما نتحدث عن مجموعة أخرى.',rule:'We are / They are + adjective',examples:[['We are happy.','نحن سعداء.'],['We are busy.','نحن مشغولون.'],['They are tall.','هم طوال.'],['They are friendly.','هم ودودون.']],note:'كلا الضميرين يأتي معه are، لكن معنى الضمير يختلف.'},
+{title:'كوّن جملة من ثلاثة أجزاء',body:'اختر الضمير أولًا، ثم الفعل المساعد الصحيح، ثم الصفة. لا تبدأ بالصفة ولا تحذف الفعل المساعد.',rule:'I → am　 |　 He / She / It → is\nYou / We / They → are',examples:[['I am sleepy.','أنا نعسان.'],['She is busy.','هي مشغولة.'],['They are tired.','هم متعبون.']],note:'عند تغيير الضمير، افحص الفعل المساعد من جديد قبل إكمال الجملة.'}
+];
+let active=false,queued=false;function schedule(){if(!active||queued)return;queued=true;setTimeout(()=>{queued=false;render();},35);}
+function render(){if(!active)return;const count=pane.querySelector('.gr-count'),card=pane.querySelector('.gr-card');if(!count||!card)return;const m=count.textContent.match(/البطاقة\s*(\d+)\s*من\s*(\d+)/);if(!m)return;const n=+m[1],d=cards[n-1];if(!d||card.dataset.cueA1Lesson5===String(n))return;const ex=d.examples.map(x=>'<div class="cue-a1-example"><p class="cue-a1-en" dir="ltr">'+x[0]+'</p><p class="cue-a1-ar" dir="rtl">'+x[1]+'</p></div>').join('');card.className='gr-card cue-a1-pronoun-card';card.dataset.cueA1Lesson5=String(n);card.innerHTML='<h2 class="cue-a1-title">'+d.title+'</h2><p class="cue-a1-copy">'+d.body+'</p><p class="cue-a1-rule" style="white-space:pre-line">'+d.rule+'</p>'+ex+'<p class="cue-a1-note"><b>تذكّر:</b> '+d.note+'</p>';}
+pane.addEventListener('click',e=>{const t=e.target&&e.target.closest?e.target.closest('[data-act]'):null;if(!t)return;const a=t.dataset.act;if(a==='open'){active=t.dataset.i==='4';if(active)schedule();}else if(a==='levels'||a==='list')active=false;else if(a==='next'||a==='prev')schedule();});
+new MutationObserver(schedule).observe(pane,{childList:true,subtree:true,characterData:true});
+})();
