@@ -181,3 +181,22 @@
   pane.addEventListener('click',function(e){const t=e.target&&e.target.closest?e.target.closest('[data-act]'):null;if(!t)return;const a=t.dataset.act;if(a==='open'){active=t.dataset.i==='2';if(active)schedule();}else if(a==='levels'||a==='list')active=false;else if(a==='next'||a==='prev')schedule();});
   new MutationObserver(schedule).observe(pane,{childList:true,subtree:true,characterData:true});
 })();
+
+
+/* CUE_A1_LESSON_4_CARDS_V1: adding a word after am / is / are. */
+(function(){
+'use strict';const pane=document.getElementById('pane-home');if(!pane)return;
+const cards=[
+{title:'كيف نبني جملة كاملة؟',body:'بعد اختيار الضمير والفعل المساعد، يمكننا إضافة كلمة تكمل المعنى؛ مثل وصف أو اسم. لا نترك الفعل المساعد خارج الجملة الإنجليزية.',rule:'Subject + am / is / are + word',examples:[['I am fine.','أنا بخير.'],['She is kind.','هي لطيفة.'],['They are students.','هم طلاب.']],note:'تتكون الجملة هنا من ضمير، ثم فعل مساعد، ثم كلمة تكمل المعنى.'},
+{title:'مع I نستخدم am ثم الكلمة',body:'عندما تبدأ الجملة بـI، نضع am بعدها، ثم نضيف الكلمة التي نريد قولها.',rule:'I am + word',examples:[['I am fine.','أنا بخير.'],['I am happy.','أنا سعيد.'],['I am a teacher.','أنا معلم.']],note:'لا نحذف am في الإنجليزية، حتى لو لم نترجمها بكلمة مستقلة في العربية.'},
+{title:'مع He وShe وIt نستخدم is',body:'إذا كان الضمير He أو She أو It، نضع is بعده، ثم نضيف الكلمة المناسبة.',rule:'He / She / It + is + word',examples:[['He is fine.','هو بخير.'],['She is tall.','هي طويلة.'],['It is hot.','الجو حار.']],note:'الفعل المساعد is يأتي بعد الضمير مباشرة.'},
+{title:'مع You وWe وThey نستخدم are',body:'إذا بدأنا بـYou أو We أو They، نستخدم are ثم نضيف الكلمة التي تكمل الجملة.',rule:'You / We / They + are + word',examples:[['You are welcome.','أنت مرحب بك.'],['We are hungry.','نحن جائعون.'],['They are ready.','هم مستعدون.']],note:'تذكر أن are تأتي مع الضمائر الثلاثة في هذه المجموعة.'},
+{title:'لماذا لا تظهر كلمة «أكون» في الترجمة؟',body:'في العربية نقول غالبًا «أنا بخير» بدل «أنا أكون بخير». لكن الإنجليزية تحتاج إلى الفعل المساعد في هذه الجملة.',rule:'I am fine. ≠ I fine.',examples:[['I am fine.','أنا بخير.'],['He is ready.','هو مستعد.'],['We are here.','نحن هنا.']],note:'قد لا نترجم am أو is أو are بكلمة منفصلة، لكن يجب كتابتها في الإنجليزية.'},
+{title:'انتبه: حذف الفعل المساعد خطأ',body:'لا تكتب الضمير ثم الكلمة مباشرة في هذا النوع من الجمل. يجب أن تضع الفعل المساعد المناسب بينهما.',rule:'I am fine. ✓\nI fine. ✗',examples:[['She is happy. ✓','هي سعيدة.'],['She happy. ✗','هذه صياغة غير صحيحة.'],['They are busy. ✓','هم مشغولون.']],note:'راجع وجود am أو is أو are قبل الكلمة التي تكمل الجملة.'},
+{title:'طبّق القاعدة على جمل جديدة',body:'ابدأ بتحديد الضمير، واختر الفعل المساعد، ثم أضف وصفًا أو اسمًا. بهذه الخطوات تستطيع تكوين جمل كثيرة.',rule:'Pronoun → be verb → word',examples:[['I am a student.','أنا طالب.'],['The room is clean.','الغرفة نظيفة.'],['My friends are funny.','أصدقائي مرحون.']],note:'إذا كان الفاعل اسمًا مفردًا مثل The room نستخدم is، وإذا كان جمعًا مثل My friends نستخدم are.'}
+];
+let active=false,queued=false;function schedule(){if(!active||queued)return;queued=true;setTimeout(()=>{queued=false;render();},35);}
+function render(){if(!active)return;const count=pane.querySelector('.gr-count'),card=pane.querySelector('.gr-card');if(!count||!card)return;const m=count.textContent.match(/البطاقة\s*(\d+)\s*من\s*(\d+)/);if(!m)return;const n=+m[1],d=cards[n-1];if(!d||card.dataset.cueA1Lesson4===String(n))return;const ex=d.examples.map(x=>'<div class="cue-a1-example"><p class="cue-a1-en" dir="ltr">'+x[0]+'</p><p class="cue-a1-ar" dir="rtl">'+x[1]+'</p></div>').join('');card.className='gr-card cue-a1-pronoun-card';card.dataset.cueA1Lesson4=String(n);card.innerHTML='<h2 class="cue-a1-title">'+d.title+'</h2><p class="cue-a1-copy">'+d.body+'</p><p class="cue-a1-rule" style="white-space:pre-line">'+d.rule+'</p>'+ex+'<p class="cue-a1-note"><b>تذكّر:</b> '+d.note+'</p>';}
+pane.addEventListener('click',e=>{const t=e.target&&e.target.closest?e.target.closest('[data-act]'):null;if(!t)return;const a=t.dataset.act;if(a==='open'){active=t.dataset.i==='3';if(active)schedule();}else if(a==='levels'||a==='list')active=false;else if(a==='next'||a==='prev')schedule();});
+new MutationObserver(schedule).observe(pane,{childList:true,subtree:true,characterData:true});
+})();
