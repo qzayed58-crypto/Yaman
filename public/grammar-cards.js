@@ -158,3 +158,26 @@
   });
   new MutationObserver(schedule).observe(pane,{childList:true,subtree:true,characterData:true});
 })();
+
+
+/* CUE_A1_LESSON_3_CARDS_V1: am / is / are, built as a connected learning sequence. */
+(function () {
+  'use strict';
+  const pane=document.getElementById('pane-home'); if(!pane)return;
+  const cards=[
+    {title:'ما الأفعال المساعدة am وis وare؟',body:'نستخدم am وis وare مع الضمائر لتكوين جملة صحيحة. ويتغير الفعل المساعد بحسب الضمير الذي يأتي قبله.',rule:'Subject + am / is / are',examples:[['I am ready.','أنا مستعد.'],['She is kind.','هي لطيفة.'],['They are here.','هم هنا.']],note:'لا نختَر الفعل عشوائيًا؛ الضمير هو الذي يحدد الفعل المساعد.'},
+    {title:'الفعل am مع I',body:'يأتي الفعل المساعد am مع الضمير I فقط. لا نستخدم am مع He أو She أو أي ضمير آخر.',rule:'I + am',examples:[['I am happy.','أنا سعيد.'],['I am a student.','أنا طالب.']],note:'احفظ هذه العلاقة: I يأتي معه am.'},
+    {title:'الفعل is مع المفرد الغائب',body:'نستخدم is مع He وShe وIt؛ أي عندما نتحدث عن شخص واحد أو شيء واحد غائب.',rule:'He / She / It + is',examples:[['He is tall.','هو طويل.'],['She is a teacher.','هي معلمة.'],['It is cold.','الجو بارد.']],note:'كل ضمير من هذه الضمائر يأتي معه is.'},
+    {title:'الفعل are مع المجموعة الثالثة',body:'نستخدم are مع You وWe وThey. ويظل are نفسه سواء خاطبنا شخصًا واحدًا بـYou أو مجموعة.',rule:'You / We / They + are',examples:[['You are welcome.','أنت مرحب بك.'],['We are friends.','نحن أصدقاء.'],['They are busy.','هم مشغولون.']],note:'احفظ أن You وWe وThey تأتي معها are.'},
+    {title:'جدول اختيار الفعل المساعد',body:'هذا ملخص العلاقات الثلاث. ابدأ بالضمير، ثم اختر الفعل المساعد الموجود أمامه.',rule:'I → am\nHe / She / It → is\nYou / We / They → are',examples:[['I am','أنا'],['She is','هي'],['We are','نحن']],note:'إذا حفظت هذا الجدول، فستتمكن من اختيار الفعل المساعد في الجمل البسيطة.'},
+    {title:'اختصارات الأفعال المساعدة',body:'في الكتابة والمحادثة نستخدم كثيرًا اختصارات am وis وare. علامة الفاصلة العليا (’) تحل محل الحرف المحذوف.',rule:"I'm　 He's　 She's　 It's\nYou're　 We're　 They're",examples:[['I am → I’m','أنا'],['He is → He’s','هو'],['They are → They’re','هم']],note:'الاختصار لا يغير المعنى؛ إنه طريقة أقصر لكتابة الصيغة نفسها.'},
+    {title:'كيف أختار الصيغة في جملة؟',body:'حدد الضمير أولًا، ثم أضف الفعل المساعد الصحيح، وبعده أكمل الجملة بكلمة أو وصف مناسب.',rule:'Pronoun + correct be verb + rest',examples:[['I am tired.','أنا متعب.'],['The room is clean.','الغرفة نظيفة.'],['The children are happy.','الأطفال سعداء.']],note:'انتبه إلى أن الاسم يمكن أن يحل محل الضمير: The room مفرد، لذلك نستخدم is.'},
+    {title:'أخطاء شائعة يجب تجنبها',body:'لا تحذف الفعل المساعد من الجملة الإنجليزية، ولا تضع فعلًا مساعدًا لا يناسب الضمير.',rule:'I am ✓　 |　 He is ✓　 |　 They are ✓',examples:[['I am ready. ✓','أنا مستعد.'],['He are ready. ✗','الصحيح: He is ready.'],['They is ready. ✗','الصحيح: They are ready.']],note:'راجع الضمير قبل كتابة am أو is أو are.'},
+    {title:'مراجعة الدرس',body:'أكمل القاعدة في ذهنك: I يأتي معه am، وHe وShe وIt تأتي معها is، وYou وWe وThey تأتي معها are.',rule:'I am　 |　 He / She / It is　 |　 You / We / They are',examples:[['I’m fine.','أنا بخير.'],['She’s here.','هي هنا.'],['We’re ready.','نحن مستعدون.']],note:'أصبحت الآن جاهزًا للدرس التالي: إضافة كلمة بعد am أو is أو are.'}
+  ];
+  let active=false,queued=false;
+  function schedule(){if(!active||queued)return;queued=true;setTimeout(function(){queued=false;render();},35);}
+  function render(){if(!active)return;const count=pane.querySelector('.gr-count'),card=pane.querySelector('.gr-card');if(!count||!card)return;const m=count.textContent.match(/البطاقة\s*(\d+)\s*من\s*(\d+)/);if(!m)return;const n=Number(m[1]),d=cards[n-1];if(!d||card.dataset.cueA1Lesson3===String(n))return;const ex=d.examples.map(x=>'<div class="cue-a1-example"><p class="cue-a1-en" dir="ltr">'+x[0]+'</p><p class="cue-a1-ar" dir="rtl">'+x[1]+'</p></div>').join('');card.className='gr-card cue-a1-pronoun-card';card.dataset.cueA1Lesson3=String(n);card.innerHTML='<h2 class="cue-a1-title">'+d.title+'</h2><p class="cue-a1-copy">'+d.body+'</p><p class="cue-a1-rule" style="white-space:pre-line">'+d.rule+'</p>'+ex+'<p class="cue-a1-note"><b>تذكّر:</b> '+d.note+'</p>';}
+  pane.addEventListener('click',function(e){const t=e.target&&e.target.closest?e.target.closest('[data-act]'):null;if(!t)return;const a=t.dataset.act;if(a==='open'){active=t.dataset.i==='2';if(active)schedule();}else if(a==='levels'||a==='list')active=false;else if(a==='next'||a==='prev')schedule();});
+  new MutationObserver(schedule).observe(pane,{childList:true,subtree:true,characterData:true});
+})();
