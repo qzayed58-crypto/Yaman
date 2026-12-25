@@ -32,15 +32,7 @@ function openLesson(i){
 function enhanceList(p){
  var buttons=[].slice.call(p.querySelectorAll('button.gr-lesson[data-act="open"][data-i]'));
  if(buttons.length<3)return;
- var h1=p.querySelector('h1');var heading=h1?h1.textContent.trim():'';
- var code=(heading.match(/A1|A2|B1|B2|C1/)||[])[0];
- if(code&&PHASES[code]&&!p.querySelector('.cue-path-map')){
-   var map=document.createElement('section');map.className='cue-path-map';
-   map.innerHTML='<h2>خريطة الطريق في '+code+'</h2><p>الدروس مرتبة من الأسهل، وكل درس يبني على ما قبله ويمهّد لما بعده. اتبع الترتيب، ولا تنتقل إلى مرحلة جديدة قبل مراجعة ما قبلها.</p><div class="cue-path-phases">'+PHASES[code].map(function(x,i){return (i?'<span class="cue-path-arrow" aria-hidden="true">←</span>':'')+'<span class="cue-path-phase">'+esc(x)+'</span>';}).join('')+'</div>';
-   var sub=p.querySelector('.gr-sub');
-   if(sub&&sub.parentNode)sub.parentNode.insertBefore(map,sub.nextSibling);
-   else if(h1&&h1.parentNode)h1.parentNode.insertBefore(map,h1.nextSibling);
- }
+ p.querySelectorAll('.cue-path-map').forEach(function(x){x.remove();});
  p.querySelectorAll('.cue-lesson-bridge').forEach(function(x){x.remove();});
 }
 function enhanceStudy(p){
