@@ -90,7 +90,7 @@ var CSS='.cue-basics-head{max-width:34rem;margin:6px auto 4px;text-align:center}
 +'.cue-basics-head h2{margin:0 0 4px;font-size:clamp(24px,6vw,34px);line-height:1.35}'
 +'.cue-basics-head p{margin:0;color:var(--mut);font-size:15px;line-height:1.8}'
 +'.hub.cue-basics-path{display:grid!important;grid-template-columns:1fr!important;grid-template-rows:none!important;grid-auto-rows:auto!important;flex:none!important;height:auto!important;min-height:0!important;align-content:start!important;gap:16px!important;max-width:34rem;margin:18px auto 30px!important;padding:0 2px;justify-items:stretch!important}'
-+'.hub.cue-basics-path .hub-card{position:relative;display:grid!important;grid-template-columns:74px minmax(0,1fr) auto;align-items:center;gap:14px;width:100%!important;max-width:none!important;min-height:118px;padding:18px;border-radius:24px;text-align:right;overflow:hidden;box-shadow:0 5px 0 rgba(0,0,0,.24),0 18px 32px -18px rgba(0,0,0,.55);transition:transform .16s ease,box-shadow .16s ease}'
++'.hub.cue-basics-path .hub-card{position:relative;display:grid!important;grid-template-columns:74px minmax(0,1fr);align-items:center;gap:14px;width:100%!important;max-width:none!important;min-height:118px;padding:18px;border-radius:24px;text-align:right;overflow:hidden;box-shadow:0 5px 0 rgba(0,0,0,.24),0 18px 32px -18px rgba(0,0,0,.55);transition:transform .16s ease,box-shadow .16s ease}'
 +'.hub.cue-basics-path .hub-card:hover{transform:translateY(-3px)}'
 +'.hub.cue-basics-path .hub-card:active{transform:translateY(2px)}'
 +'.hub.cue-basics-path .hub-g{position:relative;z-index:1;display:grid;place-items:center;width:74px;min-width:74px;min-height:64px;padding:8px 4px;border:1px solid rgba(255,255,255,.35);border-radius:18px;background:rgba(255,255,255,.2);font-size:27px;line-height:1.15;overflow-wrap:anywhere}'
@@ -113,28 +113,6 @@ function enhance(doc){
    var st=doc.createElement('style');st.id='cue-basics-path-style';st.textContent=CSS;doc.head.appendChild(st);
  }
  hub.classList.add('cue-basics-path');
- hub.setAttribute('aria-label','أقسام الأساسيات بالترتيب');
- var title=doc.querySelector('.ph-section-title');
- if(title&&!doc.querySelector('.cue-basics-head')){
-   var head=doc.createElement('div');head.className='cue-basics-head';
-   head.innerHTML='<h2>طريق الأساسيات</h2><p>أربع خطوات مرتبة من الأسهل: الشكل، ثم النطق، ثم الحروف المركبة، ثم تقطيع الكلمة.</p>';
-   title.replaceWith(head);
- }
- cards.forEach(function(card,i){
-   if(card.dataset.cueStep)return;
-   card.dataset.cueStep=String(i+1);
-   var name=(card.querySelector('.hub-t b')||{}).textContent||'';
-   card.setAttribute('aria-label','الخطوة '+(i+1)+' من 4: '+name);
-   var t=card.querySelector('.hub-t');
-   if(t){
-     var goal=doc.createElement('small');goal.className='hub-goal';goal.textContent=STEPS[i][0];
-     var firstSmall=t.querySelector('small');
-     if(firstSmall)t.insertBefore(goal,firstSmall);else t.appendChild(goal);
-   }
-   var step=doc.createElement('span');step.className='hub-step';step.setAttribute('aria-hidden','true');
-   step.innerHTML='<b>'+(i+1)+'</b><small>من 4<br>'+STEPS[i][1]+'</small>';
-   card.appendChild(step);
- });
 }
 function watchFrame(frame){
  if(!frame||frame.dataset.cueBasicsWatch)return;
