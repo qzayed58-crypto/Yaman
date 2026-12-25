@@ -35,7 +35,7 @@
       title: 'عندما أتحدث عن شيء أو حيوان',
       body: 'نستخدم It بدل اسم مفرد لغير الإنسان، مثل شيء أو حيوان أو حالة الطقس.',
       rule: 'It = هو / هي لغير الإنسان',
-      examples: [['The book is new. It is new.', 'الكتاب جديد. هو جديد.'], ['The cat is small. It is small.', 'القطة صغيرة. هي صغيرة.']],
+      examples: [['The book is new. It is on the table.', 'الكتاب جديد. هو على الطاولة.'], ['The cat is small. It is under the chair.', 'القطة صغيرة. هي تحت الكرسي.']],
       note: 'نستخدم It مع الحيوان عندما لا نحدد جنسه أو لا نريد التركيز عليه.'
     },
     {
@@ -501,7 +501,7 @@ new MutationObserver(schedule).observe(pane,{childList:true,subtree:true,charact
 (function(){
 'use strict';const pane=document.getElementById('pane-home');if(!pane)return;
 const cards=[
-{title:'ما الفعل؟',body:'الفعل كلمة تدل على عمل أو حركة أو نشاط يقوم به شخص أو حيوان أو شيء؛ مثل العمل واللعب والركض والنوم.',rule:'verb = فعل',examples:[['work','يعمل'],['play','يلعب'],['run','يركض'],['sleep','ينام'],['swim','يسبح'],['sing','يغني']],note:'في الجملة نحتاج إلى فاعل يوضح من يقوم بالفعل.'},
+{title:'ما الفعل؟',body:'الفعل كلمة تدل على عمل أو حركة أو نشاط يقوم به شخص أو حيوان أو شيء؛ مثل العمل واللعب والركض والنوم. ومن هنا نبدأ المضارع البسيط: جملة تصف عادة أو حقيقة، وترتيبها فاعل ثم فعل.',rule:'Present Simple: Subject + Verb',examples:[['work','يعمل'],['play','يلعب'],['run','يركض'],['sleep','ينام'],['swim','يسبح'],['sing','يغني']],note:'اربطها بما سبق: الضمير الذي تعلمته أولًا هو الفاعل هنا، والفعل يأتي بعده مباشرة.'},
 {title:'ترتيب الجملة الفعلية',body:'تتكون الجملة الفعلية الأساسية هنا من فاعل ثم فعل. نكتب الفاعل أولًا، ثم الفعل بعده مباشرة.',rule:'Subject + Verb',examples:[['I work.','أنا أعمل.'],['They run.','هم يركضون.'],['We sleep.','نحن ننام.']],note:'لا تضع الفعل قبل الفاعل في الجملة الخبرية العادية.'},
 {title:'الفعل مع I وYou وWe وThey',body:'مع هذه الضمائر الأربعة نستخدم الفعل بصيغته الأساسية دون إضافة s في نهاية الفعل.',rule:'I / You / We / They + base verb',examples:[['I work.','أنا أعمل.'],['You work.','أنت تعمل.'],['We work.','نحن نعمل.'],['They work.','هم يعملون.']],note:'يبقى الفعل work كما هو مع هذه الضمائر.'},
 {title:'الفعل مع He وShe وIt',body:'مع ضمائر المفرد الغائب He وShe وIt نضيف s إلى نهاية الفعل في المضارع البسيط.',rule:'He / She / It + verb + s',examples:[['He works.','هو يعمل.'],['She works.','هي تعمل.'],['It works.','إنه يعمل.']],note:'علامة s هنا تدل على أن الفاعل مفرد غائب.'},
@@ -780,7 +780,7 @@ new MutationObserver(schedule).observe(pane,{childList:true,subtree:true,charact
 (function(){
 'use strict';const pane=document.getElementById('pane-home');if(!pane)return;
 const cards=[
-{title:'ما المستقبل البسيط؟',body:'نستخدم المستقبل البسيط للتحدث عن شيء سيحدث بعد الآن. نضع will بعد الفاعل، ثم الفعل بصيغته الأولى.',rule:'Subject + will + Verb 1',examples:[['I will work tomorrow.','سأعمل غدًا.'],['She will cook tonight.','ستطبخ الليلة.'],['They will go soon.','سيذهبون قريبًا.']],note:'will تقابل غالبًا «سـ» أو «سوف» في العربية.'},
+{title:'ما المستقبل البسيط؟',body:'نستخدم المستقبل البسيط للتحدث عن شيء سيحدث بعد الآن. نضع will بعد الفاعل، ثم الفعل بصيغته الأولى.',rule:'Subject + will + Verb 1',examples:[['I will work tomorrow.','سأعمل غدًا.'],['She will cook tonight.','ستطبخ الليلة.'],['They will go soon.','سيذهبون قريبًا.']],note:'اربط الأزمنة: I work = أعمل عادة، I worked = عملت، I will work = سأعمل. will تقابل غالبًا «سـ» أو «سوف».'},
 {title:'Will مع جميع الضمائر',body:'نستخدم will نفسها مع جميع الضمائر، ولا نضيف إليها s أو أي نهاية أخرى.',rule:'I / You / He / She / It / We / They + will',examples:[['I will work.','سأعمل.'],['You will work.','ستعمل.'],['He will work.','سيعمل.'],['She will work.','ستعمل.'],['We will work.','سنعمل.'],['They will work.','سيعملون.']],note:'لا نقول wills؛ will لا تتغير مع المفرد أو الجمع.'},
 {title:'الفعل بعد Will',body:'يأتي الفعل بعد will بالتصريف الأول فقط. لا نضيف s للمفرد الغائب ولا ed للماضي.',rule:'will + base verb (V1)',examples:[['She works here.','هي تعمل هنا.'],['She will work tomorrow.','ستعمل غدًا.'],['He will go.','سيذهب.'],['They will study.','سيدرسون.']],note:'قل She will work، وليس She will works.'},
 {title:'اختصار Will إلى ’ll',body:'في الكلام والكتابة غير الرسمية نختصر will إلى ’ll بعد الضمير. لا يتغير الفعل الذي يأتي بعدها.',rule:"I will → I'll\nYou will → You'll\nHe will → He'll\nShe will → She'll\nWe will → We'll\nThey will → They'll",examples:[['I’ll eat bread tonight.','سآكل خبزًا الليلة.'],['She’ll come soon.','ستأتي قريبًا.'],['We’ll visit next week.','سنزور الأسبوع القادم.']],note:'الاختصار ’ll يمثل will، والفعل بعده يبقى بالتصريف الأول.'},
@@ -829,7 +829,7 @@ new MutationObserver(schedule).observe(pane,{childList:true,subtree:true,charact
 (function(){
 'use strict';const pane=document.getElementById('pane-home');if(!pane)return;
 const cards=[
-{title:'الجملة الاسمية في الماضي',body:'عندما نصف حالة أو صفة أو مكانًا في الماضي، نستخدم was أو were بدل am أو is أو are. لا نحتاج إلى فعل حركة في هذا النوع من الجمل.',rule:'Subject + was / were + adjective / noun / place',examples:[['I am tired now.','أنا متعب الآن.'],['I was tired yesterday.','كنت متعبًا أمس.'],['She is a teacher.','هي معلمة.'],['She was a teacher last year.','كانت معلمة العام الماضي.']],note:'في الماضي نستخدم was أو were بحسب الفاعل.'},
+{title:'الجملة الاسمية في الماضي',body:'عندما نصف حالة أو صفة أو مكانًا في الماضي، نستخدم was أو were بدل am أو is أو are. لا نحتاج إلى فعل حركة في هذا النوع من الجمل.',rule:'Subject + was / were + adjective / noun / place',examples:[['I am tired now.','أنا متعب الآن.'],['I was tired yesterday.','كنت متعبًا أمس.'],['She is a teacher.','هي معلمة.'],['She was a teacher last year.','كانت معلمة العام الماضي.']],note:'اربطها بدرس am / is / are: هي الصيغ نفسها لكن في الماضي؛ is تصبح was، وare تصبح were.'},
 {title:'Was مع المفرد',body:'نستخدم was مع I وHe وShe وIt، وكذلك مع الاسم المفرد.',rule:'I / He / She / It + was',examples:[['He was tired yesterday.','كان متعبًا أمس.'],['She was a teacher last year.','كانت معلمة العام الماضي.'],['I was at home last night.','كنت في البيت ليلة أمس.'],['It was hot yesterday.','كان الجو حارًا أمس.']],note:'احفظ هذه المجموعة: I was، He was، She was، It was.'},
 {title:'Were مع You وWe وThey',body:'نستخدم were مع You وWe وThey. ويأتي were مع You حتى لو كنا نخاطب شخصًا واحدًا.',rule:'You / We / They + were',examples:[['We were happy yesterday.','كنا سعداء أمس.'],['They were students last year.','كانوا طلابًا العام الماضي.'],['You were in the park.','كنت في الحديقة.'],['You were late.','كنت متأخرًا.']],note:'You تأخذ were دائمًا في الماضي، سواء كانت مفردًا أم جمعًا.'},
 {title:'Was وWere مع جميع الضمائر',body:'هذا ملخص اختيار الفعل المساعد الماضي بحسب الضمير. ابدأ بتحديد الفاعل ثم اختر was أو were.',rule:'I was\nYou were\nHe was\nShe was\nIt was\nWe were\nThey were',examples:[['I was ready.','كنت مستعدًا.'],['You were ready.','كنت مستعدًا.'],['He was ready.','كان مستعدًا.'],['They were ready.','كانوا مستعدين.']],note:'لا تقل You was أو They was؛ الصحيح You were وThey were.'},

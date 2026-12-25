@@ -422,9 +422,14 @@
     if (!document.getElementById('pane-home') || document.getElementById('cue-grammar-cards-script')) return false;
     var script = document.createElement('script');
     script.id = 'cue-grammar-cards-script';
-    script.src = '/grammar-cards.js?v=20261223-a2-13';
+    script.src = '/grammar-cards.js?v=20261225-sequence-1';
     script.async = true;
     document.head.appendChild(script);
+    var seq = document.createElement('script');
+    seq.id = 'cue-english-teacher-sequence-script';
+    seq.src = '/english-teacher-sequence.js?v=20261225-1';
+    seq.async = true;
+    document.head.appendChild(seq);
     return true;
   }
   if (loadGrammarCards()) return;
