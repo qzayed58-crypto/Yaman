@@ -56,15 +56,6 @@ function enhanceStudy(p){
  var count=p.querySelector('.gr-count'),nav=p.querySelector('.gr-nav');
  if(!count||!nav)return;
  var m=count.textContent.match(/البطاقة\s*(\d+)\s*من\s*(\d+)/);if(!m)return;
- p.querySelectorAll('.cue-a1-example .cue-a1-en, .gr-card .gr-en').forEach(function(en){
-   if(en.dataset.cueSay)return;en.dataset.cueSay='1';
-   var row=document.createElement('div');row.className='cue-a1-en-row';
-   en.parentNode.insertBefore(row,en);row.appendChild(en);
-   var b=document.createElement('button');b.type='button';b.className='cue-say-btn';
-   b.setAttribute('aria-label','استمع');b.dataset.cueSayText=en.textContent.trim();
-   b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>';
-   row.appendChild(b);
- });
  var cardNo=+m[1],total=+m[2],idx=currentIndex();if(idx<0)return;
  var cur=ORDER[idx],prev=ORDER[idx-1]&&ORDER[idx-1].lvl===cur.lvl?ORDER[idx-1]:null,next=ORDER[idx+1]&&ORDER[idx+1].lvl===cur.lvl?ORDER[idx+1]:null;
  var key=idx+':'+cardNo+':'+total;
@@ -77,7 +68,32 @@ function enhanceStudy(p){
    nav.parentNode.insertBefore(row,nav.nextSibling);
  }
 }
-function run(){var p=pane();if(!p)return;enhanceList(p);enhanceStudy(p);}
+
+function addSound(p){
+ var sels='.gr-card .cue-a1-en,.gr-card .gr-en,.gr-card .gr-p-en,.gr-card .gr-r-en,.gr-card .gr-phrase-en,.gr-card .ex-en';
+ p.querySelectorAll(sels).forEach(function(en){
+   if(en.dataset.cueSay)return;
+   var text=en.textContent.trim();if(!/[A-Za-z]/.test(text))return;
+   en.dataset.cueSay='1';
+   var row=document.createElement('div');row.className='cue-a1-en-row';
+   en.parentNode.insertBefore(row,en);row.appendChild(en);
+   var b=document.createElement('button');b.type='button';b.className='say cue-say-btn';
+   b.setAttribute('aria-label','استمع');b.title='استمع';b.dataset.say=text;
+   b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>';
+   row.appendChild(b);
+ });
+ var card=p.querySelector('.gr-card');
+ if(card&&!card.querySelector('.say')){
+   var all=card.textContent.match(/[A-Za-z][A-Za-z'’ ,.!?\-]{2,80}/);
+   if(all){
+     var b2=document.createElement('button');b2.type='button';b2.className='say cue-say-btn cue-say-main';
+     b2.setAttribute('aria-label','استمع');b2.title='استمع';b2.dataset.say=all[0].trim();
+     b2.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>';
+     card.insertBefore(b2,card.firstChild);
+   }
+ }
+}
+function run(){var p=pane();if(!p)return;enhanceList(p);enhanceStudy(p);addSound(p);}
 document.addEventListener('click',function(e){
  var open=e.target&&e.target.closest?e.target.closest('button.gr-lesson[data-act="open"][data-i]'):null;
  if(open){try{sessionStorage.setItem('cueGrammarLessonIndex',open.dataset.i);}catch(err){}}

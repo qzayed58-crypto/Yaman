@@ -427,7 +427,7 @@
     document.head.appendChild(script);
     var seq = document.createElement('script');
     seq.id = 'cue-english-teacher-sequence-script';
-    seq.src = '/english-teacher-sequence.js?v=20261225-8';
+    seq.src = '/english-teacher-sequence.js?v=20261225-9';
     seq.async = true;
     document.head.appendChild(seq);
     return true;
