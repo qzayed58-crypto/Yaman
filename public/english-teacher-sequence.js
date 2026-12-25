@@ -41,16 +41,7 @@ function enhanceList(p){
    if(sub&&sub.parentNode)sub.parentNode.insertBefore(map,sub.nextSibling);
    else if(h1&&h1.parentNode)h1.parentNode.insertBefore(map,h1.nextSibling);
  }
- buttons.forEach(function(b,pos){
-   if(b.querySelector('.cue-lesson-bridge'))return;
-   var idx=Number(b.dataset.i),cur=ORDER[idx];if(!cur)return;
-   var prev=ORDER[idx-1]&&ORDER[idx-1].lvl===cur.lvl?ORDER[idx-1]:null;
-   var next=ORDER[idx+1]&&ORDER[idx+1].lvl===cur.lvl?ORDER[idx+1]:null;
-   var text=!prev&&next?'بداية الطريق ← يمهّد لـ: '+next.ar:prev&&next?'يبني على: '+prev.ar+' ← يمهّد لـ: '+next.ar:prev?'يبني على: '+prev.ar+' ← نهاية هذا المستوى':'';
-   if(!text)return;
-   var s=document.createElement('small');s.className='cue-lesson-bridge';s.textContent=text;
-   var host=b.querySelector('.gr-lt')||b;host.appendChild(s);
- });
+ p.querySelectorAll('.cue-lesson-bridge').forEach(function(x){x.remove();});
 }
 function enhanceStudy(p){
  var count=p.querySelector('.gr-count'),nav=p.querySelector('.gr-nav');
