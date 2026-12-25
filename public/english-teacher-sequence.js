@@ -76,7 +76,19 @@ function addSound(p){
    var text=en.textContent.trim();if(!/[A-Za-z]/.test(text))return;
    en.dataset.cueSay='1';
    if(!en.querySelector('.cue-hl')){
-     en.innerHTML=en.innerHTML.replace(/\b(am|is|are|do|does|did|will|was|were|have|has|can|could|must|should|may|might|don't|doesn't|didn't|won't|isn't|aren't|wasn't|weren't)\b/gi,'<span class="cue-hl">$1</span>');
+     var MAP={am:['أكون'],is:['يكون','تكون','هو','هي'],are:['يكونون','نكون','هم','نحن','أنتم'],was:['كان','كانت','كنت'],were:['كانوا','كنا','كنتم','كنت'],do:['هل'],does:['هل'],did:['هل'],will:['سوف','سأ','سي','ست'],have:['لدي','لدينا','لديهم','لديك'],has:['لديه','لديها'],can:['يستطيع','أستطيع','تستطيع','نستطيع','يستطيعون'],could:['يمكنك','يستطيع','أستطيع'],must:['يجب'],should:['ينبغي'],may:['يمكنني','قد'],might:['ربما','قد']};
+     var found=[];
+     en.innerHTML=en.innerHTML.replace(/\b(am|is|are|do|does|did|will|was|were|have|has|can|could|must|should|may|might)\b/gi,function(m){found.push(m.toLowerCase());return '<span class="cue-hl">'+m+'</span>';});
+     var box=en.closest('.cue-a1-example,.gr-erow')||en.parentNode;
+     var ar=box?box.querySelector('.cue-a1-ar,.gr-p-ar,.gr-ar'):null;
+     if(ar&&found.length&&!ar.querySelector('.cue-hl')){
+       var words=[];found.forEach(function(k){(MAP[k]||[]).forEach(function(w){if(words.indexOf(w)<0)words.push(w);});});
+       words.sort(function(a,b){return b.length-a.length;});
+       if(words.length){
+         var rx=new RegExp('('+words.join('|')+')','g');
+         ar.innerHTML=ar.innerHTML.replace(rx,'<span class="cue-hl">$1</span>');
+       }
+     }
    }
    var row=document.createElement('div');row.className='cue-a1-en-row';
    en.parentNode.insertBefore(row,en);row.appendChild(en);
