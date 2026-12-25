@@ -1,4 +1,4 @@
-const CACHE = 'english-teacher-vercel-independent-v5';
+const CACHE = 'english-teacher-vercel-independent-v6';
 const SHELL = [
   '/',
   '/stories/',
