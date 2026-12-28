@@ -286,4 +286,5 @@ var st = document.createElement('style'); st.id = 'cue-a1-quiz-rule'; st.textCon
 /* للفحص الآلي */
 window.cueQuizRule.answer = answer;
 window.cueQuizRule.parts = parts;
+window.cueQuizRule.lib = { answer: answer, text: text, prs: prs, esc: esc, words: words, isEnglish: isEnglish, box: box, row: row, formulaOf: formulaOf, TERM: TERM };
 })();
