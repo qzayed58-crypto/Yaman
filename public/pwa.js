@@ -422,7 +422,7 @@
     if (!document.getElementById('pane-home') || document.getElementById('cue-grammar-cards-script')) return false;
     var script = document.createElement('script');
     script.id = 'cue-grammar-cards-script';
-    script.src = '/grammar-cards.js?v=20261228-1';
+    script.src = '/grammar-cards.js?v=20261228-2';
     script.async = true;
     document.head.appendChild(script);
     var seq = document.createElement('script');
