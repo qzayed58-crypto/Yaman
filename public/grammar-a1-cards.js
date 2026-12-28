@@ -1,4 +1,4 @@
-/* بطاقتان في أول كل درس من دروس المستوى الأول A1: شرح بالخطوات، ثم أمثلة أخرى في جدول.
+/* بطاقتان في أول كل درس من دروس المستويين الأول A1 والثاني A2: شرح بالخطوات، ثم أمثلة أخرى في جدول.
    الترميز في الأمثلة: {s:..} فاعل، {h:..} مساعد، {v:..} فعل، {n:..} نفي، {q:..} سؤال، {l:..} ربط/جر، {o:..} الكلمة المقصودة.
    كل خطوة: [العنوان، المثال، الترجمة] — try: [السؤال، الجواب، الترجمة] — كل صف في الجدول: [خلايا مفصولة بـ | ، الترجمة]. */
 (function () {
@@ -321,6 +321,111 @@ var D = {
   rows: [['مضارع|They help us.','هم يساعدوننا.'],['نفي|They don’t help us.','هم لا يساعدوننا.'],['سؤال|Do they help us?','هل يساعدوننا؟'],['ماضٍ|They helped us.','ساعدونا.'],['نفي الماضي|They didn’t help us.','لم يساعدونا.'],['سؤال الماضي|Did they help us?','هل ساعدونا؟']] }
 };
 
+/* ===== المستوى الثاني A2: تُضاف البطاقتان قبل بطاقات الدرس الأصلية ===== */
+var A2 = {
+33: { intro: 'في الأمر نبدأ بالفعل مباشرة، وفي النهي نضع Don’t قبله.',
+  steps: [['اختر الفعل بأصله', '{v:sit}', 'يجلس'], ['ابدأ الجملة به دون فاعل', '{v:Sit} here.', 'اجلس هنا.'], ['للنهي ضع Don’t أولًا', '{n:Don’t} {v:sit} here.', 'لا تجلس هنا.'], ['للأدب أضف please', 'Please {v:sit} here.', 'اجلس هنا من فضلك.']],
+  tip: 'الفاعل You مفهوم ولا نكتبه.', try: ['(لا تركض)', '{n:Don’t} {v:run}.', 'لا تركض.'],
+  cols: 'o:أمر,n:نهي', rows: [['Stand up.|Don’t stand up.','قف · لا تقف'],['Close the window.|Don’t close the window.','أغلق النافذة · لا تغلقها'],['Come here.|Don’t come here.','تعال هنا · لا تأتِ'],['Take this bag.|Don’t take this bag.','خذ الحقيبة · لا تأخذها']] },
+34: { intro: 'إذا كان الفاعل والمفعول به شخصًا واحدًا استعملنا ضمير self.',
+  steps: [['الفاعل', '{s:She}', 'هي'], ['الفعل', '{s:She} {v:sees}', 'هي ترى'], ['إذا رأت نفسها: herself', '{s:She} {v:sees} {o:herself}.', 'هي ترى نفسها.']],
+  tip: 'المفرد ينتهي بـ self والجمع بـ selves.', try: ['We enjoyed ___.', '{s:We} {v:enjoyed} {o:ourselves}.', 'استمتعنا.'],
+  cols: 's,v,o:الضمير الانعكاسي', rows: [['I|taught|myself.','علّمت نفسي.'],['You|can wash|yourself.','تستطيع أن تغسل نفسك.'],['He|blamed|himself.','لام نفسه.'],['The cat|cleans|itself.','القطة تنظف نفسها.'],['They|introduced|themselves.','عرّفوا بأنفسهم.']] },
+35: { intro: 'للمستقبل نضع will ثم الفعل بأصله، مع كل الضمائر.',
+  steps: [['الفاعل', '{s:I}', 'أنا'], ['ثم will', '{s:I} {h:will}', 'أنا سـ'], ['ثم الفعل الأساسي', '{s:I} {h:will} {v:call} you.', 'سأتصل بك.'], ['النفي: will not = won’t', '{s:I} {h:won’t} {v:call}.', 'لن أتصل.'], ['السؤال: قدّم will', '{h:Will} {s:you} {v:call}?', 'هل ستتصل؟']],
+  tip: 'لا تضف s ولا to بعد will.', try: ['He / travel', '{s:He} {h:will} {v:travel}.', 'سيسافر.'],
+  cols: 's,h,v,o', rows: [['She|will|bake|a cake.','ستخبز كعكة.'],['We|will|move|next month.','سننتقل الشهر القادم.'],['It|will|rain|tonight.','ستمطر الليلة.'],['They|won’t|arrive|early.','لن يصلوا باكرًا.']] },
+36: { intro: 'ترتيب السؤال: أداة، ثم مساعد، ثم فاعل، ثم فعل.',
+  steps: [['أداة الاستفهام', '{q:Where}', 'أين'], ['المساعد بحسب الزمن', '{q:Where} {h:do}', ''], ['الفاعل', '{q:Where} {h:do} {s:you}', ''], ['الفعل بأصله', '{q:Where} {h:do} {s:you} {v:live}?', 'أين تسكن؟']],
+  tip: 'المضارع do / does · الماضي did · المستقبل will.', try: ['(الماضي) أين سكنت؟', '{q:Where} {h:did} {s:you} {v:live}?', 'أين سكنت؟'],
+  cols: 'q,h,s,v', rows: [['What|does|he|sell?','ماذا يبيع؟'],['When|did|they|leave?','متى غادروا؟'],['Why|do|you|study?','لماذا تدرس؟'],['How|will|she|travel?','كيف ستسافر؟'],['Where|did|we|park?','أين أوقفنا السيارة؟']] },
+37: { intro: 'في الماضي يصير am / is إلى was، وare إلى were.',
+  steps: [['جملة الحاضر', '{s:He} {h:is} busy.', 'هو مشغول.'], ['بدّل is بـ was', '{s:He} {h:was} busy.', 'كان مشغولًا.'], ['النفي', '{s:He} {h:was} {n:not} busy.', 'لم يكن مشغولًا.'], ['السؤال', '{h:Was} {s:he} busy?', 'هل كان مشغولًا؟']],
+  tip: 'was مع I · He · She · It، وwere مع You · We · They.', try: ['They ___ late.', '{s:They} {h:were} late.', 'كانوا متأخرين.'],
+  cols: 's,h,o', rows: [['I|was|in Riyadh.','كنت في الرياض.'],['It|was|a long day.','كان يومًا طويلًا.'],['You|were|very kind.','كنت لطيفًا جدًا.'],['We|were|neighbors.','كنا جيرانًا.'],['They|weren’t|at home.','لم يكونوا في البيت.']] },
+38: { intro: 'أداة الربط تصل جملتين، ومعناها يحدد اختيارها.',
+  steps: [['للتعارض: but', 'He is small, {l:but} he is strong.', 'صغير لكنه قوي.'], ['للسبب: because', 'I slept {l:because} I was tired.', 'نمت لأني كنت متعبًا.'], ['للنتيجة: so', 'I was tired, {l:so} I slept.', 'كنت متعبًا لذلك نمت.'], ['للشرط: if', '{l:If} you call, I will answer.', 'إذا اتصلت سأجيب.']],
+  tip: 'because يأتي بعدها السبب، وso يأتي بعدها النتيجة.', try: ['She is rich, ___ she is not happy.', 'She is rich, {l:but} she is not happy.', 'غنية لكنها ليست سعيدة.'],
+  cols: 'o:الجملة الأولى,l:الرابط,o:الجملة الثانية', rows: [['It was late,|so|we left.','تأخر الوقت فغادرنا.'],['Call me|when|you arrive.','اتصل بي عندما تصل.'],['We played|although|it rained.','لعبنا مع أنها أمطرت.'],['I will go|even if|it is far.','سأذهب حتى لو كان بعيدًا.']] },
+39: { intro: 'نستخدمه لما يحدث الآن: am / is / are ثم الفعل مع ing.',
+  steps: [['الفاعل', '{s:She}', 'هي'], ['المساعد المناسب', '{s:She} {h:is}', ''], ['الفعل + ing', '{s:She} {h:is} {v:reading} now.', 'هي تقرأ الآن.'], ['النفي: not بعد المساعد', '{s:She} {h:is} {n:not} {v:reading}.', 'هي لا تقرأ الآن.'], ['السؤال: قدّم المساعد', '{h:Is} {s:she} {v:reading}?', 'هل تقرأ الآن؟']],
+  tip: 'أفعال مثل know وwant وlike لا تأخذ ing غالبًا.', try: ['They / swim / now', '{s:They} {h:are} {v:swimming} now.', 'يسبحون الآن.'],
+  cols: 's,h,v,o', rows: [['I|am|waiting|for you.','أنا أنتظرك.'],['He|is|driving|to work.','يقود إلى العمل.'],['We|are|painting|the wall.','ندهن الجدار.'],['The baby|isn’t|sleeping|now.','الطفل ليس نائمًا الآن.']] },
+40: { intro: 'ما كان مستمرًا في وقت من الماضي: was / were ثم الفعل مع ing.',
+  steps: [['حدد وقتًا ماضيًا', 'at nine last night', 'الساعة التاسعة ليلة أمس'], ['الفاعل و was / were', '{s:I} {h:was}', 'كنت'], ['الفعل + ing', '{s:I} {h:was} {v:reading} at nine.', 'كنت أقرأ الساعة التاسعة.'], ['النفي والسؤال', '{s:I} {h:was}{n:n’t} {v:reading}. · {h:Were} {s:you} {v:reading}?', 'لم أكن أقرأ. · هل كنت تقرأ؟']],
+  tip: 'was للمفرد، وwere مع You وWe وThey.', try: ['We / cook / at noon', '{s:We} {h:were} {v:cooking} at noon.', 'كنا نطبخ ظهرًا.'],
+  cols: 's,h,v,o', rows: [['She|was|studying|all evening.','كانت تدرس طوال المساء.'],['They|were|running|in the park.','كانوا يركضون في المنتزه.'],['It|was|raining|at dawn.','كانت تمطر فجرًا.'],['He|wasn’t|listening|to me.','لم يكن يستمع إليّ.']] },
+41: { intro: 'للسؤال نقدّم am / is / are أو was / were فقط.',
+  steps: [['جملة مستمرة', '{s:He} {h:is} {v:working}.', 'هو يعمل.'], ['قدّم المساعد', '{h:Is} {s:he} {v:working}?', 'هل يعمل؟'], ['الماضي بالطريقة نفسها', '{h:Was} {s:he} {v:working}?', 'هل كان يعمل؟'], ['أضف أداة الاستفهام أولًا', '{q:Why} {h:was} {s:he} {v:working}?', 'لماذا كان يعمل؟']],
+  tip: 'لا تضف do أو did مع الأزمنة المستمرة.', try: ['They are waiting.', '{h:Are} {s:they} {v:waiting}?', 'هل ينتظرون؟'],
+  cols: 'q,h,s,v', rows: [['What|are|you|doing?','ماذا تفعل؟'],['Where|is|she|going?','إلى أين تذهب؟'],['Who|are|they|calling?','بمن يتصلون؟'],['What|were|you|watching?','ماذا كنت تشاهد؟']] },
+42: { intro: 'البسيط للعادة أو الحدث المنتهي، والمستمر لما كان أثناء وقوعه.',
+  steps: [['عادة: مضارع بسيط', '{s:He} {v:walks} every day.', 'يمشي كل يوم.'], ['الآن: مضارع مستمر', '{s:He} {h:is} {v:walking} now.', 'يمشي الآن.'], ['انتهى: ماضٍ بسيط', '{s:He} {v:walked} yesterday.', 'مشى أمس.'], ['كان مستمرًا: ماضٍ مستمر', '{s:He} {h:was} {v:walking} at six.', 'كان يمشي الساعة السادسة.']],
+  tip: 'كلمة الزمن تدلك: every day · now · yesterday · at six.', try: ['Look! It ___ (rain).', '{s:It} {h:is} {v:raining}.', 'إنها تمطر.'],
+  cols: 'o:البسيط,o:المستمر', rows: [['I drink coffee.|I am drinking coffee.','عادة · الآن'],['She works here.|She is working here today.','دائمًا · اليوم'],['We played.|We were playing.','انتهى · كان مستمرًا'],['He slept.|He was sleeping.','نام · كان نائمًا']] },
+44: { intro: 'الفعل الناقص يضيف معنى، وبعده الفعل بأصله.',
+  steps: [['اختر المعنى', 'can · must · should', 'يستطيع · يجب · ينبغي'], ['ضعه بعد الفاعل', '{s:You} {h:should}', 'ينبغي أن'], ['ثم الفعل بأصله', '{s:You} {h:should} {v:rest}.', 'ينبغي أن ترتاح.'], ['النفي والسؤال', '{s:You} {h:should}{n:n’t} {v:go}. · {h:Should} {s:I} {v:go}?', 'لا ينبغي أن تذهب. · هل أذهب؟']],
+  tip: 'لا s ولا to ولا do مع الأفعال الناقصة.', try: ['(يستطيع) He ___ drive.', '{s:He} {h:can} {v:drive}.', 'يستطيع القيادة.'],
+  cols: 's,h,v,o', rows: [['She|can|speak|English.','تستطيع التحدث بالإنجليزية.'],['I|could|swim|at five.','كنت أستطيع السباحة في الخامسة.'],['You|must|wear|a belt.','يجب أن تربط الحزام.'],['It|might|snow|tonight.','قد تثلج الليلة.'],['May|I|sit|here?','هل يمكنني الجلوس هنا؟']] },
+45: { intro: 'have وhas هنا بمعنى «عنده»، وhad للماضي.',
+  steps: [['I · You · We · They مع have', '{s:I} {v:have} a car.', 'عندي سيارة.'], ['He · She · It مع has', '{s:He} {v:has} a car.', 'عنده سيارة.'], ['الماضي had للجميع', '{s:He} {v:had} a car.', 'كان عنده سيارة.'], ['النفي والسؤال بـ do', '{s:He} {h:does}{n:n’t} {v:have} a car. · {q:Does} {s:he} {v:have} a car?', 'ليس عنده. · هل عنده؟']],
+  tip: 'بعد doesn’t وDoes نقول have لا has.', try: ['Sara ___ two cats.', '{s:Sara} {v:has} two cats.', 'عند سارة قطتان.'],
+  cols: 's,v,o', rows: [['We|have|a big family.','عندنا عائلة كبيرة.'],['She|has|long hair.','شعرها طويل.'],['They|had|a farm.','كانت عندهم مزرعة.'],['The house|has|three rooms.','في البيت ثلاث غرف.']] },
+46: { intro: 'ضمير الملكية يغني عن صفة الملكية والاسم معًا.',
+  steps: [['جملة بصفة ملكية', 'This is {o:my} pen.', 'هذا قلمي.'], ['احذف الاسم وغيّر my إلى mine', 'This pen is {o:mine}.', 'هذا القلم لي.'], ['للسؤال عن المالك: Whose', '{q:Whose} pen is this?', 'لمن هذا القلم؟']],
+  tip: 'لا يأتي اسم بعد mine وyours وhers.', try: ['It is her bag. It is ___.', 'It is {o:hers}.', 'إنها لها.'],
+  cols: 'o:الفاعل,o:صفة + اسم,o:ضمير ملكية', rows: [['I|my key|mine','مفتاحي · لي'],['you|your seat|yours','مقعدك · لك'],['he|his car|his','سيارته · له'],['she|her room|hers','غرفتها · لها'],['we|our land|ours','أرضنا · لنا'],['they|their idea|theirs','فكرتهم · لهم']] },
+47: { intro: 'الاسم الموصول يربط جملتين عن الشيء نفسه.',
+  steps: [['جملتان', 'I know a man. He is a pilot.', 'أعرف رجلًا. هو طيار.'], ['احذف الضمير المكرر He', 'I know a man … is a pilot.', ''], ['ضع who مكانه', 'I know a man {l:who} is a pilot.', 'أعرف رجلًا يعمل طيارًا.']],
+  tip: 'who للشخص · which للشيء · where للمكان · whose للملكية.', try: ['This is the pen ___ I bought.', 'This is the pen {l:which} I bought.', 'هذا القلم الذي اشتريته.'],
+  cols: 'o:الاسم,l:الموصول,o:التكملة', rows: [['the girl|who|won','البنت التي فازت'],['the bus|which|stops here','الحافلة التي تقف هنا'],['the city|where|I was born','المدينة التي وُلدت فيها'],['the man|whose|car is red','الرجل الذي سيارته حمراء'],['the day|when|we met','اليوم الذي التقينا فيه']] },
+48: { intro: 'حدث في الماضي وأثره باقٍ: have / has ثم التصريف الثالث.',
+  steps: [['الفاعل و have / has', '{s:She} {h:has}', 'هي قد'], ['التصريف الثالث', '{s:She} {h:has} {v:opened} the door.', 'لقد فتحت الباب.'], ['النفي', '{s:She} {h:has}{n:n’t} {v:opened} it.', 'لم تفتحه.'], ['السؤال', '{h:Has} {s:she} {v:opened} it?', 'هل فتحته؟']],
+  tip: 'has مع He وShe وIt، وhave مع الباقي.', try: ['I / lose / my key', '{s:I} {h:have} {v:lost} my key.', 'لقد أضعت مفتاحي.'],
+  cols: 's,h,v:V3,o', rows: [['I|have|seen|this film.','لقد شاهدت هذا الفيلم.'],['He|has|broken|the glass.','لقد كسر الكأس.'],['We|have|cleaned|the house.','لقد نظفنا البيت.'],['They|have|just|arrived.','وصلوا للتو.']] },
+49: { intro: 'for للمدة، وsince لنقطة البداية، وever / never للخبرة.',
+  steps: [['شيء مستمر حتى الآن', '{s:I} {h:have} {v:worked} here…', 'أعمل هنا…'], ['مدة: for', '…{l:for} two years.', 'منذ سنتين (مدة).'], ['بداية: since', '…{l:since} 2024.', 'منذ 2024.'], ['الخبرة: ever / never', '{h:Have} {s:you} ever {v:flown}? · {s:I} {h:have} {n:never} {v:flown}.', 'هل طرت يومًا؟ · لم أطر قط.']],
+  tip: 'for + كم استمر، وsince + متى بدأ.', try: ['___ Monday', '{l:since} Monday', 'منذ الإثنين'],
+  cols: 'l:for / since,o:الزمن', rows: [['for|ten minutes','منذ عشر دقائق'],['for|a week','منذ أسبوع'],['since|8 o’clock','منذ الساعة الثامنة'],['since|Ramadan','منذ رمضان'],['since|I was a child','منذ كنت طفلًا']] },
+50: { intro: 'الزمن المنتهي يأخذ الماضي البسيط، والأثر الباقي يأخذ المضارع التام.',
+  steps: [['هل ذكرت وقتًا انتهى؟', '{s:I} {v:ate} at one.', 'أكلت الساعة الواحدة.'], ['هل المهم الأثر الآن؟', '{s:I} {h:have} {v:eaten}.', 'لقد أكلت (ولست جائعًا).'], ['السؤال بحسب الزمن', '{q:Did} {s:you} {v:go} yesterday? · {h:Have} {s:you} {v:gone} yet?', 'هل ذهبت أمس؟ · هل ذهبت بعد؟']],
+  tip: 'مع yesterday وlast وago لا تستخدم have.', try: ['She ___ (come) yesterday.', '{s:She} {v:came} yesterday.', 'جاءت أمس.'],
+  cols: 'o:ماضٍ بسيط,o:مضارع تام', rows: [['I lost it last week.|I have lost it.','أضعته الأسبوع الماضي · أضعته (ومازال مفقودًا)'],['He wrote it in May.|He has written three books.','كتبه في مايو · كتب ثلاثة كتب حتى الآن'],['We met in 2020.|We have met before.','التقينا في 2020 · التقينا من قبل']] },
+51: { intro: 'للنية أو التوقع: am / is / are ثم going to ثم الفعل.',
+  steps: [['الفاعل والمساعد', '{s:We} {h:are}', 'نحن'], ['ثم going to', '{s:We} {h:are} going to', 'سوف'], ['ثم الفعل بأصله', '{s:We} {h:are} going to {v:travel}.', 'سوف نسافر.'], ['النفي والسؤال', '{s:We} {h:are} {n:not} going to {v:travel}. · {h:Are} {s:we} going to {v:travel}?', 'لن نسافر. · هل سنسافر؟']],
+  tip: 'going to للخطة أو ما تراه قادمًا، وwill لقرار اللحظة.', try: ['He / buy / a house', '{s:He} {h:is} going to {v:buy} a house.', 'سوف يشتري بيتًا.'],
+  cols: 's,h,o,v', rows: [['I|am|going to|call her.','سأتصل بها.'],['She|is|going to|be a doctor.','ستصبح طبيبة.'],['It|is|going to|rain.','ستمطر (الغيوم تدل).'],['They|aren’t|going to|come.','لن يأتوا.']] },
+53: { intro: 'have to واجب تفرضه الظروف أو القوانين، وبعده الفعل بأصله.',
+  steps: [['I · You · We · They: have to', '{s:I} {h:have to} {v:study}.', 'يجب أن أدرس.'], ['He · She · It: has to', '{s:He} {h:has to} {v:study}.', 'يجب أن يدرس.'], ['النفي: لا يلزم', '{s:He} {h:does}{n:n’t} {h:have to} {v:study}.', 'لا يلزمه أن يدرس.'], ['السؤال', '{q:Does} {s:he} {h:have to} {v:study}?', 'هل يجب أن يدرس؟']],
+  tip: 'mustn’t تعني ممنوع، وdon’t have to تعني لا يلزم.', try: ['She ___ work. (have to)', '{s:She} {h:has to} {v:work}.', 'يجب أن تعمل.'],
+  cols: 's,h,v,o', rows: [['We|have to|leave|now.','يجب أن نغادر الآن.'],['She|has to|take|her medicine.','يجب أن تأخذ دواءها.'],['I|had to|walk|home.','اضطررت أن أمشي إلى البيت.'],['You|don’t have to|pay|.','لا يلزمك الدفع.']] },
+54: { intro: 'المقارنة بين اثنين بـ er وthan، والتفضيل على الجميع بـ the وest.',
+  steps: [['الصفة', '{o:fast}', 'سريع'], ['بين اثنين: er + than', 'A car is {o:faster than} a bike.', 'السيارة أسرع من الدراجة.'], ['على الجميع: the + est', 'A plane is {o:the fastest}.', 'الطائرة هي الأسرع.'], ['الصفة الطويلة: more / most', '{o:more useful} · {o:the most useful}', 'أكثر فائدة · الأكثر فائدة']],
+  tip: 'شواذ: good → better → the best.', try: ['old → ?', '{o:older} · {o:the oldest}', 'أكبر سنًا · الأكبر'],
+  cols: 'o:الصفة,o:المقارنة,o:التفضيل', rows: [['short|shorter|the shortest','قصير'],['hot|hotter|the hottest','حار'],['easy|easier|the easiest','سهل'],['bad|worse|the worst','سيئ'],['famous|more famous|the most famous','مشهور']] },
+55: { intro: 'نختار كلمة الكمية بحسب الاسم: معدود أم غير معدود.',
+  steps: [['هل الاسم معدود؟', '{o:many} chairs · {o:a few} chairs', 'كراسي كثيرة · بضعة كراسي'], ['غير معدود؟', '{o:much} milk · {o:a little} milk', 'حليب كثير · قليل من الحليب'], ['أكثر من اللازم: too', 'This tea is {o:too} hot.', 'الشاي حار أكثر من اللازم.'], ['كافٍ: enough', 'He is old {o:enough}.', 'هو كبير بما يكفي.']],
+  tip: 'enough بعد الصفة وقبل الاسم: enough money.', try: ['How ___ sugar?', '{q:How much} sugar?', 'كم من السكر؟'],
+  cols: 'o:الكلمة,o:معدود,o:غير معدود', rows: [['كثير|many cars|much water','سيارات · ماء'],['قليل|a few days|a little time','أيام · وقت'],['بعض|some eggs|some rice','بيض · أرز'],['كثير من|a lot of friends|a lot of money','أصدقاء · مال']] },
+56: { intro: 'الفعل الأول يحدد شكل الفعل الثاني.',
+  steps: [['want وأمثاله + to', '{s:I} {v:want} to {v:drive}.', 'أريد أن أقود.'], ['enjoy وأمثاله + ing', '{s:I} {v:enjoy} {v:driving}.', 'أستمتع بالقيادة.'], ['الناقص + الأصل', '{s:I} {h:can} {v:drive}.', 'أستطيع القيادة.'], ['بعد حرف الجر + ing', '{s:I} am good {l:at} {v:driving}.', 'أنا جيد في القيادة.']],
+  tip: 'احفظ الفعل الأول مع شكل ما بعده.', try: ['She hopes ___ (win).', '{s:She} {v:hopes} to {v:win}.', 'تأمل أن تفوز.'],
+  cols: 's,v:الفعل الأول,o:ما بعده', rows: [['We|decided|to stay.','قررنا البقاء.'],['He|needs|to sleep.','يحتاج أن ينام.'],['She|finished|cooking.','أنهت الطبخ.'],['They|love|reading.','يحبون القراءة.'],['You|should|wait.','ينبغي أن تنتظر.']] },
+57: { intro: 'الصفري للحقائق، والأول لاحتمال في المستقبل.',
+  steps: [['الشرط: If + مضارع بسيط', '{l:If} you {v:freeze} water,', 'إذا جمّدت الماء،'], ['حقيقة دائمة: مضارع', '…it {v:becomes} ice.', 'يصبح ثلجًا.'], ['احتمال قادم: will', '{l:If} it {v:rains}, {s:I} {h:will} {v:stay}.', 'إذا أمطرت سأبقى.'], ['unless = إذا لم', '{l:Unless} you {v:hurry}, you will be late.', 'إن لم تسرع ستتأخر.']],
+  tip: 'لا تضع will بعد If مباشرة.', try: ['If he ___ (study), he will pass.', 'If he {v:studies}, he {h:will} {v:pass}.', 'إذا درس سينجح.'],
+  cols: 'o:الشرط,o:النتيجة', rows: [['If you heat butter,|it melts.','إذا سخنت الزبدة ذابت.'],['If I am tired,|I sleep early.','إذا تعبت نمت باكرًا.'],['If she calls,|I will answer.','إذا اتصلت سأرد.'],['If we don’t leave,|we will miss the bus.','إذا لم نغادر ستفوتنا الحافلة.']] },
+58: { intro: 'الكلمات العامة: some / any / no / every، وللموافقة: So وNeither.',
+  steps: [['إثبات: some', 'I see {o:someone}.', 'أرى شخصًا ما.'], ['نفي وسؤال: any', 'I don’t see {o:anyone}.', 'لا أرى أحدًا.'], ['وأنا كذلك (مثبت)', 'I am happy. {o:So am I}.', 'وأنا كذلك.'], ['وأنا كذلك (منفي)', 'I don’t smoke. {o:Neither do I}.', 'ولا أنا.']],
+  tip: 'no- تحمل النفي وحدها: I see nothing.', try: ['I can swim. So ___ I.', 'So {h:can} I.', 'وأنا كذلك.'],
+  cols: 'o:شيء,o:شخص,o:مكان', rows: [['something|someone|somewhere','some: شيء ما · شخص ما · مكان ما'],['anything|anyone|anywhere','any: أي شيء · أي أحد · أي مكان'],['nothing|no one|nowhere','no: لا شيء · لا أحد · لا مكان'],['everything|everyone|everywhere','every: كل شيء · الجميع · كل مكان']] },
+59: { intro: 'الصفة تصف الاسم، والظرف يصف الفعل.',
+  steps: [['صفة قبل الاسم', 'a {o:careful} driver', 'سائق حذر'], ['أضف ly للصفة', 'careful → careful{o:ly}', 'حذر ← بحذر'], ['ضع الظرف مع الفعل', '{s:He} {v:drives} {o:carefully}.', 'يقود بحذر.']],
+  tip: 'شواذ: good → well · fast → fast · hard → hard.', try: ['She sings ___ (beautiful).', '{s:She} {v:sings} {o:beautifully}.', 'تغني بشكل جميل.'],
+  cols: 'o:الصفة,o:الظرف,o:مثال', rows: [['quick|quickly|run quickly','يركض بسرعة'],['quiet|quietly|talk quietly','يتكلم بهدوء'],['happy|happily|play happily','يلعب بسعادة'],['good|well|cook well','يطبخ جيدًا'],['late|late|come late','يأتي متأخرًا']] }
+};
+Object.keys(A2).forEach(function (k) { A2[k].keep = true; D[k] = A2[k]; });
+
 var ROLE = { s: 'الفاعل', h: 'المساعد', v: 'الفعل', n: 'النفي', q: 'السؤال', l: 'الربط والجر', o: 'البقية' };
 var SPEAKER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 
@@ -403,7 +508,7 @@ window.cueA1Cards = function (lessons) {
   css();
   Object.keys(D).forEach(function (key) {
     var lesson = lessons[key], d = D[key];
-    if (!lesson || (lesson.lvl || 0) !== 0 || !lesson.cards.length) return;
+    if (!lesson || (lesson.lvl || 0) > 1 || !lesson.cards.length) return;
     var render = lesson.card, original = lesson.cards, rest = lesson.cards.slice(d.keep ? 0 : 1);
     lesson.cards = [{ ga: 'steps' }, { ga: 'table' }].concat(rest);
     lesson.card = function (c) {
