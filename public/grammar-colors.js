@@ -15,12 +15,18 @@ var E_LINK=W('and or but so because although if then when in on at under behind 
 var E_DET=W('a an the my your his her its our their this that these those one two three four five some any new old big small red many much no');
 var E_VERB=W('arrive arrived arrives ate bake bought brush buy buys call called came carried carry carries clean cleaned cleaning cleans close closed come comes coming cook cooked cooking cooks cried cry cries cut dance danced dances dancing decided die dies done drank draw drawing draws drink drinking drinks drive drives driving dying earn eat eaten eating eats enjoy enjoyed enjoys enter find finds finish finished finishes forget forgets get gets give gives go goed goes going gone had has have help helped helping helps hurry hurt introduce keep keeps know knows known learn learned learning learns leave leaves lie lies like liked likes listen listens live lived lives living look looked looks lose lost love loved loves make makes making made meet meets melt melts met mind miss misses move moved moves need needs open opened opening opens pass passed pay pays plan planned plans play played playing plays pray prayed prays problem put puts puting rain rained raining rains read reading reads relax remember remembers rest run runing running runs sat saw say see seen sees shop shopped sing singing sings sit sits sitting sleep sleeping sleeps slept smell smells smile smiles smiling snow snows solve solved speak speaking speaks start started starts stay stayed stop stopped stopping stops studied studies study studying swim swimming swims take takes talk talked talking talks taught teach teaches thank touch travel travelled travelling travels tried tries try trying tying use used uses visit visited visiting visits wait waited waiting waits wake wakes walk walked walking walks want wanted wants wash washed washes washing watch watched watches watching water waters wear wears win wins won work worked working works write writes writing written wrote');
 
+/* كلمات تأتي اسمًا أو فعلًا: لا تُعد فعلًا إلا بعد فاعل أو مساعد أو to */
+var E_NOUNISH=W('water waters watch watches stop rain help');
+var E_META=W('verb verbs noun subject sentence name names ordinary');
+var E_LABEL=W('present past future negative question affirmative statement command simple continuous');
+['went','answer','stay','let','heat','exercise','blamed','thank','brush'].forEach(function(w){E_VERB[w]=1;});
 function norm(w){return w.toLowerCase().replace(/’/g,"'");}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function span(role,text,used){if(used)used[role]=1;return '<span class="gc gc-'+role+'">'+esc(text)+'</span>';}
 
 /* يلوّن جملة إنجليزية. used تُسجّل الأدوار الموجودة، و info تُسجّل وجود فاعل اسمي. */
 function colorEn(text,used,info){
+  if(info)info.books=/\bbooks\b/i.test(text);
   var parts=String(text).split(/([A-Za-z]+(?:['’][A-Za-z]+)*(?:['’](?![A-Za-z]))?)/);
   var roles=[],words=[],i;
   for(i=1;i<parts.length;i+=2)words.push(i);
@@ -30,17 +36,21 @@ function colorEn(text,used,info){
     var gap=parts[ix-1]||'';
     if(/[.?!✓✗|]/.test(gap)){start=true;prev='';subjDone=false;nounStart=null;}
     var next=k+1<words.length?norm(parts[words[k+1]]):'';
-    if(/n't$/.test(w)){r='hn';}
+    var after=parts[ix+1]||'';
+    var nounish=E_NOUNISH[w]&&!(E_SUBJ[prev]||E_HELP[prev]||prev==='to'||prev==='not'||/n't$/.test(prev)||prev==='me'||(start&&(w==='stop'||/^(yourself|me|us|him|her|them)$/.test(k+1<words.length?norm(parts[words[k+1]]):''))));
+    if(E_META[w]||(E_LABEL[w]&&/^\s*:/.test(after))){r='';}
+    else if(/n't$/.test(w)){r='hn';}
     else if(/^(i|you|he|she|it|we|they)'(m|s|re|ll|ve|d)$/.test(w)){r='sh';}
-    else if(E_Q[w]&&(start||(w!=='when'&&/[?؟]/.test(text))))r='q';
+    else if(w==='when'&&!(start&&/^[^.!]*[?؟=]/.test(text.slice(parts.slice(0,ix).join('').length)))){r='l';}
+    else if(E_Q[w]&&(start||/[?؟]/.test(text)))r='q';
     else if(E_NEG[w]||(w==='no'&&/^,/.test(parts[ix+1]||'')))r='n';
-    else if(E_SUBJ[w]){r=(E_VERB[prev]&&w!=='i'&&w!=='he'&&w!=='she'&&w!=='we'&&w!=='they')?'':'s';}
+    else if(E_SUBJ[w]){r=((E_VERB[prev]||/^(for|to|about|with|of|than|as)$/.test(prev))&&(w==='it'||w==='you'))?'':'s';}
     else if(E_HELP[w]){
       /* have / has / had / do فعل رئيسي إن لم يأتِ بعدها فعل */
-      var main=/^(have|has|had|do|does|did)$/.test(w)&&!E_VERB[next]&&!E_SUBJ[next]&&next!=='not'&&next!==''&&!(start&&/\?/.test(text))&&!/^(just|already|never|ever)$/.test(next);
+      var main=/^(have|has|had|do|does|did)$/.test(w)&&!E_VERB[next]&&!E_SUBJ[next]&&next!=='not'&&!(next===''&&!E_SUBJ[prev])&&!(E_SUBJ[prev]&&/^\s*[.\/]/.test(after))&&!(start&&/\?/.test(text))&&!/^(just|already|never|ever)$/.test(next);
       r=main?'v':'h';
     }
-    else if(E_VERB[w]&&!E_DET[prev]&&!/'s$/.test(prev))r='v';
+    else if(E_VERB[w]&&!nounish&&!E_DET[prev]&&!/'s$/.test(prev)&&!(w==='clean'&&/^(is|are|am)$/.test(prev)))r='v';
     else if(E_LINK[w])r='l';
     /* فاعل اسمي في أول الجملة: The cat / Ali / My father قبل الفعل */
     if(start&&!r&&w!=='please'&&!/^\s*,/.test(parts[ix+1]||'')){nounStart=k;}
@@ -75,11 +85,15 @@ function bare(w){return w.replace(/[\u064B-\u0655\u0670]/g,'');}
 /* يلوّن كلمات عربية كاملة فقط، ولا يلوّن دورًا غير موجود في الجملة الإنجليزية. */
 function colorAr(text,used,info){
   var parts=String(text).split(/([\u0621-\u065F\u0670]+)/),out='',first=true;
+  if(/^\s*(خطأ|الصحيح|غير صحيح|ترتيب)/.test(bare(String(text))))return esc(text);
+  var prevAr='';
   for(var i=0;i<parts.length;i++){
     if(!(i%2)){out+=esc(parts[i]);if(/[.؟!]/.test(parts[i]))first=true;continue;}
     var t=parts[i],w=bare(t),r='';
     if(w==='هل'&&used.h&&!used.q)r='h';
-    else if(used.q&&A_Q[w])r='q';
+    else if(w==='أن'&&prevAr==='مع')r=used.l?'l':'';
+    else if(w==='كتب'&&used.v&&!info.books)r='v';
+    else if(used.q&&A_Q[w]&&(w!=='من'||first))r='q';
     else if(used.n&&A_NEG[w])r='n';
     else if(used.s&&A_SUBJ[w])r='s';
     else if(A_HELP[w]&&used.h)r='h';
@@ -87,7 +101,7 @@ function colorAr(text,used,info){
     else if(used.l&&A_LINK[w])r='l';
     else if(first&&info.noun&&used.s)r='s';
     out+=r?span(r,t):esc(t);
-    first=false;
+    first=false;prevAr=w;
   }
   return out;
 }
@@ -96,6 +110,9 @@ function colorAr(text,used,info){
 var PART={'subject':'الفاعل','subject pronoun':'ضمير الفاعل','pronoun':'ضمير','verb':'الفعل','verb 1':'التصريف الأول','v1':'التصريف الأول','verb 2':'التصريف الثاني','v2':'التصريف الثاني','v3':'التصريف الثالث','verb 3':'التصريف الثالث','base verb':'الفعل المجرد','base verb (v1)':'الفعل المجرد','verb-ing':'الفعل + ing','v-ing':'الفعل + ing','ing':'اللاحقة ing','verb-s':'الفعل مع s','s':'اللاحقة s','es':'اللاحقة es','ed':'اللاحقة ed','d':'الحرف d','ied':'اللاحقة ied','yed':'اللاحقة yed','y':'الحرف y','main verb':'الفعل الأساسي','be verb':'فعل الكينونة','correct be verb':'فعل الكينونة المناسب','auxiliary':'الفعل المساعد','modal':'الفعل الناقص','object':'المفعول به','object (often)':'المفعول به (غالبًا)','(object)':'مفعول به (اختياري)','object pronoun':'ضمير المفعول','reflexive pronoun':'ضمير انعكاسي','noun':'اسم','singular noun':'اسم مفرد','plural noun':'اسم جمع','countable plural noun':'اسم جمع معدود','plural countable noun':'اسم جمع معدود','uncountable noun':'اسم غير معدود','singular countable':'مفرد معدود','definite noun':'اسم معرّف','definite':'معرّف','adjective':'صفة','article':'أداة التعريف أو التنكير','preposition':'حرف جر','time':'الوقت','time expression':'ظرف الزمن','place':'مكان','word':'كلمة','rest':'بقية الجملة','the rest':'بقية الجملة','number':'العدد','possessive':'صفة الملكية','demonstrative':'اسم الإشارة','possession':'المملوك','owner':'المالك','the owner':'المالك','thing':'الشيء','the thing':'الشيء','unit':'وحدة القياس','plural unit':'وحدة بصيغة الجمع','sentence':'جملة','reason':'السبب','result':'النتيجة','condition':'الشرط','imperative':'فعل الأمر','name':'الاسم','topic':'الموضوع','main clause':'الجملة الأساسية','yes':'نعم','no':'لا','not':'أداة النفي','if':'إذا','and':'و','or':'أو','of':'ـ (الملكية)','to':'إلى / أن','for':'لأجل / لمدة','about':'عن','also':'أيضًا','too':'أيضًا','so':'لذلك','because':'لأن','although':'مع أن','even if':'حتى لو','when':'عندما / متى','please':'من فضلك','by':'بنفسه','a':'أداة نكرة','an':'أداة نكرة','the':'أداة التعريف','a / an':'أداة نكرة','an / a':'أداة نكرة','a / an / the':'أداة','do / does':'المساعد do / does','did':'المساعد للماضي','will':'سوف',"won't":'لن','won’t':'لن',"didn't":'لم (للماضي)','didn’t':'لم (للماضي)',"doesn't":'لا (للمفرد)',"don't":'لا','don’t be':'لا تكن','be':'كن','is':'يكون','are':'يكونون','am':'أكون','am / is / are':'فعل الكينونة','is / are':'فعل الكينونة','was':'كان','were':'كانوا','was / were':'كان / كانوا','have':'يملك / قد','has':'يملك / قد','had':'كان يملك','have / has':'يملك / قد','must':'يجب','should':'ينبغي','can':'يستطيع','could':'استطاع / هل يمكن','might':'ربما','may i':'هل يمكنني','could you':'هل يمكنك','how many':'كم (للمعدود)','how much':'كم (لغير المعدود)','how':'كيف','what':'ماذا','where':'أين','who':'من','why':'لماذا','who / what':'من / ماذا','wh':'أداة السؤال','wh-word':'أداة السؤال','i':'أنا','you':'أنت','he':'هو','she':'هي','it':'هو / هي','we':'نحن','they':'هم','this':'هذا','that':'ذلك','these':'هؤلاء','those':'أولئك','my':'ـي (لي)','new':'جديد','two':'اثنان','one':'واحد','book':'كتاب','books':'كتب','students':'طلاب','pen':'قلم','the teacher':'المعلم','the cover':'الغلاف','the new book':'الكتاب الجديد','the two new books':'الكتابان الجديدان','ali':'علي','ali’s':'ملك علي','ali’s father':'والد علي','father’s':'ملك الأب','owner’s':'المالك + ’s','’s':'علامة الملكية','hyphen':'شرطة -','tens':'العشرات','units':'الآحاد','consonant':'حرف ساكن','vowel':'حرف علة','remove e':'احذف e','a / e / i / o / u':'حروف العلة','double final consonant':'ضاعف الساكن الأخير'};
 var EXTRA={"sentence sentence":"جملة، ثم جملة","present simple will":"مضارع بسيط، ثم will","i am":"أنا + أكون","he is":"هو يكون","she is":"هي تكون","it is":"هو / هي يكون","you are":"أنت تكون","we are / they are":"نحن / هم + المساعد","b / c / d / f / g ...":"حروف ساكنة","b / c / d / f / g":"حروف ساكنة","s = plural noun":"s فيصير جمعًا","s / x / z / ch / sh":"اسم ينتهي بهذه الحروف","number greater than one":"عدد أكبر من واحد","first owner’s":"المالك الأول","second owner’s":"المالك الثاني","where are":"أين (جمع)","y → ied":"تصير y إلى ied","y → yed":"تبقى y ثم ed","c":"ساكن","v":"علة","c → double final consonant":"ضاعف الحرف الأخير","want / need / like":"يريد / يحتاج / يحب","go / walk / come":"يذهب / يمشي / يأتي","go to":"يذهب إلى","want to":"يريد أن","place → إلى":"المكان → إلى","place = إلى":"المكان = إلى","period of time":"مدة زمنية","talk / read / write":"يتحدث / يقرأ / يكتب","ed / d / ied / doubled consonant":"لاحقة الماضي","person / thing / duration":"شخص / شيء / مدة","object / place / phrase":"مفعول أو مكان أو عبارة","don’t be":"لا تكن","ali / sara / the boys":"علي / سارة / الأولاد","ali and sara":"علي وسارة","do / does / did / will":"فعل مساعد","do":"مساعد المضارع","does":"مساعد المفرد","sentence = عندما":"الجملة = عندما","sentence, sentence":"جملة ، جملة","present simple, will":"مضارع بسيط، ثم will","ie → y":"تصير ie إلى y","am not / isn’t / aren’t":"نفي الكينونة","wasn’t / weren’t":"لم يكن / لم يكونوا","v1 (or v1":"التصريف الأول (أو","s)":"مع s)","v1 · did":"التصريف الأول · Did","v-ing · was / were":"الفعل + ing · كان","don’t have":"لا يملك","doesn’t have":"لا يملك","don't have":"لا يملك","doesn't have":"لا يملك","v3 → present perfect":"التصريف الثالث → المضارع التام","after the verb":"بعد الفعل","don't / doesn't":"لا","don’t / doesn’t":"لا"};
 Object.keys(EXTRA).forEach(function(k){PART[k]=EXTRA[k];});
+var MORE={"present simple": "المضارع البسيط", "verb (present)": "الفعل (مضارع)", "verb 3": "التصريف الثالث", "haven't / hasn't": "لم (مع have / has)", "going to": "سوف / ينوي", "have to": "يلزم أن", "adverb": "الحال", "adverb (adjective ly)": "الحال (صفة + ly)", "er": "اللاحقة er للمقارنة", "est": "اللاحقة est للتفضيل", "than": "من", "ever": "من قبل", "since": "منذ", "how long": "منذ متى", "s": "اللاحقة s", "want": "يريد", "enjoy": "يستمتع بـ", "many": "كثير (للمعدود)", "much": "كثير (لغير المعدود)", "a few": "بعض (للمعدود)", "a little": "قليل (لغير المعدود)", "too": "أيضًا / أكثر من اللازم", "too much": "كثير جدًا (لغير المعدود)", "too many": "كثير جدًا (للمعدود)", "in": "في"};
+Object.keys(MORE).forEach(function(k){PART[k]=MORE[k];});
+PART.S='الفاعل';
 var LABEL={'negative':'النفي','question':'السؤال','affirmative':'الإثبات','past':'الماضي','present':'الحاضر','future':'المستقبل','simple':'البسيط','continuous':'المستمر','statement':'الخبر','command':'الأمر','present simple':'المضارع البسيط','past simple':'الماضي البسيط','past continuous':'الماضي المستمر','english':'الإنجليزية','arabic':'العربية'};
 
 function partAr(t){
@@ -123,6 +140,11 @@ function partAr(t){
 function partRole(t){
   if(/^[AB]$/.test(t)||/^(thing|the thing)$/i.test(t))return 'o';
   var k=norm(t).replace(/[?.,!]/g,'').trim();
+  if(t==='S')return 's';
+  if(/^(present simple|verb \(present\)|verb 3|want|enjoy)$/.test(k))return 'v';
+  if(/^(have \/ has|going to|have to)$/.test(k))return 'h';
+  if(/^(haven't \/ hasn't)$/.test(k))return 'n';
+  if(/^(than|since|in)$/.test(k))return 'l';
   if(/object|reflexive|adjective|noun|article/.test(k)&&!/subject/.test(k))return 'o';
   if(/^(not|n't|don't|doesn't|didn't|won't|don’t|doesn’t|didn’t|won’t|don't \/ doesn't|don’t \/ doesn’t|wasn’t \/ weren’t|am not \/ isn’t \/ aren’t|no)$/.test(k))return 'n';
   if(/^(wh|wh-word|what|where|when|why|how|who|how many|how much|who \/ what)$/.test(k))return 'q';
@@ -132,9 +154,9 @@ function partRole(t){
   if(/^(to|for|about|of|and|or|but|so|because|if|also|too|although|even if|preposition|by)( \/ (to|for|about))*$/.test(k))return 'l';
   return 'o';
 }
-function ruleLine(line,used){
+function ruleLine(line,used,formula){
   var ar=(line.match(/[\u0621-\u064A]/g)||[]).length,en=(line.match(/[A-Za-z]/g)||[]).length;
-  if(line.indexOf('+')>-1&&en>ar){
+  if((formula||line.indexOf('+')>-1)&&en){
     var label='',m=line.match(/^\s*([A-Za-z ]+):\s*(.*)$/),body=line;
     if(m){label=LABEL[norm(m[1]).trim()]||'';body=m[2];}
     var q=/\?\s*$/.test(body);
@@ -166,7 +188,7 @@ function css(){
   });}
   theme('',C);theme('html[data-theme="dark"] ',D);
   var R='#pane-home .gr .gr-card ';
-  out+=R+'.cue-a1-rule.gc-rule{display:flex!important;flex-direction:column;gap:12px;background:transparent!important;border:2px dashed var(--edge,#cbd5e1)!important;padding:14px 10px!important;white-space:normal!important;color:inherit!important}';
+  out+=R+'.cue-a1-rule.gc-rule,'+R+'.gr-rule.gc-rule{display:flex!important;flex-direction:column;gap:12px;background:transparent!important;border:2px dashed var(--edge,#cbd5e1)!important;padding:14px 10px!important;white-space:normal!important;color:inherit!important}';
   out+='.gc-line{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}';
   out+='.gc-formula{display:flex;flex-wrap:wrap;direction:ltr;justify-content:center;align-items:stretch;gap:6px;max-width:100%}';
   out+='.gc-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 10px;border:2px solid;border-radius:14px;line-height:1.35;min-width:58px;max-width:100%}';
@@ -176,6 +198,8 @@ function css(){
   out+='.gc-plus{align-self:center;font-weight:900;opacity:.55}';
   out+='.gc-label{font-size:13px;font-weight:800;opacity:.75}';
   out+='.gc-plain{font-size:18px;font-weight:800;text-align:center;line-height:1.9;color:var(--ink,inherit)}';
+  out+=R+'.gr-box .pr,'+R+'.gr-box .gr-p-en,'+R+'.w-en{color:var(--ink,inherit)!important}';
+  out+=R+'.gc-ex-ar{color:var(--ink,inherit)!important}';
   out+=R+'.gc-ex-ar{font-size:18px!important;line-height:2!important;font-weight:700;padding-top:8px;margin-top:6px!important;border-top:1px dashed var(--edge,#cbd5e1);width:100%}';
   out+='.gc-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}';
   out+='.gc-key{padding:3px 11px;border:1px solid;border-radius:99px;font-size:12.5px;font-weight:800;line-height:1.7}';
@@ -193,6 +217,11 @@ function apply(){
     el.innerHTML=el.textContent.split(/\n|\s*[|]\s*/).filter(function(x){return x.trim();}).map(function(x){return ruleLine(x.trim(),u);}).join('');
     el.classList.add('gc-rule');
   });
+  card.querySelectorAll('.gr-box .gr-rule:not([data-gc])').forEach(function(el){
+    el.dataset.gc='1';changed=true;
+    el.innerHTML=el.textContent.replace('(adjective + ly)','(adjective ly)').split(/\s+,\s+|\s{2}\/\s{2}/).filter(function(x){return x.trim();}).map(function(x){return ruleLine(x.trim(),{},true);}).join('');
+    el.classList.add('gc-rule');
+  });
   card.querySelectorAll('.cue-a1-en,.gr-en,.gr-p-en,.gr-r-en,.gr-phrase-en,.ex-en').forEach(function(en){
     /* ننتظر حتى يضيف سكربت التسلسل زر الصوت */
     if(en.dataset.gc||!en.dataset.cueSay)return;
@@ -204,6 +233,10 @@ function apply(){
     var ar=box.querySelector('.cue-a1-ar,.gr-p-ar,.gr-ar,.gr-p-under');
     if(!ar&&box.nextElementSibling&&box.nextElementSibling.matches('.gr-p-under'))ar=box.nextElementSibling;
     if(ar&&!ar.dataset.gc){ar.dataset.gc='1';ar.innerHTML=colorAr(ar.textContent,u,info);ar.classList.add('gc-ex-ar');}
+  });
+  card.querySelectorAll('.gr-box .pr,.w-en').forEach(function(el){
+    if(el.dataset.gc||el.children.length||!/[A-Za-z]/.test(el.textContent))return;
+    el.dataset.gc='1';changed=true;el.innerHTML=colorEn(el.textContent,{},{});
   });
   if(!changed)return;
   var old=card.querySelector('.gc-legend');if(old)old.remove();
