@@ -422,7 +422,7 @@
     if (!document.getElementById('pane-home') || document.getElementById('cue-grammar-cards-script')) return false;
     var script = document.createElement('script');
     script.id = 'cue-grammar-cards-script';
-    script.src = '/grammar-cards.js?v=20261225-sequence-1';
+    script.src = '/grammar-cards.js?v=20261228-1';
     script.async = true;
     document.head.appendChild(script);
     var seq = document.createElement('script');
@@ -430,6 +430,11 @@
     seq.src = '/english-teacher-sequence.js?v=20261225-14';
     seq.async = true;
     document.head.appendChild(seq);
+    var colors = document.createElement('script');
+    colors.id = 'cue-grammar-colors-script';
+    colors.src = '/grammar-colors.js?v=20261228-1';
+    colors.async = true;
+    document.head.appendChild(colors);
     return true;
   }
   if (loadGrammarCards()) return;
