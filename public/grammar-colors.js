@@ -11,7 +11,7 @@ var E_SUBJ=W('i you he she it we they');
 var E_HELP=W('am is are was were be been do does did will would can could must should may might have has had');
 var E_NEG=W('not never');
 var E_Q=W('what who where when why how which whose whom');
-var E_LINK=W('and or but so because although if then when in on at under behind beside between of to for about with without by from before after near since until unless');
+var E_LINK=W('neither and or but so because although if then when in on at under behind beside between of to for about with without by from before after near since until unless');
 var E_DET=W('a an the my your his her its our their this that these those one two three four five some any new old big small red many much no');
 var E_VERB=W('arrive arrived arrives ate bake bought brush buy buys call called came carried carry carries clean cleaned cleaning cleans close closed come comes coming cook cooked cooking cooks cried cry cries cut dance danced dances dancing decided die dies done drank draw drawing draws drink drinking drinks drive drives driving dying earn eat eaten eating eats enjoy enjoyed enjoys enter find finds finish finished finishes forget forgets get gets give gives go goed goes going gone had has have help helped helping helps hurry hurt introduce keep keeps know knows known learn learned learning learns leave leaves lie lies like liked likes listen listens live lived lives living look looked looks lose lost love loved loves make makes making made meet meets melt melts met mind miss misses move moved moves need needs open opened opening opens pass passed pay pays plan planned plans play played playing plays pray prayed prays problem put puts puting rain rained raining rains read reading reads relax remember remembers rest run runing running runs sat saw say see seen sees shop shopped sing singing sings sit sits sitting sleep sleeping sleeps slept smell smells smile smiles smiling snow snows solve solved speak speaking speaks start started starts stay stayed stop stopped stopping stops studied studies study studying swim swimming swims take takes talk talked talking talks taught teach teaches thank touch travel travelled travelling travels tried tries try trying tying use used uses visit visited visiting visits wait waited waiting waits wake wakes walk walked walking walks want wanted wants wash washed washes washing watch watched watches watching water waters wear wears win wins won work worked working works write writes writing written wrote');
 
@@ -23,6 +23,8 @@ var E_LABEL=W('present past future negative question affirmative statement comma
 function norm(w){return w.toLowerCase().replace(/’/g,"'");}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function span(role,text,used){if(used)used[role]=1;return '<span class="gc gc-'+role+'">'+esc(text)+'</span>';}
+
+var PHRASES=[['would like','v'],['going to','h'],['have to','h'],['has to','h'],['had to','h'],['used to','h'],['even if','l'],['as soon as','l'],['at the moment',''],['right now',''],['a lot of',''],['a few',''],['a little',''],['how much','q'],['how many','q'],['how long','q'],['how often','q'],['how old','q'],['look at','v'],['looks at','v'],['looked at','v'],['looking at','v'],['look after','v'],['looks after','v'],['look for','v'],['looking for','v'],['get up','v'],['gets up','v'],['wake up','v'],['wakes up','v'],['sit down','v'],['turn on','v'],['turn off','v']].map(function(p){return [p[0].split(' '),p[1]];});
 
 /* يلوّن جملة إنجليزية. used تُسجّل الأدوار الموجودة، و info تُسجّل وجود فاعل اسمي. */
 function colorEn(text,used,info){
@@ -47,7 +49,7 @@ function colorEn(text,used,info){
     else if(E_SUBJ[w]){r=((E_VERB[prev]||/^(for|to|about|with|of|than|as)$/.test(prev))&&(w==='it'||w==='you'))?'':'s';}
     else if(E_HELP[w]){
       /* have / has / had / do فعل رئيسي إن لم يأتِ بعدها فعل */
-      var main=/^(have|has|had|do|does|did)$/.test(w)&&!E_VERB[next]&&!E_SUBJ[next]&&next!=='not'&&!(next===''&&!E_SUBJ[prev])&&!(E_SUBJ[prev]&&/^\s*[.\/]/.test(after))&&!(start&&/\?/.test(text))&&!/^(just|already|never|ever)$/.test(next);
+      var main=/^(have|has|had|do|does|did)$/.test(w)&&!E_VERB[next]&&(!E_SUBJ[next]||(E_SUBJ[prev]&&/^(it|you)$/.test(next)))&&next!=='not'&&!(next===''&&!E_SUBJ[prev])&&!(E_SUBJ[prev]&&/^\s*[.\/]/.test(after))&&!(start&&/\?/.test(text))&&!/^(just|already|never|ever)$/.test(next);
       r=main?'v':'h';
     }
     else if(E_VERB[w]&&!nounish&&!E_DET[prev]&&!/'s$/.test(prev)&&!(w==='clean'&&/^(is|are|am)$/.test(prev)))r='v';
@@ -62,11 +64,44 @@ function colorEn(text,used,info){
     if(r==='s'||r==='sh'){subjDone=true;nounStart=null;}
     roles[k]=r;prev=w;start=false;
   });
+  /* «أود أن» معنى واحد: would و like بلون واحد حتى لو فصل بينهما الفاعل */
+  var low=words.map(function(ix){return norm(parts[ix]);});
+  function joined(a,b){for(var x=a;x<b;x++){if(!/^\s+$/.test(parts[words[x]+1]||''))return false;}return true;}
+  var dPart='';
+  low.forEach(function(w,a){
+    if(!/^(would|wouldn't)$/.test(w)&&!/'d$/.test(w))return;
+    for(var b=a+1;b<=a+3&&b<low.length;b++){
+      if(low[b]!=='like'||!joined(a,b))continue;
+      roles[b]='v';
+      if(w==='would')roles[a]='v';
+      else if(/'d$/.test(w))roles[a]='sv';
+      break;
+    }
+  });
+  /* العبارات التي لها معنى واحد تأخذ لونًا واحدًا */
+  var units={};
+  for(i=0;i<low.length;i++){
+    for(var u2=0;u2<PHRASES.length;u2++){
+      var ph=PHRASES[u2][0],len=ph.length,ok=i+len<=low.length;
+      for(var x=0;ok&&x<len;x++)ok=ph[x]===low[i+x];
+      if(!ok||!joined(i,i+len-1))continue;
+      if(PHRASES[u2][0].join(' ')==='going to'&&!(E_VERB[low[i+2]]||low[i+2]==='be'))continue;
+      units[i]=[len,PHRASES[u2][1]];
+      if(PHRASES[u2][1]&&used)used[PHRASES[u2][1]]=1;
+      i+=len-1;break;
+    }
+  }
   var k=0,out='';
   for(i=0;i<parts.length;i++){
     if(!(i%2)){out+=esc(parts[i]);continue;}
+    if(units[k]){
+      var n=units[k][0],ur=units[k][1],txt=parts.slice(i,i+2*n-1).join('');
+      out+=ur?span(ur,txt,used):'<span class="gc-u">'+esc(txt)+'</span>';
+      k+=n;i+=2*n-2;continue;
+    }
     var t=parts[i],r=roles[k++];
-    if(r==='hn'){var m=t.match(/^(.*?)(n['’]t)$/i);out+=span('h',m[1],used)+span('n',m[2],used);}
+    if(r==='sv'){var q=t.search(/['’]/);out+=span('s',t.slice(0,q),used)+span('v',t.slice(q),used);}
+    else if(r==='hn'){var m=t.match(/^(.*?)(n['’]t)$/i);out+=span('h',m[1],used)+span('n',m[2],used);}
     else if(r==='sh'){var a=t.search(/['’]/);out+=span('s',t.slice(0,a),used)+span('h',t.slice(a),used);}
     else out+=r?span(r,t,used):esc(t);
   }
@@ -148,7 +183,7 @@ function partRole(t){
   if(/object|reflexive|adjective|noun|article/.test(k)&&!/subject/.test(k))return 'o';
   if(/^(not|n't|don't|doesn't|didn't|won't|don’t|doesn’t|didn’t|won’t|don't \/ doesn't|don’t \/ doesn’t|wasn’t \/ weren’t|am not \/ isn’t \/ aren’t|no)$/.test(k))return 'n';
   if(/^(wh|wh-word|what|where|when|why|how|who|how many|how much|who \/ what)$/.test(k))return 'q';
-  if(/^(subject|subject pronoun|pronoun|i|you|he|she|it|we|they|ali|ali \/ sara \/ the boys)$/.test(k)||/^((i|you|he|she|it|we|they)( \/ )?)+$/.test(k))return 's';
+  if(/^(subject|subject pronoun|pronoun|i|you|he|she|it|we|they|ali|ali \/ sara \/ the boys)$/.test(k)||/^((i|you|he|she|it|we|they|ali|sara)( \/ )?)+$/.test(k))return 's';
   if(/^(am|is|are|was|were|be|do|does|did|will|have|has|had|can|could|must|should|might|may i|could you|auxiliary|modal|be verb|correct be verb)( \/ (am|is|are|was|were|do|does|did|will|have|has))*$/.test(k))return 'h';
   if(/verb|^v\d|v-ing|imperative|ing$/.test(k))return 'v';
   if(/^(to|for|about|of|and|or|but|so|because|if|also|too|although|even if|preposition|by)( \/ (to|for|about))*$/.test(k))return 'l';
@@ -201,6 +236,14 @@ function css(){
   out+=R+'.gr-box .pr,'+R+'.gr-box .gr-p-en,'+R+'.w-en{color:var(--ink,inherit)!important}';
   out+=R+'.gc-ex-ar{color:var(--ink,inherit)!important}';
   out+=R+'.gc-ex-ar{font-size:18px!important;line-height:2!important;font-weight:700;padding-top:8px;margin-top:6px!important;border-top:1px dashed var(--edge,#cbd5e1);width:100%}';
+  /* المستوى الثاني: الكلمات داخل الشرح العربي بلا ألوان متعارضة مع ألوان الأدوار */
+  var A=R.replace('.gr-card ','.gr-card.gc-a2 ');
+  out+=A+':is(.gr-note,.gr-sdef,.gr-box-d,.gr-box-t,.gr-p-under){color:var(--ink,inherit)!important}';
+  out+=A+':is(.gr-note,.gr-sdef,.gr-box-d,.gr-box-t,.gr-p-under) :is(.pr,.cr,.cb,.cue-hl){color:inherit!important;font-weight:900}';
+  /* إبراز الكلمات لا يغيّر لون الدور */
+  out+=R+'[data-gc] .cue-hl,'+R+'.gc .cue-hl,'+R+'.gc-u .cue-hl{color:inherit!important}';
+  /* ما ليس له دور (مفعول، وقت...) بالأسود، لا بأزرق الفاعل */
+  out+=A+'.gr-p-en,'+A+'.gr-p-en .ck,'+A+'.gr-p-en .gc-u{color:var(--ink,inherit)!important}';
   out+='.gc-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}';
   out+='.gc-key{padding:3px 11px;border:1px solid;border-radius:99px;font-size:12.5px;font-weight:800;line-height:1.7}';
   var s=document.createElement('style');s.id='gc-style';s.textContent=out;document.head.appendChild(s);
@@ -211,20 +254,22 @@ function apply(){
   var i=lessonIndex();if(i<0||i>LAST_A2_LESSON)return;
   var card=pane.querySelector('.gr .gr-card');if(!card)return;
   var used={},changed=false;
+  var a2=i>=33;
+  if(a2)card.classList.add('gc-a2');
   card.querySelectorAll('.cue-a1-rule:not([data-gc])').forEach(function(el){
     el.dataset.gc='1';changed=true;
     var u={};
     el.innerHTML=el.textContent.split(/\n|\s*[|]\s*/).filter(function(x){return x.trim();}).map(function(x){return ruleLine(x.trim(),u);}).join('');
     el.classList.add('gc-rule');
   });
-  card.querySelectorAll('.gr-box .gr-rule:not([data-gc])').forEach(function(el){
+  card.querySelectorAll(a2?'.gr-rule:not([data-gc]):not(.cue-a1-rule)':'.gr-box .gr-rule:not([data-gc])').forEach(function(el){
     el.dataset.gc='1';changed=true;
     el.innerHTML=el.textContent.replace('(adjective + ly)','(adjective ly)').split(/\s+,\s+|\s{2}\/\s{2}/).filter(function(x){return x.trim();}).map(function(x){return ruleLine(x.trim(),{},true);}).join('');
     el.classList.add('gc-rule');
   });
   card.querySelectorAll('.cue-a1-en,.gr-en,.gr-p-en,.gr-r-en,.gr-phrase-en,.ex-en').forEach(function(en){
     /* ننتظر حتى يضيف سكربت التسلسل زر الصوت */
-    if(en.dataset.gc||!en.dataset.cueSay)return;
+    if(en.dataset.gc||!(en.dataset.cueSay||(a2&&en.querySelector('.cr,.cb,.ck,.cue-hl'))))return;
     var text=en.textContent;if(!/[A-Za-z]/.test(text))return;
     en.dataset.gc='1';changed=true;
     var u={},info={};
