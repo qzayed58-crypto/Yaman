@@ -1,7 +1,7 @@
-/* English Teacher — A1 و A2 فقط: تلوين القاعدة حسب دور الكلمة، مع ترجمة صيغة القاعدة. */
+/* English Teacher — A1 وA2 وB1: تلوين القاعدة حسب دور الكلمة، مع ترجمة صيغة القاعدة. */
 (function(){
 'use strict';
-var LAST_A2_LESSON=60;
+var LAST_A2_LESSON=60,B1_FIRST=81,B1_LAST=105;
 function W(s){var o=Object.create(null);s.split(/\s+/).forEach(function(w){if(w)o[w]=1;});return o;}
 
 var NAMES={s:'الفاعل',h:'الفعل المساعد',v:'الفعل',n:'النفي',q:'أداة السؤال',l:'الربط وحرف الجر'};
@@ -20,11 +20,15 @@ var E_NOUNISH=W('water waters watch watches stop rain help');
 var E_META=W('verb verbs noun subject sentence name names ordinary');
 var E_LABEL=W('present past future negative question affirmative statement command simple continuous');
 ['went','answer','stay','let','heat','exercise','blamed','thank','brush'].forEach(function(w){E_VERB[w]=1;});
+'admit admitted advise advised afford agree agreed announced apologise apologised ask asked asks avoid avoided begin began believe break breaks broke broken bring brought build built catch caught complain complained consider continue delayed deny denied depend encourage explain explained fail failed feel feeling felt fill filled find found forget forgot forgotten give gave given grow grown hate hear heard hope hoped hurried imagine invite invited keep kept know knowing known leave left listen lock locked manage married offer offered paid paint painted pick picked practice prefer promise promised refuse refused remember remind reminded repair repaired ring ringing risk save saved say said send sent serve served shout shouted shouting sell sold smoke smoking speak spoke spoken stand stands steal stole stolen suggest switch switches switched switching take takes took taken tell told threaten threatened turn turns turned turning understand understood warn warned wish wishes wished saw seen written wrote gone got'.split(' ').forEach(function(w){E_VERB[w]=1;});
 function norm(w){return w.toLowerCase().replace(/’/g,"'");}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function span(role,text,used){if(used)used[role]=1;return '<span class="gc gc-'+role+'">'+esc(text)+'</span>';}
 
-var PHRASES=[['would like','v'],['going to','h'],['have to','h'],['has to','h'],['had to','h'],['used to','h'],['even if','l'],['as soon as','l'],['at the moment',''],['right now',''],['a lot of',''],['a few',''],['a little',''],['how much','q'],['how many','q'],['how long','q'],['how often','q'],['how old','q'],['look at','v'],['looks at','v'],['looked at','v'],['looking at','v'],['look after','v'],['looks after','v'],['look for','v'],['looking for','v'],['get up','v'],['gets up','v'],['wake up','v'],['wakes up','v'],['sit down','v'],['turn on','v'],['turn off','v']].map(function(p){return [p[0].split(' '),p[1]];});
+var PHRASES=[['would like','v'],['going to','h'],['have to','h'],['has to','h'],['had to','h'],['used to','h'],['get used to','h'],['gets used to','h'],['getting used to','h'],['got used to','h'],['even if','l'],['as soon as','l'],['at the moment',''],['right now',''],['a lot of',''],['a few',''],['a little',''],['how much','q'],['how many','q'],['how long','q'],['how often','q'],['how old','q'],['even though','l'],['because of','l'],['in order to','l'],['so that','l'],['by the time','l'],['in spite of','l'],['as a result','l'],['in addition','l']].map(function(p){return [p[0].split(' '),p[1]];});
+
+var PV=Object.create(null);
+[['look looks looked looking','at after for up'],['get gets got getting','up'],['wake wakes woke waking','up'],['sit sits sat sitting','down'],['stand stands stood standing','up'],['turn turns turned turning','on off'],['switch switches switched switching','on off'],['put puts putting','on off'],['take takes took taken taking','off after'],['pick picks picked picking','up'],['give gives gave given giving','up'],['find finds found finding','out'],['fill fills filled filling','in'],['break breaks broke broken','down'],['carry carries carried carrying','on'],['come comes came coming','back in'],['go goes went going','out']].forEach(function(g){g[0].split(' ').forEach(function(v){PV[v]=W(g[1]);});});
 
 /* يلوّن جملة إنجليزية. used تُسجّل الأدوار الموجودة، و info تُسجّل وجود فاعل اسمي. */
 function colorEn(text,used,info){
@@ -49,7 +53,9 @@ function colorEn(text,used,info){
     else if(E_SUBJ[w]){r=((E_VERB[prev]||/^(for|to|about|with|of|than|as)$/.test(prev))&&(w==='it'||w==='you'))?'':'s';}
     else if(E_HELP[w]){
       /* have / has / had / do فعل رئيسي إن لم يأتِ بعدها فعل */
-      var main=/^(have|has|had|do|does|did)$/.test(w)&&!E_VERB[next]&&(!E_SUBJ[next]||(E_SUBJ[prev]&&/^(it|you)$/.test(next)))&&next!=='not'&&!(next===''&&!E_SUBJ[prev])&&!(E_SUBJ[prev]&&/^\s*[.\/]/.test(after))&&!(start&&/\?/.test(text))&&!/^(just|already|never|ever)$/.test(next);
+      var main=/^(have|has|had|do|does|did)$/.test(w)&&!E_VERB[next]&&!(E_HELP[next]&&/^(have|has|had)$/.test(w))&&(!E_SUBJ[next]||(E_SUBJ[prev]&&/^(it|you)$/.test(next)))&&next!=='not'&&!(next===''&&!E_SUBJ[prev])&&!(E_SUBJ[prev]&&/^\s*[.\/]/.test(after))&&!(start&&/\?/.test(text))&&!/^(just|already|never|ever)$/.test(next);
+      /* Yes, I have / قوائم الضمائر / have + verb 3 : مساعد */
+      if(main&&(E_META[next]||(next===''&&(/\byes,/i.test(text)||/\b(i|he)\s*\/\s*(you|she)\b/i.test(text)))))main=false;
       r=main?'v':'h';
     }
     else if(E_VERB[w]&&!nounish&&!E_DET[prev]&&!/'s$/.test(prev)&&!(w==='clean'&&/^(is|are|am)$/.test(prev)))r='v';
@@ -90,6 +96,14 @@ function colorEn(text,used,info){
       if(PHRASES[u2][1]&&used)used[PHRASES[u2][1]]=1;
       i+=len-1;break;
     }
+  }
+  for(i=0;i<low.length;i++){
+    var set=PV[low[i]];if(!set||units[i])continue;
+    var at=/^(it|them|him|her)$/.test(low[i+1]||'')?i+2:i+1,pt=low[at];
+    if(!pt||!set[pt]||!joined(i,at))continue;
+    /* come in / go out: لا تُدمج إن تبعها اسم مثل in May */
+    if((pt==='in'&&!/^(fill|fills|filled|filling)$/.test(low[i]))&&low[at+1]&&low[at+1]!=='now'&&joined(at,at+1))continue;
+    units[i]=[at-i+1,'v'];if(used)used.v=1;i=at;
   }
   var k=0,out='';
   for(i=0;i<parts.length;i++){
@@ -251,7 +265,7 @@ function css(){
 function lessonIndex(){try{var v=sessionStorage.getItem('cueGrammarLessonIndex');return v===null?-1:Number(v);}catch(e){return -1;}}
 function apply(){
   var pane=document.getElementById('pane-home');if(!pane)return;
-  var i=lessonIndex();if(i<0||i>LAST_A2_LESSON)return;
+  var i=lessonIndex();if(i<0||(i>LAST_A2_LESSON&&(i<B1_FIRST||i>B1_LAST)))return;
   var card=pane.querySelector('.gr .gr-card');if(!card)return;
   var used={},changed=false;
   var a2=i>=33;
