@@ -1,4 +1,4 @@
-/* بطاقتان في أول كل درس من دروس المستويين الأول A1 والثاني A2: شرح بالخطوات، ثم أمثلة أخرى في جدول.
+/* بطاقتان في أول كل درس من دروس المستويات A1 وA2 وB1: شرح بالخطوات، ثم أمثلة أخرى في جدول.
    الترميز في الأمثلة: {s:..} فاعل، {h:..} مساعد، {v:..} فعل، {n:..} نفي، {q:..} سؤال، {l:..} ربط/جر، {o:..} الكلمة المقصودة.
    كل خطوة: [العنوان، المثال، الترجمة] — try: [السؤال، الجواب، الترجمة] — كل صف في الجدول: [خلايا مفصولة بـ | ، الترجمة]. */
 (function () {
@@ -425,6 +425,17 @@ var A2 = {
   cols: 'o:الصفة,o:الظرف,o:مثال', rows: [['quick|quickly|run quickly','يركض بسرعة'],['quiet|quietly|talk quietly','يتكلم بهدوء'],['happy|happily|play happily','يلعب بسعادة'],['good|well|cook well','يطبخ جيدًا'],['late|late|come late','يأتي متأخرًا']] }
 };
 Object.keys(A2).forEach(function (k) { A2[k].keep = true; D[k] = A2[k]; });
+/* المستوى الثالث B1 من grammar-b1-cards.js */
+var B1 = window.CUE_B1 || {};
+Object.keys(B1).forEach(function (k) { B1[k].keep = true; D[k] = B1[k]; });
+
+/* رسم الفكرة: محطات متتابعة على خط */
+function flow(f) {
+  if (!f) return '';
+  return '<div class="ga-flow"><div class="ga-flow-t">' + ar(f[0]) + '</div><ol>' + f[1].map(function (n) {
+    return '<li><span class="ga-when">' + ar(n[0]) + '</span><div class="ga-en" dir="ltr">' + mark(n[1]) + '</div><div class="ga-ar">' + ar(n[2]) + '</div></li>';
+  }).join('') + '</ol></div>';
+}
 
 var ROLE = { s: 'الفاعل', h: 'المساعد', v: 'الفعل', n: 'النفي', q: 'السؤال', l: 'الربط والجر', o: 'البقية' };
 var SPEAKER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
@@ -445,7 +456,7 @@ function english(t) {
 var NOSAY = '<span class="say" hidden></span>';
 
 function stepsCard(d, title) {
-  return '<div class="gr-card ga-card">' + NOSAY + '<h2>' + esc(title) + '</h2><p class="ga-intro">' + ar(d.intro) + '</p>' +
+  return '<div class="gr-card ga-card">' + NOSAY + '<h2>' + esc(title) + '</h2><p class="ga-intro">' + ar(d.intro) + '</p>' + flow(d.flow) +
     d.steps.map(function (s, i) {
       return '<div class="ga-step"><div class="ga-head"><b>' + (i + 1) + '</b><span>' + ar(s[0]) + '</span></div>' + english(s[1]) +
         (s[2] ? '<div class="ga-ar">' + esc(s[2]) + '</div>' : '') + '</div>';
@@ -475,6 +486,15 @@ function css() {
   var out = '.gr .gr-card.ga-card{display:flex;flex-direction:column;gap:12px}' +
     '.ga-card .ga-intro{margin:0;font-size:17px;line-height:1.9}' +
     '.ga-step,.ga-try{border:1px solid var(--edge,#d8e2ef);border-radius:16px;padding:12px 14px}' +
+    '.ga-flow{border-radius:18px;padding:12px 14px;background:rgba(8,107,237,.07)}' +
+    '.ga-flow-t{font-weight:900;font-size:14px;color:var(--brand,#086bed);margin-bottom:8px}' +
+    '.gr .ga-flow ol{list-style:none;margin:0;padding:0}' +
+    '.gr .ga-flow li{position:relative;margin:0;padding:0 26px 14px 0}' +
+    '.ga-flow li:last-child{padding-bottom:0}' +
+    '.ga-flow li::before{content:"";position:absolute;right:2px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--brand,#086bed)}' +
+    '.ga-flow li:not(:last-child)::after{content:"";position:absolute;right:7px;top:23px;bottom:-2px;width:3px;border-radius:3px;background:var(--brand,#086bed);opacity:.3}' +
+    '.ga-when{display:block;font-size:13px;font-weight:800;opacity:.75}' +
+    '.gr .ga-flow .ga-en{font-size:18px}.ga-flow .ga-ar{font-size:14.5px}' +
     '.ga-head{display:flex;gap:8px;align-items:flex-start;font-weight:800;font-size:15.5px;line-height:1.7;margin-bottom:6px}' +
     '.ga-head b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--brand,#086bed);color:#fff}' +
     '.ga-line{display:flex;align-items:center;justify-content:space-between;gap:8px;direction:ltr}' +
@@ -508,7 +528,7 @@ window.cueA1Cards = function (lessons) {
   css();
   Object.keys(D).forEach(function (key) {
     var lesson = lessons[key], d = D[key];
-    if (!lesson || (lesson.lvl || 0) > 1 || !lesson.cards.length) return;
+    if (!lesson || (lesson.lvl || 0) > 2 || !lesson.cards.length) return;
     var render = lesson.card, original = lesson.cards, rest = lesson.cards.slice(d.keep ? 0 : 1);
     lesson.cards = [{ ga: 'steps' }, { ga: 'table' }].concat(rest);
     lesson.card = function (c) {
