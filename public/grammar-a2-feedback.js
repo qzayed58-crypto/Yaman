@@ -42,6 +42,12 @@ var extra = {
   PLS: ['please', 'للتأدّب', 'تجعل الطلب لطيفًا', 'o'],
   END: ['Word ending', 'نهاية الكلمة', 'تضاف إلى آخر الكلمة', 'n']
 };
+/* المستوى الثالث B1 */
+extra.USED = ['used to', 'عادة أو حالة في الماضي', 'انتهت الآن، وبعدها الفعل بأصله', 'h'];
+extra.BUT = ['used to', 'معتاد على', 'مع be أو get، وبعدها اسم أو verb + ing', 'h'];
+extra.BEEN = ['been', 'التصريف الثالث من be', 'يأتي بعد have / has / had', 'h'];
+extra.BEING = ['being', 'be مع ing', 'في المبني للمجهول المستمر', 'h'];
+extra.PV = ['Past participle (V3)', 'التصريف الثالث', 'بعد be: مبني للمجهول', 'v'];
 Object.keys(extra).forEach(function (k) { L.TERM[k] = extra[k]; });
 
 var PRON = set('i you he she it we they');
@@ -72,13 +78,14 @@ var CMP = set('better bigger cheaper colder easier faster happier older smaller 
 var SUP = set('best biggest happiest oldest tallest youngest worst fastest smallest');
 /* أفعال: الأصل ثم الماضي ثم التصريف الثالث */
 var VLIST = 'arrive arrived arrived|mix mixed mixed|touch touched touched|answer answered answered|ask asked asked|bake baked baked|be was been|blame blamed blamed|brush brushed brushed|buy bought bought|call called called|clean cleaned cleaned|close closed closed|come came come|cook cooked cooked|cut cut cut|decide decided decided|do did done|draw drew drawn|drink drank drunk|drive drove driven|eat ate eaten|enjoy enjoyed enjoyed|find found found|finish finished finished|fix fixed fixed|forget forgot forgotten|get got got|go went gone|have had had|hear heard heard|heat heated heated|help helped helped|hope hoped hoped|hurry hurried hurried|hurt hurt hurt|introduce introduced introduced|keep kept kept|knock knocked knocked|know knew known|learn learned learned|leave left left|let let let|like liked liked|listen listened listened|live lived lived|look looked looked|lose lost lost|make made made|meet met met|melt melted melted|mind minded minded|miss missed missed|need needed needed|open opened opened|park parked parked|pass passed passed|pay paid paid|plan planned planned|play played played|pray prayed prayed|rain rained rained|read read read|remember remembered remembered|rest rested rested|run ran run|see saw seen|sell sold sold|sing sang sung|sit sat sat|sleep slept slept|smell smelled smelled|smoke smoked smoked|solve solved solved|speak spoke spoken|stay stayed stayed|stop stopped stopped|study studied studied|swim swam swum|take took taken|talk talked talked|teach taught taught|thank thanked thanked|travel traveled travelled|try tried tried|use used used|visit visited visited|wait waited waited|wake woke woken|walk walked walked|want wanted wanted|wash washed washed|wear wore worn|win won won|work worked worked|write wrote written';
+VLIST += '|admit admitted admitted|advise advised advised|afford afforded afforded|agree agreed agreed|announce announced announced|apologise apologised apologised|avoid avoided avoided|begin began begun|break broke broken|bring brought brought|build built built|cancel cancelled cancelled|catch caught caught|complain complained complained|consider considered considered|continue continued continued|cry cried cried|decide decided decided|deliver delivered delivered|deny denied denied|depend depended depended|discover discovered discovered|encourage encouraged encouraged|explain explained explained|fail failed failed|feel felt felt|fill filled filled|find found found|fly flew flown|forget forgot forgotten|give gave given|grow grew grown|happen happened happened|hear heard heard|hope hoped hoped|hurry hurried hurried|imagine imagined imagined|invent invented invented|invite invited invited|keep kept kept|know knew known|leave left left|listen listened listened|live lived lived|lock locked locked|make made made|manage managed managed|meet met met|offer offered offered|paint painted painted|pay paid paid|pick picked picked|practice practiced practiced|promise promised promised|rain rained rained|refuse refused refused|remember remembered remembered|remind reminded reminded|repair repaired repaired|risk risked risked|save saved saved|say said said|see saw seen|sell sold sold|send sent sent|serve served served|shout shouted shouted|sleep slept slept|speak spoke spoken|steal stole stolen|suggest suggested suggested|switch switched switched|take took taken|tell told told|think thought thought|threaten threatened threatened|train trained trained|try tried tried|turn turned turned|understand understood understood|wake woke woken|warn warned warned|win won won|wish wished wished|write wrote written';
 var V = {};
 VLIST.split('|').forEach(function (g) {
   var f = g.split(' '), b = f[0];
   (V[b] = V[b] || {}).V1 = 1; (V[f[1]] = V[f[1]] || {}).V2 = 1; (V[f[2]] = V[f[2]] || {}).V3 = 1;
   var s = /(s|sh|ch|o|x|z)$/.test(b) ? b + 'es' : /[^aeiou]y$/.test(b) ? b.slice(0, -1) + 'ies' : b + 's';
   (V[s] = V[s] || {}).Vs = 1;
-  var ing = /ie$/.test(b) ? b.slice(0, -2) + 'ying' : /[^e]e$/.test(b) ? b.slice(0, -1) + 'ing' : /^(run|sit|swim|stop|plan|cut|get|win)$/.test(b) ? b + b.slice(-1) + 'ing' : b + 'ing';
+  var ing = /ie$/.test(b) ? b.slice(0, -2) + 'ying' : /[^e]e$/.test(b) ? b.slice(0, -1) + 'ing' : /^(run|sit|swim|stop|plan|cut|get|win|forget|begin|admit|put)$/.test(b) ? b + b.slice(-1) + 'ing' : b + 'ing';
   (V[ing] = V[ing] || {}).G = 1;
 });
 V.has = { Vs: 1 }; V.does = { Vs: 1 };
@@ -157,9 +164,15 @@ function analyze(sentence) {
     if (st.start) st.q = isQ(i);
     var nx = lw[i + 1] || '', pv = lw[i - 1] || '';
     if ((st.verb || (st.subj && ADJ[pv])) && (/^(i|he|she|we|they)$/.test(x) || ((x === 'you' || x === 'it') && (BE[nx] || MD[nx] || WILL[nx] || DO[nx])))) { st.subj = false; st.verb = null; st.aux = null; }
-    if (x === 'that' && !st.start && i > 0 && nounish(i - 1) && !DET[nx] && (isVerbForm(i + 1) || PRON[nx])) { push('REL', w[i]); st.verb = null; st.aux = null; st.subj = !PRON[nx]; i++; continue; }
+    if (x === 'that' && !st.start && i > 0 && nounish(i - 1) && !DET[nx] && (isVerbForm(i + 1) || PRON[nx] || (/^[A-Z]/.test(w[i + 1] || '') && isVerbForm(i + 2)))) { push('REL', w[i]); st.verb = null; st.aux = null; st.subj = !(PRON[nx] || /^[A-Z]/.test(w[i + 1] || '')); i++; continue; }
     var te = timeEnd(i);
     if (te) { push('TM', w.slice(i, te).join(' ')); i = te; continue; }
+    if ((x === 'used' || x === 'use') && nx === 'to') {
+      var accustomed = st.aux === 'BE' || /^(get|gets|getting|got)$/.test(pv);
+      push(accustomed ? 'BUT' : 'USED', w[i] + ' ' + w[i + 1]); st.aux = accustomed ? null : 'MD'; st.verb = accustomed ? 'BE' : null; i += 2; continue;
+    }
+    if (x === 'been' || x === 'being') { push(x === 'been' ? 'BEEN' : 'BEING', w[i]); st.aux = 'BE'; st.verb = null; i++; continue; }
+    if (x === 'that' && /^(said|told|me|him|her|knew|know|think|thought|admitted|explained|complained|warned)$/.test(pv) && (PRON[nx] || DET[nx] || /^[A-Z]/.test(w[i + 1] || ''))) { push('L', w[i]); st.verb = null; st.aux = null; st.subj = false; st.start = true; st.q = false; i++; continue; }
     if (x === 'please') { push('PLS', w[i]); st.start = true; i++; continue; }
     if (x === 'yes' || (x === 'no' && st.start && /^[,.]$/.test(nx))) { push('Y', w[i]); i++; continue; }
     if ((x === 'so' || x === 'neither') && st.start && (BE[nx] || DO[nx] || HAVE[nx] || MD[nx] || WILL[nx])) {
@@ -237,7 +250,7 @@ function analyze(sentence) {
       var kind;
       if ((st.aux === 'HV') && v.V3) kind = 'V3';
       else if (v.G) kind = 'G';
-      else if (st.aux === 'BE' && v.V3 && !v.V1) kind = 'V3';
+      else if (st.aux === 'BE' && v.V3 && !v.V1) kind = 'PV';
       else if (st.aux === 'BE' && x === 'fixed') kind = 'V3';
       else if (st.aux || (v.V1 && (st.start || st.q))) kind = 'V1';
       else if (v.Vs) kind = 'Vs';
@@ -261,6 +274,8 @@ var SINGLE = { ing: 'END', ier: 'END', ily: 'END', ly: 'END', er: 'END', est: 'E
 function single(word, q) {
   var x = lower(word), v = V[x];
   if (SINGLE[x]) return SINGLE[x];
+  if (x === 'been') return 'BEEN'; if (x === 'being') return 'BEING';
+  if (x === 'used') return /معتاد|يعتاد|be used|get used/.test(L.text(q.html) + L.text(q.exp || q.info)) ? 'BUT' : 'USED';
   if (RFL[x]) return 'RFL'; if (IND[x]) return 'IND'; if (POSSP[x]) return 'PSP';
   if (CMP[x]) return 'CMP'; if (SUP[x]) return 'SUP';
   if (DET[x]) return 'art'; if (x === 'than') return 'THAN'; if (x === 'not' || x === 'no') return 'neg';
@@ -287,7 +302,7 @@ function pick(q) {
   var shown = L.prs(q.html).filter(L.isEnglish), expRaw = String(q.exp || q.info || ''), exp = L.prs(expRaw).filter(L.isEnglish);
   var bad = {};
   (L.text(expRaw).match(/لا (?:نقول|يصح)\s+[A-Za-z][A-Za-z' ]*/g) || []).forEach(function (m) { bad[m.replace(/^\S+ \S+\s+/, '').trim().toLowerCase()] = 1; });
-  function longest(list) { return list.filter(function (s) { return s.indexOf('___') < 0 && s.indexOf('/') < 0 && !bad[s.replace(/[.?!]+$/, '').trim().toLowerCase()]; }).sort(function (x, y) { return L.words(y).length - L.words(x).length; })[0]; }
+  function longest(list) { return list.filter(function (s) { return !/\bverb\b|\bsubject\b/i.test(s) && s.indexOf('___') < 0 && s.indexOf('/') < 0 && !bad[s.replace(/[.?!]+$/, '').trim().toLowerCase()]; }).sort(function (x, y) { return L.words(y).length - L.words(x).length; })[0]; }
   if (a === 'صح') { var s1 = longest(shown), e1 = longest(exp); return { s: (s1 && L.words(s1).length > 2 ? s1 : e1 && L.words(e1).length > 2 ? e1 : s1 || e1) || (/المضارع التام/.test(L.text(q.html)) ? 'I have lost my key.' : '') }; }
   if (a === 'خطأ') {
     var wrong = shown.map(function (s) { return s.toLowerCase().replace(/[.?!]+$/, '').trim(); });

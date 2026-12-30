@@ -5618,7 +5618,7 @@ body:not(.tabs-on) #pane-home.cue-c1-native .gr{ min-height: calc(100dvh - 2.5re
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <div id="layer"></div>
 
-<script src="/grammar-b1-cards.js?v=20261229-1"></script><script src="/grammar-a1-cards.js?v=20261229-1"></script><script src="/grammar-a1-feedback.js?v=20261228-6"></script><script src="/grammar-a2-feedback.js?v=20261228-1"></script><script>/* CUE_MAIN_RELIABILITY_V1 */
+<script src="/grammar-b1-cards.js?v=20261229-1"></script><script src="/grammar-a1-cards.js?v=20261229-1"></script><script src="/grammar-a1-feedback.js?v=20261228-6"></script><script src="/grammar-a2-feedback.js?v=20261230-1"></script><script>/* CUE_MAIN_RELIABILITY_V1 */
 
 document.documentElement.setAttribute('dir', 'rtl');
 document.documentElement.setAttribute('lang', 'ar');
@@ -115460,8 +115460,8 @@ function viewList() {
             const right = st.right;
             const nextTxt = st.qi === n - 1 ? 'عرض النتيجة' : 'التالي';
             sheet = '<div class="gr-sheet ' + (right ? 'ok' : 'bad') + '" role="status" aria-live="polite"><div class="gr-sheet-in">' +
-                '<div class="gr-sh-t">' + ((L().lvl || 0) <= 1 ? (right ? 'جوابك صحيح ✓' : 'جوابك خطأ ✗') : (right ? 'إجابتك صحيحة ✓' : 'إجابتك خاطئة ✗')) + '</div>' +
-                '<div class="gr-sh-box">' + ((L().lvl || 0) === 0 && window.cueQuizRule ? window.cueQuizRule(q) : (L().lvl || 0) === 1 && window.cueQuizRuleA2 ? window.cueQuizRuleA2(q) : '') + (right ? '' : (function () { const ns = mistakeNotes(q); return ns.length ? '<div class="gr-sh-m"><b>أين أخطأت؟</b>' + ns.map((m) => '<p>' + m + '</p>').join('') + '</div>' : ''; })()) + '<div class="gr-sh-e">' + String(q.exp || q.info).replace(/^\s*خطأ\s*[؛:،.]\s*/, 'لماذا؟ ') + (q.ordered && !right ? '<br>إجابتك: <span dir="ltr">' + st.sel.map(esc).join(' ') + '</span>' : '') + '</div></div>' +
+                '<div class="gr-sh-t">' + ((L().lvl || 0) <= 2 ? (right ? 'جوابك صحيح ✓' : 'جوابك خطأ ✗') : (right ? 'إجابتك صحيحة ✓' : 'إجابتك خاطئة ✗')) + '</div>' +
+                '<div class="gr-sh-box">' + ((L().lvl || 0) === 0 && window.cueQuizRule ? window.cueQuizRule(q) : ((L().lvl || 0) === 1 || (L().lvl || 0) === 2) && window.cueQuizRuleA2 ? window.cueQuizRuleA2(q) : '') + (right ? '' : (function () { const ns = mistakeNotes(q); return ns.length ? '<div class="gr-sh-m"><b>أين أخطأت؟</b>' + ns.map((m) => '<p>' + m + '</p>').join('') + '</div>' : ''; })()) + '<div class="gr-sh-e">' + String(q.exp || q.info).replace(/^\s*خطأ\s*[؛:،.]\s*/, 'لماذا؟ ') + (q.ordered && !right ? '<br>إجابتك: <span dir="ltr">' + st.sel.map(esc).join(' ') + '</span>' : '') + '</div></div>' +
                 '<button type="button" class="gr-btn gr-go" data-act="qnext">' + nextTxt + '</button>' +
                 '</div></div>';
         }
