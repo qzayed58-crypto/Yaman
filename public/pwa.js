@@ -432,7 +432,7 @@
     document.head.appendChild(seq);
     var colors = document.createElement('script');
     colors.id = 'cue-grammar-colors-script';
-    colors.src = '/grammar-colors.js?v=20261229-1';
+    colors.src = '/grammar-colors.js?v=20261230-1';
     colors.async = true;
     document.head.appendChild(colors);
     return true;
