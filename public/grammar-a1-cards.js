@@ -430,6 +430,37 @@ var B1 = window.CUE_B1 || {};
 Object.keys(B1).forEach(function (k) { B1[k].keep = true; D[k] = B1[k]; });
 
 /* رسم الفكرة: محطات متتابعة على خط */
+/* معنى كل زمن وترجمته، يظهر في أول بطاقة من دروس الأزمنة */
+var MEAN = {
+20: ['المضارع البسيط: عادة تتكرر أو حقيقة ثابتة. لا يعني أن الشيء يحدث الآن وأنا أتكلم.', 'بالفعل المضارع: I play = ألعب (عادةً).'],
+26: ['المضارع البسيط المنفي: هذا الشيء ليس من عادتي، أو ليس حقيقة.', 'بـ «لا»: I don’t smoke = لا أدخّن.'],
+27: ['السؤال في المضارع البسيط: نسأل عن عادة أو حقيقة، لا عن شيء يحدث الآن.', 'بـ «هل»: Do you swim? = هل تسبح؟'],
+28: ['الماضي البسيط: شيء حدث وانتهى في وقت مضى، وغالبًا نعرف متى (yesterday).', 'بالفعل الماضي: I played = لعبتُ.'],
+29: ['نفي الماضي وسؤاله: نتكلم عن شيء في وقت مضى وانتهى.', 'النفي بـ «لم»: I didn’t go = لم أذهب. والسؤال بـ «هل».'],
+35: ['المستقبل بـ will: شيء لم يحدث بعد. قرار لحظة الكلام، أو توقّع، أو وعد.', 'بـ «سـ» أو «سوف»: I will help = سأساعد.'],
+37: ['الماضي من am / is / are: حال كانت في وقت مضى.', 'بـ «كان»: I was tired = كنت متعبًا.'],
+39: ['المضارع المستمر: الشيء يحدث الآن، وقت الكلام، ولم ينتهِ بعد.', 'بالمضارع مع «الآن»: I am reading = أنا أقرأ الآن.'],
+40: ['الماضي المستمر: شيء كان يحدث في لحظة معيّنة من الماضي، وكان مستمرًا وقتها.', 'بـ «كان + مضارع»: I was reading = كنت أقرأ.'],
+41: ['السؤال في المستمر: am / is / are لما يحدث الآن، وwas / were لما كان يحدث وقتها.', 'Are you reading? = هل تقرأ الآن؟ و Were you reading? = هل كنت تقرأ؟'],
+42: ['البسيط للعادة أو للحدث المنتهي، والمستمر لشيء كان أو ما زال في أثناء حدوثه.', 'I read = أقرأ (عادةً)، أما I am reading = أقرأ الآن.'],
+48: ['المضارع التام: شيء سبق أن عملته أو حدث، ولا نحدد متى، وله صلة بالوقت الحالي.', 'غالبًا بـ «لقد» أو «قد»: I have seen it = لقد رأيته.'],
+49: ['مع since وfor: حالة بدأت في الماضي وما زالت مستمرة حتى وقت الكلام.', 'بالمضارع مع «منذ»: I have lived here for a year = أسكن هنا منذ سنة.'],
+50: ['الماضي البسيط: حدث انتهى في وقت محدد. المضارع التام: حدث سبق، دون تحديد وقته، وأثره يهمنا الآن.', 'I ate at two = أكلت في الثانية. I have eaten = لقد أكلت.'],
+51: ['المستقبل بـ going to: شيء لم يحدث بعد، لكني نويته من قبل أو أرى علامته الآن.', 'بـ «سـ» أو «أنوي أن»: I am going to travel = سأسافر / أنوي السفر.'],
+81: ['المضارع التام المستمر: الشيء بدأ في الماضي، وما زال مستمرًا حتى الآن، وقت الكلام.', 'غالبًا بالمضارع مع «منذ»: I have been waiting for an hour = أنتظر منذ ساعة.'],
+82: ['الماضي التام: شيء حدث وانتهى قبل حدث آخر في الماضي.', 'غالبًا بـ «كان قد»: I had left = كنت قد غادرت.'],
+83: ['الماضي التام المستمر: شيء بدأ قبل لحظة في الماضي، وظلّ مستمرًا حتى تلك اللحظة.', 'غالبًا بـ «كان + مضارع + منذ»: I had been waiting for an hour = كنت أنتظر منذ ساعة.'],
+86: ['المستقبل المستمر: شيء سيكون مستمرًا في وقت قادم. المستقبل التام: شيء سيكون قد اكتمل قبل وقت قادم.', 'I will be working = سأكون أعمل. I will have finished = سأكون قد انتهيت.'],
+};
+Object.keys(MEAN).forEach(function (k) { if (D[k]) D[k].mean = MEAN[k]; });
+/* مقدمات هذه الدروس تكرر المعنى نفسه فنحذفها */
+[39, 40, 81, 82, 83].forEach(function (k) { if (D[k]) D[k].intro = ''; });
+
+function mean(m) {
+  if (!m) return '';
+  return '<div class="ga-mean"><strong>معنى الزمن</strong><p>' + ar(m[0]) + '</p><strong>في العربية</strong><p>' + ar(m[1]).replace(/(: |\. |، أما | و )(?=<bdi)/g, '$1<br>').replace(/ = /g, '<br>') + '</p></div>';
+}
+
 function flow(f) {
   if (!f) return '';
   return '<div class="ga-flow"><div class="ga-flow-t">' + ar(f[0]) + '</div><ol>' + f[1].map(function (n) {
@@ -456,7 +487,7 @@ function english(t) {
 var NOSAY = '<span class="say" hidden></span>';
 
 function stepsCard(d, title) {
-  return '<div class="gr-card ga-card">' + NOSAY + '<h2>' + esc(title) + '</h2><p class="ga-intro">' + ar(d.intro) + '</p>' + flow(d.flow) +
+  return '<div class="gr-card ga-card">' + NOSAY + '<h2>' + esc(title) + '</h2>' + (d.intro ? '<p class="ga-intro">' + ar(d.intro) + '</p>' : '') + mean(d.mean) + flow(d.flow) +
     d.steps.map(function (s, i) {
       return '<div class="ga-step"><div class="ga-head"><b>' + (i + 1) + '</b><span>' + ar(s[0]) + '</span></div>' + english(s[1]) +
         (s[2] ? '<div class="ga-ar">' + esc(s[2]) + '</div>' : '') + '</div>';
@@ -486,6 +517,9 @@ function css() {
   var out = '.gr .gr-card.ga-card{display:flex;flex-direction:column;gap:12px}' +
     '.ga-card .ga-intro{margin:0;font-size:17px;line-height:1.9}' +
     '.ga-step,.ga-try{border:1px solid var(--edge,#d8e2ef);border-radius:16px;padding:12px 14px}' +
+    '.ga-mean{border-radius:18px;padding:12px 14px;border:2px solid var(--brand,#086bed)}' +
+    '.ga-mean strong{display:block;font-size:14px;font-weight:900;color:var(--brand,#086bed)}' +
+    '.gr .ga-mean p{margin:2px 0 8px;font-size:16px;line-height:1.9}.gr .ga-mean p:last-child{margin-bottom:0}' +
     '.ga-flow{border-radius:18px;padding:12px 14px;background:rgba(8,107,237,.07)}' +
     '.ga-flow-t{font-weight:900;font-size:14px;color:var(--brand,#086bed);margin-bottom:8px}' +
     '.gr .ga-flow ol{list-style:none;margin:0;padding:0}' +
