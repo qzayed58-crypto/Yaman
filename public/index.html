@@ -119751,6 +119751,9 @@ function viewList() {
 </script>
 <script id="cue-home-essentials-navigation-v1">(function(){document.addEventListener('click',function(event){if(!event.target.closest('[data-cue-essentials]'))return;if(typeof window.__cueNavigate!=='function')return;window.__cueNavigate('pron');var frame=document.querySelector('#pane-pron iframe');var back=frame&&frame.contentDocument&&frame.contentDocument.querySelector('[data-phonics-mode="hub"]');if(back)back.click();});})();</script><script defer src="/arabic-letters/feature.js"></script><script defer src="/arabic-letters/forms.js"></script>
 <style id="cue-wide-lessons">
+/* مهما كان ترتيب التحميل: إذا وُجد زر الموقع الأصلي يختفي الزر المضاف */
+#pane-home .gr-erow:has(.say:not(.cue-say-btn)) .cue-say-btn,
+#pane-home .cue-a1-example:has(.say:not(.cue-say-btn)) .cue-say-btn{display:none!important}
 /* توسيع بطاقات الدرس على الهاتف: هامش أمان صغير فقط */
 @media (max-width:640px){
   html body:has(#pane-home .gr-card){padding-left:max(6px,env(safe-area-inset-left))!important;padding-right:max(6px,env(safe-area-inset-right))!important}
