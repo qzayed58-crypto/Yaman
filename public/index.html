@@ -5618,6 +5618,7 @@ body:not(.tabs-on) #pane-home.cue-c1-native .gr{ min-height: calc(100dvh - 2.5re
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <div id="layer"></div>
 
+<script src="/grammar-typing.js?v=20261231-1"></script>
 <script src="/grammar-meanings.js?v=20261231-2"></script>
 <script src="/grammar-b1-cards.js?v=20261229-1"></script><script src="/grammar-a1-cards.js?v=20261231-3"></script><script src="/grammar-a1-feedback.js?v=20261228-6"></script><script src="/grammar-a2-feedback.js?v=20261230-1"></script><script>/* CUE_MAIN_RELIABILITY_V1 */
 
@@ -115427,13 +115428,16 @@ function viewList() {
             const idx = []; st.qs.forEach((q, i) => { if (q.multi && q.ordered) idx.push(i); });
             shuffle(idx).slice(0, Math.ceil(idx.length / 2)).forEach((i) => { st.qs[i].strict = true; });
         }
+        if (window.cueQuizMix) st.qs = window.cueQuizMix(st.qs, L());
         st.shake = false; st.qi = 0; st.score = 0; st.picked = null; st.sel = []; st.right = false; viewQuiz(); }
 
     function viewQuiz(keep) {
         st.view = 'quiz';
         const q = st.qs[st.qi], done = st.picked !== null, n = st.qs.length;
         let opts;
-        if (q.multi) {
+        if (q.type === 'type') {
+            opts = window.cueType.view(q, done);
+        } else if (q.multi) {
             const need = q.correct.length;
             const slots = [];
             for (let i = 0; i < need; i++) {
@@ -115462,7 +115466,7 @@ function viewList() {
             const nextTxt = st.qi === n - 1 ? 'عرض النتيجة' : 'التالي';
             sheet = '<div class="gr-sheet ' + (right ? 'ok' : 'bad') + '" role="status" aria-live="polite"><div class="gr-sheet-in">' +
                 '<div class="gr-sh-t">' + ((L().lvl || 0) <= 2 ? (right ? 'جوابك صحيح ✓' : 'جوابك خطأ ✗') : (right ? 'إجابتك صحيحة ✓' : 'إجابتك خاطئة ✗')) + '</div>' +
-                '<div class="gr-sh-box">' + ((L().lvl || 0) === 0 && window.cueQuizRule ? window.cueQuizRule(q) : ((L().lvl || 0) === 1 || (L().lvl || 0) === 2) && window.cueQuizRuleA2 ? window.cueQuizRuleA2(q) : '') + (right ? '' : (function () { const ns = mistakeNotes(q); return ns.length ? '<div class="gr-sh-m"><b>أين أخطأت؟</b>' + ns.map((m) => '<p>' + m + '</p>').join('') + '</div>' : ''; })()) + '<div class="gr-sh-e">' + String(q.exp || q.info).replace(/^\s*خطأ\s*[؛:،.]\s*/, 'لماذا؟ ') + (q.ordered && !right ? '<br>إجابتك: <span dir="ltr">' + st.sel.map(esc).join(' ') + '</span>' : '') + '</div></div>' +
+                '<div class="gr-sh-box">' + (q.type === 'type' ? '<p class="gr-sh-e">' + window.cueType.note(q) + '</p></div>' : ((L().lvl || 0) === 0 && window.cueQuizRule ? window.cueQuizRule(q) : ((L().lvl || 0) === 1 || (L().lvl || 0) === 2) && window.cueQuizRuleA2 ? window.cueQuizRuleA2(q) : '') + (right ? '' : (function () { const ns = mistakeNotes(q); return ns.length ? '<div class="gr-sh-m"><b>أين أخطأت؟</b>' + ns.map((m) => '<p>' + m + '</p>').join('') + '</div>' : ''; })()) + '<div class="gr-sh-e">' + String(q.exp || q.info).replace(/^\s*خطأ\s*[؛:،.]\s*/, 'لماذا؟ ') + (q.ordered && !right ? '<br>إجابتك: <span dir="ltr">' + st.sel.map(esc).join(' ') + '</span>' : '') + '</div></div>') +
                 '<button type="button" class="gr-btn gr-go" data-act="qnext">' + nextTxt + '</button>' +
                 '</div></div>';
         }
@@ -115553,6 +115557,13 @@ function viewList() {
             st.shake = false;
             const en = b.dataset.en, k = st.sel.indexOf(en);
             if (k >= 0) st.sel.splice(k, 1); else if (st.sel.length < st.qs[st.qi].correct.length) st.sel.push(en);
+            viewQuiz(true);
+        }
+        else if (a === 'tcheck') {
+            if (st.picked !== null) return;
+            st.right = window.cueType.check(st.qs[st.qi]);
+            st.picked = -1;
+            if (st.right) st.score++;
             viewQuiz(true);
         }
         else if (a === 'confirm') {
