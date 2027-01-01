@@ -41,8 +41,35 @@
         var t = sentence(en.textContent), a = en.parentNode.querySelector('.gr-p-ar');
         if (t) out.push({ t: t, ar: a ? a.textContent.replace(/\s+/g, ' ').trim() : '' });
       });
+      function add(en, a) {
+        var t = sentence(en), x = a ? a.textContent.replace(/\s+/g, ' ').trim() : '';
+        if (t && AR.test(x)) out.push({ t: t, ar: x });
+      }
+      d.querySelectorAll('.ga-table tbody').forEach(function (body) {
+        var cells = body.querySelectorAll('tr:first-child td');
+        add(Array.prototype.map.call(cells, function (td) { return td.textContent.trim(); }).join(' '), body.querySelector('.ga-tr'));
+      });
+      d.querySelectorAll('.ga-step,.ga-flow li').forEach(function (box) {
+        var en = box.querySelector('.ga-en'), a = box.querySelector('.ga-ar');
+        if (en && a) add(en.textContent, a);
+      });
     });
     return out;
+  }
+
+  function isOrd(q) { return !!(q.multi && q.ordered && !q.pron && !q.post); }
+
+  /* كلمات الجملة لا تتكرر، لأن كل زر يمثل كلمة واحدة */
+  function orderable(s) {
+    var w = s.t.split(' ');
+    return !!s.ar && w.length > 2 && w.length < 10 && w.every(function (x, i) { return w.indexOf(x) === i; });
+  }
+
+  function orderQ(s) {
+    var w = s.t.split(' '), chips = shuffle(w.slice());
+    if (chips.join(' ') === s.t) chips.reverse();
+    return { multi: true, ordered: true, correct: w, chips: chips, cls: '', big: false, opts: null, ans: s.t,
+      html: 'رتّب الكلمات لتكوّن الجملة:<br><b>«' + esc(s.ar) + '»</b>', exp: 'الترتيب الصحيح: <bdi dir="ltr">' + esc(s.t) + '</bdi>' };
   }
 
   function typeQ(s, memory) {
@@ -74,17 +101,18 @@
   window.cueQuizMix = function (qs, lesson) {
     if (!qs || !qs.length) return qs;
     var want = Math.max(3, Math.min(8, Math.round(qs.length / 5))), used = {}, picked = [];
-    var order = shuffle(qs.map(function (q, i) { return i; }));
+    var order = shuffle(qs.map(function (q, i) { return i; }).filter(function (i) { return !isOrd(qs[i]); }));
+    qs.forEach(function (q) { if (isOrd(q)) used[sentence(q.correct.join(' '))] = 1; });
     order.sort(function (a, b) { return (arabic(qs[b]) ? 1 : 0) - (arabic(qs[a]) ? 1 : 0); });
     order.forEach(function (i) {
       var s = picked.length < want && fromQuestion(qs[i]);
       if (s && !used[s.t]) { used[s.t] = 1; picked.push({ i: i, s: s }); }
     });
     if (picked.length < want) {
-      var extra = shuffle(fromCards(lesson).filter(function (s) { return !used[s.t] && (used[s.t] = 1); }));
+      var seen = {}, extra = shuffle(fromCards(lesson).filter(function (s) { return !used[s.t] && !seen[s.t] && (seen[s.t] = 1); }));
       var free = order.filter(function (i) { return !picked.some(function (p) { return p.i === i; }); });
       free.sort(function (a, b) { return (kind(qs[a]) === 'pick' ? 0 : 1) - (kind(qs[b]) === 'pick' ? 0 : 1); });
-      while (picked.length < want && extra.length && free.length) picked.push({ i: free.shift(), s: extra.shift() });
+      while (picked.length < want && extra.length && free.length) { var x = extra.shift(); used[x.t] = 1; picked.push({ i: free.shift(), s: x }); }
     }
     /* دروس الكلمات المفردة (الضمائر والأدوات): يكتب الكلمة أو العبارة القصيرة */
     for (var k = 0; k < order.length && picked.length < 3; k++) {
@@ -96,6 +124,15 @@
     }
     var list = qs.slice(), n = 0;
     picked.forEach(function (p) { list[p.i] = typeQ(p.s, n++ % 2 === 1); });
+
+    var need = 4 - qs.filter(isOrd).length;
+    if (need > 0) {
+      var pool = [];
+      order.forEach(function (i) { var x = fromQuestion(qs[i]); if (x) pool.push(x); });
+      pool = shuffle(pool.concat(fromCards(lesson))).filter(function (x) { return orderable(x) && !used[x.t] && (used[x.t] = 1); });
+      var spare = order.filter(function (i) { return list[i] === qs[i]; });
+      while (need-- > 0 && pool.length && spare.length) list[spare.shift()] = orderQ(pool.shift());
+    }
     return interleave(list);
   };
 
