@@ -5618,7 +5618,7 @@ body:not(.tabs-on) #pane-home.cue-c1-native .gr{ min-height: calc(100dvh - 2.5re
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <div id="layer"></div>
 
-<script src="/grammar-typing.js?v=20261231-1"></script>
+<script src="/grammar-typing.js?v=20270101-1"></script>
 <script src="/grammar-meanings.js?v=20261231-2"></script>
 <script src="/grammar-b1-cards.js?v=20261229-1"></script><script src="/grammar-a1-cards.js?v=20261231-3"></script><script src="/grammar-a1-feedback.js?v=20261228-6"></script><script src="/grammar-a2-feedback.js?v=20261230-1"></script><script>/* CUE_MAIN_RELIABILITY_V1 */
 
@@ -115423,12 +115423,9 @@ function viewList() {
 
     function startQuiz() {
         st.qs = L().quiz();
-        /* في اختبارات الدروس فقط: نصف أسئلة الترتيب لا تقبل الإجابة الخاطئة */
-        if (!L().review) {
-            const idx = []; st.qs.forEach((q, i) => { if (q.multi && q.ordered) idx.push(i); });
-            shuffle(idx).slice(0, Math.ceil(idx.length / 2)).forEach((i) => { st.qs[i].strict = true; });
-        }
         if (window.cueQuizMix) st.qs = window.cueQuizMix(st.qs, L());
+        /* كل أسئلة الترتيب لا يُنتقل منها إلا بعد ترتيبها ترتيبًا صحيحًا */
+        st.qs.forEach((q) => { if (q.multi && q.ordered) q.strict = true; });
         st.shake = false; st.qi = 0; st.score = 0; st.picked = null; st.sel = []; st.right = false; viewQuiz(); }
 
     function viewQuiz(keep) {
