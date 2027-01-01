@@ -427,7 +427,7 @@
     document.head.appendChild(script);
     var seq = document.createElement('script');
     seq.id = 'cue-english-teacher-sequence-script';
-    seq.src = '/english-teacher-sequence.js?v=20261225-14';
+    seq.src = '/english-teacher-sequence.js?v=20270101-2';
     seq.async = true;
     document.head.appendChild(seq);
     var colors = document.createElement('script');
@@ -504,6 +504,9 @@ function addSound(p){
    if(en.dataset.cueSay)return;
    var text=en.textContent.trim();if(!/[A-Za-z]/.test(text))return;
    en.dataset.cueSay='1';
+   /* لا نضيف زرًا إذا كانت الجملة لها زر الموقع الأصلي */
+   var own=en.closest('.gr-erow,.cue-a1-example')||en.parentNode;
+   var hasOwn=!!(own&&own.querySelector('.say:not(.cue-say-btn)'));
    if(!en.querySelector('.cue-hl')){
      var MAP={am:['أكون'],is:['يكون','تكون','هو','هي'],are:['يكونون','نكون','هم','نحن','أنتم'],was:['كان','كانت','كنت'],were:['كانوا','كنا','كنتم','كنت'],do:['هل'],does:['هل'],did:['هل'],will:['سوف','سأ','سي','ست'],have:['لدي','لدينا','لديهم','لديك','قد'],has:['لديه','لديها','قد'],had:['كان لديه','كان لديها','قد'],can:['يستطيع','أستطيع','تستطيع','نستطيع','يستطيعون'],could:['يمكنك','يستطيع','أستطيع'],must:['يجب'],should:['ينبغي'],may:['يمكنني','قد'],might:['ربما','قد'],would:['سوف','لو'],shall:['سوف'],in:['في'],on:['على'],at:['في','عند'],to:['إلى'],from:['من'],with:['مع'],without:['بدون','دون'],before:['قبل'],after:['بعد'],because:['لأن'],but:['لكن'],and:['و'],or:['أو'],if:['إذا','لو'],when:['عندما','متى'],where:['أين','حيث'],what:['ما','ماذا'],who:['من'],why:['لماذا'],how:['كيف'],some:['بعض'],any:['أي'],much:['كثير'],many:['كثير','عديد'],more:['أكثر'],most:['الأكثر','معظم'],than:['من'],very:['جدًا','جدا'],always:['دائمًا','دائما'],never:['أبدًا','أبدا'],often:['غالبًا','غالبا'],usually:['عادة'],sometimes:['أحيانًا','أحيانا'],already:['بالفعل','قد'],yet:['بعد','حتى الآن'],just:['للتو','فقط'],still:['ما زال','لا يزال'],again:['مرة أخرى','مجددًا'],there:['هناك'],here:['هنا'],this:['هذا','هذه'],that:['ذلك','تلك','أن'],these:['هؤلاء','هذه'],those:['أولئك','تلك'],my:['ي','خاصتي'],your:['ك','خاصتك'],his:['ه','خاصته'],her:['ها','خاصتها'],our:['نا','خاصتنا'],their:['هم','خاصتهم'],me:['ني','إياي'],him:['ه','إياه'],us:['نا','إيانا'],them:['هم','إياهم'],not:['لا','ليس','لم','لن'],no:['لا'],yes:['نعم'],a:[''],an:[''],the:['ال']};
      var found=[];
@@ -519,6 +522,7 @@ function addSound(p){
        }
      }
    }
+   if(hasOwn)return;
    var pill=en.closest('.gr-pill');
    var row=null;
    if(!pill){row=document.createElement('div');row.className='cue-a1-en-row';en.parentNode.insertBefore(row,en);row.appendChild(en);}
